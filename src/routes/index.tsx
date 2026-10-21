@@ -1,24 +1,96 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ShieldCheck, Sparkles, Gem as GemIcon, ScrollText } from "lucide-react";
+import hero from "@/assets/hero.jpg";
+import rudraksha from "@/assets/rudraksha.jpg";
+import { SiteLayout, SectionTitle, GemCard } from "@/components/site/SiteLayout";
+import { gems, WHATSAPP, PHONE } from "@/lib/gems";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Noor Ratna — Certified Navratna Gemstones by Vedic Astrology" },
+      { name: "description", content: "Horoscope-matched, energised and lab-certified Navratna gemstones and Rudraksha from Noor Ratna." },
+      { property: "og:title", content: "Noor Ratna — Gemstones for a Brighter Life" },
+      { property: "og:description", content: "Certified Navratna gemstones matched to your horoscope." },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const features = [
+  { icon: ScrollText, t: "Expert Astrology", d: "Every stone recommended after studying your birth chart." },
+  { icon: GemIcon, t: "Finest Origins", d: "Sourced from Ceylon, Burma, Colombia & Basra." },
+  { icon: ShieldCheck, t: "Lab Certified", d: "Each gem ships with a government-approved lab report." },
+  { icon: Sparkles, t: "Energised", d: "Pran-pratishtha performed with Vedic mantras." },
+];
+
+const stats = [["10,000+", "Happy Seekers"], ["9", "Sacred Navratna"], ["100%", "Lab Certified"], ["15+", "Years of Trust"]];
+
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <SiteLayout>
+      <section className="relative overflow-hidden">
+        <div className="mx-auto max-w-7xl px-5 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <p className="eyebrow">Vedic Astrology · Gemstones</p>
+            <h1 className="mt-5 text-4xl md:text-6xl leading-tight text-primary">The right gemstone will <span className="text-gold-gradient">change your luck.</span></h1>
+            <p className="mt-6 font-serif text-xl text-muted-foreground max-w-lg">Selected as per Vedic astrology, energised as per scriptures and lab-certified — each gemstone is matched to your horoscope.</p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link to="/navratna" className="btn-gold">Explore Navratna</Link>
+              <a href={WHATSAPP} className="btn-outline text-primary">Consult Now</a>
+            </div>
+          </div>
+          <img src={hero} alt="Noor Ratna Navratna gemstones" width={1600} height={1104} className="w-full shadow-gem" />
+        </div>
+      </section>
+
+      <section className="py-16 mx-auto max-w-7xl px-5">
+        <SectionTitle eyebrow="The Sacred Nine" title="The Navratna Collection" sub="Nine celestial gemstones — each a conduit between a planet's energy and your destiny." />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {gems.map((g) => <GemCard key={g.slug} g={g} />)}
+        </div>
+      </section>
+
+      <section className="bg-secondary py-20">
+        <div className="mx-auto max-w-7xl px-5">
+          <SectionTitle eyebrow="Why Us" title="The Noor Ratna Difference" />
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {features.map((f) => (
+              <div key={f.t} className="text-center p-6">
+                <f.icon className="mx-auto text-gold" size={36} strokeWidth={1.2} />
+                <h3 className="mt-4 text-lg text-primary">{f.t}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{f.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 mx-auto max-w-7xl px-5 grid md:grid-cols-2 gap-12 items-center">
+        <img src={rudraksha} alt="Rudraksha mala" loading="lazy" width={1024} height={1024} className="w-full shadow-gem" />
+        <div>
+          <p className="eyebrow">Rudraksha</p>
+          <h2 className="mt-3 text-3xl md:text-4xl text-primary">The Tears of Śiva</h2>
+          <p className="mt-5 font-serif text-lg text-muted-foreground">Born from Lord Shiva's tears, each Rudraksha carries a unique vibration. Our Nepali and Indonesian beads are X-ray tested and energised before reaching you.</p>
+          <Link to="/rudraksha" className="btn-gold mt-8">Shop Rudraksha</Link>
+        </div>
+      </section>
+
+      <section className="bg-maroon text-maroon-foreground py-14">
+        <div className="mx-auto max-w-5xl px-5 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          {stats.map(([n, l]) => (
+            <div key={l}><p className="font-display text-4xl text-gold-gradient">{n}</p><p className="mt-2 text-xs tracking-[0.2em] uppercase opacity-80">{l}</p></div>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-20 px-5 text-center">
+        <SectionTitle eyebrow="Personal Consultation" title="Find your perfect gemstone" sub="Share your birth details with our Jyotish consultants and receive a horoscope-matched, certified gem." />
+        <div className="flex justify-center gap-4 flex-wrap">
+          <a href={`tel:+${PHONE}`} className="btn-outline text-primary">Call Now</a>
+          <a href={WHATSAPP} className="btn-gold">WhatsApp</a>
+        </div>
+      </section>
+    </SiteLayout>
   );
 }
