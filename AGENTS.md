@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Gem catalogue and contact numbers live in src/lib/gems.ts; pages read from it so details change in one place.
