@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Sparkles, Gem as GemIcon, ScrollText } from "lucide-react";
 import hero from "@/assets/hero.jpg";
-import rudraksha from "@/assets/rudraksha.jpg";
+import tarot from "@/assets/tarot.jpg";
 import { SiteLayout, SectionTitle, GemCard } from "@/components/site/SiteLayout";
 import { gems, WHATSAPP, PHONE } from "@/lib/gems";
 
@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Noor Ratna — Certified Navratna Gemstones by Vedic Astrology" },
-      { name: "description", content: "Horoscope-matched, energised and lab-certified Navratna gemstones and Rudraksha from Noor Ratna." },
+      { name: "description", content: "Horoscope-matched, energised and lab-certified Navratna gemstones, tarot reading and healing rituals from Noor Ratna." },
       { property: "og:title", content: "Noor Ratna — Gemstones for a Brighter Life" },
       { property: "og:description", content: "Certified Navratna gemstones matched to your horoscope." },
     ],
@@ -24,7 +24,7 @@ const features = [
   { icon: Sparkles, t: "Energised", d: "Pran-pratishtha performed with Vedic mantras." },
 ];
 
-const stats = [["10,000+", "Happy Seekers"], ["9", "Sacred Navratna"], ["100%", "Lab Certified"], ["15+", "Years of Trust"]];
+const stats = [["10,000+", "Happy Seekers"], ["9", "Sacred Navratna"], ["100%", "Lab Certified"]];
 
 function Home() {
   return (
@@ -67,17 +67,17 @@ function Home() {
       </section>
 
       <section className="py-20 mx-auto max-w-7xl px-5 grid md:grid-cols-2 gap-12 items-center">
-        <img src={rudraksha} alt="Rudraksha mala" loading="lazy" width={1024} height={1024} className="w-full shadow-gem" />
+        <img src={tarot} alt="Tarot reading and healing rituals by Parina Agrawal" loading="lazy" width={1024} height={1024} className="w-full shadow-gem" />
         <div>
-          <p className="eyebrow">Rudraksha</p>
-          <h2 className="mt-3 text-3xl md:text-4xl text-primary">The Tears of Śiva</h2>
-          <p className="mt-5 font-serif text-lg text-muted-foreground">Born from Lord Shiva's tears, each Rudraksha carries a unique vibration. Our Nepali and Indonesian beads are X-ray tested and energised before reaching you.</p>
-          <Link to="/rudraksha" className="btn-gold mt-8">Shop Rudraksha</Link>
+          <p className="eyebrow">Tarot & Healing</p>
+          <h2 className="mt-3 text-3xl md:text-4xl text-primary">Tarot Reading & Healing Rituals</h2>
+          <p className="mt-5 font-serif text-lg text-muted-foreground">Personalised tarot readings and healing rituals guided by Parina Agrawal — clarity for your questions, peace for your mind and positive energy for your path.</p>
+          <a href={WHATSAPP} className="btn-gold mt-8">Book a Session</a>
         </div>
       </section>
 
       <section className="bg-maroon text-maroon-foreground py-14">
-        <div className="mx-auto max-w-5xl px-5 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div className="mx-auto max-w-5xl px-5 grid grid-cols-2 md:grid-cols-3 gap-8 text-center">
           {stats.map(([n, l]) => (
             <div key={l}><p className="font-display text-4xl text-gold-gradient">{n}</p><p className="mt-2 text-xs tracking-[0.2em] uppercase opacity-80">{l}</p></div>
           ))}

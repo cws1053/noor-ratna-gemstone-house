@@ -81,6 +81,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Noor Ratna — Gemstones for a Brighter Life" },
       { name: "description", content: "Certified Navratna gemstones matched to your horoscope." },
       { property: "og:title", content: "Noor Ratna" },
+      { property: "og:description", content: "Certified Navratna gemstones." },
+      { property: "og:title", content: "Noor Ratna" },
       { property: "og:description", content: "Certified Navratna gemstones and Rudraksha." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
