@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ConsultationRouteImport } from './routes/consultation'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as RudrakshaRouteImport } from './routes/rudraksha'
+import { Route as NavratnaIndexRouteImport } from './routes/navratna.index'
+import { Route as NavratnaSlugRouteImport } from './routes/navratna.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultationRoute = ConsultationRouteImport.update({
+  id: '/consultation',
+  path: '/consultation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RudrakshaRoute = RudrakshaRouteImport.update({
+  id: '/rudraksha',
+  path: '/rudraksha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NavratnaIndexRoute = NavratnaIndexRouteImport.update({
+  id: '/navratna/',
+  path: '/navratna/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NavratnaSlugRoute = NavratnaSlugRouteImport.update({
+  id: '/navratna/$slug',
+  path: '/navratna/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/consultation': typeof ConsultationRoute
+  '/contact': typeof ContactRoute
+  '/rudraksha': typeof RudrakshaRoute
+  '/navratna/$slug': typeof NavratnaSlugRoute
+  '/navratna/': typeof NavratnaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/consultation': typeof ConsultationRoute
+  '/contact': typeof ContactRoute
+  '/rudraksha': typeof RudrakshaRoute
+  '/navratna/$slug': typeof NavratnaSlugRoute
+  '/navratna': typeof NavratnaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/consultation': typeof ConsultationRoute
+  '/contact': typeof ContactRoute
+  '/rudraksha': typeof RudrakshaRoute
+  '/navratna/$slug': typeof NavratnaSlugRoute
+  '/navratna/': typeof NavratnaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/consultation'
+    | '/contact'
+    | '/rudraksha'
+    | '/navratna/$slug'
+    | '/navratna/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/consultation'
+    | '/contact'
+    | '/rudraksha'
+    | '/navratna/$slug'
+    | '/navratna'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/consultation'
+    | '/contact'
+    | '/rudraksha'
+    | '/navratna/$slug'
+    | '/navratna/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ConsultationRoute: typeof ConsultationRoute
+  ContactRoute: typeof ContactRoute
+  RudrakshaRoute: typeof RudrakshaRoute
+  NavratnaSlugRoute: typeof NavratnaSlugRoute
+  NavratnaIndexRoute: typeof NavratnaIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consultation': {
+      id: '/consultation'
+      path: '/consultation'
+      fullPath: '/consultation'
+      preLoaderRoute: typeof ConsultationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rudraksha': {
+      id: '/rudraksha'
+      path: '/rudraksha'
+      fullPath: '/rudraksha'
+      preLoaderRoute: typeof RudrakshaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/navratna/': {
+      id: '/navratna/'
+      path: '/navratna'
+      fullPath: '/navratna/'
+      preLoaderRoute: typeof NavratnaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/navratna/$slug': {
+      id: '/navratna/$slug'
+      path: '/navratna/$slug'
+      fullPath: '/navratna/$slug'
+      preLoaderRoute: typeof NavratnaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ConsultationRoute: ConsultationRoute,
+  ContactRoute: ContactRoute,
+  RudrakshaRoute: RudrakshaRoute,
+  NavratnaSlugRoute: NavratnaSlugRoute,
+  NavratnaIndexRoute: NavratnaIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
