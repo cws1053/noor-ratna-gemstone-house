@@ -7,7 +7,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact Noor Ratna" },
-      { name: "description", content: "Call, WhatsApp or email Noor Ratna for gemstone and Rudraksha enquiries." },
+      { name: "description", content: "Call, WhatsApp or email Noor Ratna for gemstone consultations and enquiries." },
       { property: "og:title", content: "Contact Noor Ratna" },
       { property: "og:description", content: "Get in touch with our gemstone experts." },
     ],

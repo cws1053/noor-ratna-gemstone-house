@@ -7,7 +7,6 @@ import { PHONE, PHONE_DISPLAY, WHATSAPP } from "@/lib/gems";
 const nav = [
   { to: "/", label: "Home" },
   { to: "/navratna", label: "Navratna" },
-  { to: "/rudraksha", label: "Rudraksha" },
   { to: "/consultation", label: "Consultation" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
@@ -55,7 +54,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <div className="mx-auto max-w-7xl px-5 py-14 grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
             <p className="font-display text-2xl text-gold-gradient">Noor Ratna</p>
-            <p className="mt-3 text-sm opacity-80 max-w-sm">Gemstones for a brighter life. Horoscope-matched, energised and lab-certified Navratna & Rudraksha.</p>
+            <p className="mt-3 text-sm opacity-80 max-w-sm">Gemstones for a brighter life. Horoscope-matched, energised and lab-certified Navratna gemstones.</p>
           </div>
           <div>
             <p className="eyebrow mb-4">Explore</p>

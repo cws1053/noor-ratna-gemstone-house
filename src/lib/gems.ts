@@ -14,8 +14,8 @@ export type Gem = {
   day: string; finger: string; metal: string;
 };
 
-export const PHONE = "919876543210";
-export const PHONE_DISPLAY = "+91 98765 43210";
+export const PHONE = "919967835669";
+export const PHONE_DISPLAY = "+91 99678 35669";
 export const WHATSAPP = `https://wa.me/${PHONE}`;
 
 export const gems: Gem[] = [
