@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Noor Ratna" },
       { property: "og:description", content: "Certified Navratna gemstones." },
       { property: "og:title", content: "Noor Ratna" },
-      { property: "og:description", content: "Certified Navratna gemstones and Rudraksha." },
+      { property: "og:description", content: "Certified Navratna gemstones." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
