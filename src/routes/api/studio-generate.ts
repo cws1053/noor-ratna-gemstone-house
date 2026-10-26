@@ -25,7 +25,10 @@ export const Route = createFileRoute("/api/studio-generate")({ server: { handler
   const iterator = call.result.fullStream[Symbol.asyncIterator]();
   // Await the first upstream event to preserve terminal HTTP status before starting the browser stream.
   let first: Awaited<ReturnType<typeof iterator.next>>;
-  try { first = await iterator.next(); } catch (error) { first = { done: false, value: { type: "error", error } }; }
+  try {
+    first = await iterator.next();
+    while (!first.done && !["text-delta", "reasoning-delta", "error"].includes(first.value.type)) first = await iterator.next();
+  } catch (error) { first = { done: false, value: { type: "error", error } }; }
   async function failure(error: unknown) {
     const object = error && typeof error === "object" ? error : {};
     const status = "statusCode" in object && typeof object.statusCode === "number" ? object.statusCode : 500;
@@ -61,5 +64,5 @@ export const Route = createFileRoute("/api/studio-generate")({ server: { handler
     } catch (error) { const failed = await failure(error); emit({ type: "error", error: failed.message }); }
     finally { controller.close(); }
   }, async cancel() { await iterator.return?.(); } });
-  return new Response(stream, { headers: { "Content-Type": "application/x-ndjson", "Cache-Control": "no-store", ...(call.result ? {} : {}) } });
+  return new Response(stream, { headers: { "Content-Type": "application/x-ndjson", "Cache-Control": "no-store" } });
 } } } });
