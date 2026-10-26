@@ -8,6 +8,7 @@ import { useCustomerSession } from "./CustomerSession";
 import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
+import { ParinaBrand } from "./ParinaBrand";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -68,7 +69,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </nav>
         )}
       </header>
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">{children}<ParinaBrand /></main>
       <footer className="bg-maroon text-maroon-foreground mt-20">
         <div className="mx-auto max-w-7xl px-5 py-14 grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">

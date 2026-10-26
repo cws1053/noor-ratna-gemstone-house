@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Sparkles, Gem as GemIcon, ScrollText } from "lucide-react";
-import hero from "@/assets/hero.jpg";
-import tarot from "@/assets/tarot.jpg";
+import portrait from "@/assets/parina-brand-banner.jpg";
+import healing from "@/assets/parina-healing-banner.jpg";
 import { SiteLayout, SectionTitle, GemCard } from "@/components/site/SiteLayout";
 import { gems, WHATSAPP, PHONE } from "@/lib/gems";
 import { Button } from "@/components/ui/button";
@@ -11,10 +11,10 @@ export const Route = createFileRoute("/")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Noor Ratna — Certified Navratna Gemstones by Vedic Astrology" },
-      { name: "description", content: "Horoscope-matched, energised and lab-certified Navratna gemstones, tarot reading and healing rituals from Noor Ratna." },
-      { property: "og:title", content: "Noor Ratna — Gemstones for a Brighter Life" },
-      { property: "og:description", content: "Certified Navratna gemstones matched to your horoscope." },
+      { title: "Noor Ratna by Parina Agarwal — Gemstones, Tarot & Healing" },
+      { name: "description", content: "Meet Parina Agarwal, the face of Noor Ratna. Explore Navratna gemstones, personal tarot readings and traditional healing sessions." },
+      { property: "og:title", content: "Noor Ratna by Parina Agarwal" },
+      { property: "og:description", content: "Gemstones, personal guidance, tarot and traditional healing with Parina Agarwal." },
     ],
   }),
   component: Home,
@@ -32,18 +32,18 @@ const stats = [["9", "Sacred Navratna"], ["Personal", "Consultations"], ["Tarot"
 function Home() {
   return (
     <SiteLayout>
-      <section className="relative overflow-hidden">
-        <div className="mx-auto max-w-7xl px-5 py-9 sm:py-12 md:py-20 grid md:grid-cols-2 gap-7 md:gap-12 items-center">
-          <div className="min-w-0">
-            <p className="eyebrow">Vedic Astrology · Gemstones</p>
+      <section className="parina-hero relative overflow-hidden">
+        <img src={portrait} alt="Parina Agarwal of Noor Ratna" width={1264} height={848} fetchPriority="high" className="parina-hero-image" />
+        <div className="parina-hero-content mx-auto max-w-7xl px-5">
+          <div className="min-w-0 max-w-xl">
+            <p className="eyebrow">Gemstones · Tarot · Traditional healing</p>
             <h1 className="mt-4 text-3xl sm:text-4xl md:text-6xl leading-tight text-primary">Noor Ratna <span className="block mt-2 text-2xl sm:text-3xl md:text-4xl text-gold-gradient">by Parina Agarwal</span></h1>
-            <p className="mt-5 font-serif text-xl text-muted-foreground max-w-lg">Navratna gemstones, traditional guidance and personal tarot readings — selected with care for your journey.</p>
+            <p className="mt-5 font-serif text-xl text-muted-foreground max-w-lg">A personal journey with Parina — through Navratna gemstones, reflective tarot readings and traditional healing.</p>
             <div className="mt-6 grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex gap-3">
               <Button asChild className="h-12"><Link to="/navratna">Explore Navratna</Link></Button>
               <Button asChild variant="outline" className="h-12 text-primary"><a href={WHATSAPP}>Consult Now</a></Button>
             </div>
           </div>
-          <img src={hero} alt="Noor Ratna Navratna gemstones" width={1600} height={1104} className="w-full aspect-[1600/1104] object-cover shadow-gem" />
         </div>
       </section>
 
@@ -70,12 +70,12 @@ function Home() {
       </section>
 
       <section className="py-20 mx-auto max-w-7xl px-5 grid md:grid-cols-2 gap-12 items-center">
-        <img src={tarot} alt="Tarot reading and healing rituals by Parina Agarwal" loading="lazy" width={1024} height={1024} className="w-full shadow-gem" />
+        <img src={healing} alt="Parina Agarwal guiding a traditional healing session" loading="lazy" width={1264} height={848} className="w-full shadow-gem" />
         <div>
-          <p className="eyebrow">Tarot & Healing</p>
+          <p className="eyebrow">With Parina Agarwal</p>
           <h2 className="mt-3 text-3xl md:text-4xl text-primary">Tarot Reading & Healing Rituals</h2>
           <p className="mt-5 font-serif text-lg text-muted-foreground">Personalised tarot readings and healing rituals guided by Parina Agarwal — clarity for your questions, peace for your mind and positive energy for your path.</p>
-          <a href={WHATSAPP} className="btn-gold mt-8">Book a Session</a>
+          <Button asChild className="mt-8"><a href={WHATSAPP}>Book a Session with Parina</a></Button>
         </div>
       </section>
 
