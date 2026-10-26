@@ -14,17 +14,17 @@ export const Route = createFileRoute("/")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Noor Ratna by Parina Agarwal — Gemstones, Tarot & Healing" },
-      { name: "description", content: "Meet Parina Agarwal, the face of Noor Ratna. Explore Navratna gemstones, personal tarot readings and traditional healing sessions." },
-      { property: "og:title", content: "Noor Ratna by Parina Agarwal" },
-      { property: "og:description", content: "Gemstones, personal guidance, tarot and traditional healing with Parina Agarwal." },
+      { title: "Noor Ratna by Parina Agravval — Gemstones, Tarot & Healing" },
+      { name: "description", content: "Meet Parina Agravval, the face of Noor Ratna. Explore Navratna gemstones, personal tarot readings and traditional healing sessions." },
+      { property: "og:title", content: "Noor Ratna by Parina Agravval" },
+      { property: "og:description", content: "Gemstones, personal guidance, tarot and traditional healing with Parina Agravval." },
     ],
   }),
   component: Home,
 });
 
 const features = [
-  { icon: ScrollText, t: "Personal Guidance", d: "Discuss your birth details and questions with Parina Agarwal." },
+  { icon: ScrollText, t: "Personal Guidance", d: "Discuss your birth details and questions with Parina Agravval." },
   { icon: GemIcon, t: "Your Choice of Gem", d: "Larger-carat and special gemstones are available on request." },
   { icon: ShieldCheck, t: "Certification Details", d: "Ask for the certification details of the stone being offered." },
   { icon: Sparkles, t: "Tarot & Healing", d: "Book personal tarot readings and traditional healing sessions." },
@@ -41,12 +41,12 @@ function Home() {
           <div className="reference-hero-copy min-w-0">
             <p className="eyebrow inline-flex border border-gold/40 rounded-full px-4 py-2">Gemstones · Tarot · Traditional healing</p>
             <h1 className="mt-5 text-foreground">Noor Ratna<br /><span className="font-serif italic text-gold-gradient">Gemstones</span> for a<br />brighter life.</h1>
-            <p className="mt-5 text-base text-muted-foreground max-w-lg">Explore the sacred nine gemstones and their traditional planetary associations. Personal guidance, tarot and healing with Parina Agarwal.</p>
+            <p className="mt-5 text-base text-muted-foreground max-w-lg">Explore the sacred nine gemstones and their traditional planetary associations. Personal guidance, tarot and healing with Parina Agravval.</p>
             <div className="mt-6 grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex gap-3">
               <Button asChild className="h-12 rounded-full"><Link to="/navratna">Explore Navratna</Link></Button>
               <Button asChild variant="outline" className="h-12 rounded-full text-primary"><a href={WHATSAPP}>Consult Now</a></Button>
             </div>
-            <Link to="/about" className="reference-hero-byline"><img src={portrait} alt="Parina Agarwal" width={48} height={48} /><span><span className="block text-primary text-sm">By Parina Agarwal</span><span className="text-muted-foreground text-xs">The face of Noor Ratna</span></span></Link>
+            <Link to="/about" className="reference-hero-byline"><img src={portrait} alt="Parina Agravval" width={48} height={48} /><span><span className="block text-primary text-sm">By Parina Agravval</span><span className="text-muted-foreground text-xs">The face of Noor Ratna</span></span></Link>
           </div>
         </div>
       </section>
@@ -62,7 +62,7 @@ function Home() {
       </section>
 
       <section className="py-16 mx-auto max-w-7xl px-5">
-        <SectionTitle eyebrow="नवरत्न · The Sacred Nine" title="The Navratna Collection" sub="Nine celestial gemstones — explore their traditional planetary associations with Noor Ratna by Parina Agarwal." />
+        <SectionTitle eyebrow="नवरत्न · The Sacred Nine" title="The Navratna Collection" sub="Nine celestial gemstones — explore their traditional planetary associations with Noor Ratna by Parina Agravval." />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {gems.map((g) => <GemCard key={g.slug} g={g} />)}
         </div>
@@ -84,11 +84,11 @@ function Home() {
       </section>
 
       <section className="personal-service-banner relative overflow-hidden" aria-label="Tarot with Parina">
-        <img src={tarot} alt="Parina Agarwal with a spread of tarot cards" loading="lazy" width={1376} height={768} className="personal-service-image" />
-        <div className="personal-service-copy max-w-6xl mx-auto px-5"><div><p className="eyebrow">Reflection · Perspective · Possibility</p><h2 className="mt-4 text-3xl md:text-4xl text-primary">Tarot with Parina</h2><p className="mt-5 text-muted-foreground">Bring your questions about relationships, career or a new chapter. Explore the symbolism of tarot in a personal, reflective conversation with Parina Agarwal.</p><p className="text-xs text-muted-foreground mt-3">For reflection, not certain predictions or professional advice.</p><Button asChild className="mt-7"><a href={`${WHATSAPP}?text=${encodeURIComponent("I would like to enquire about a tarot session with Parina.")}`}>Enquire about Tarot</a></Button></div></div>
+        <img src={tarot} alt="Parina Agravval with a spread of tarot cards" loading="lazy" width={1376} height={768} className="personal-service-image" />
+        <div className="personal-service-copy max-w-6xl mx-auto px-5"><div><p className="eyebrow">Reflection · Perspective · Possibility</p><h2 className="mt-4 text-3xl md:text-4xl text-primary">Tarot with Parina</h2><p className="mt-5 text-muted-foreground">Bring your questions about relationships, career or a new chapter. Explore the symbolism of tarot in a personal, reflective conversation with Parina Agravval.</p><p className="text-xs text-muted-foreground mt-3">For reflection, not certain predictions or professional advice.</p><Button asChild className="mt-7"><a href={`${WHATSAPP}?text=${encodeURIComponent("I would like to enquire about a tarot session with Parina.")}`}>Enquire about Tarot</a></Button></div></div>
       </section>
       <section className="personal-service-banner relative overflow-hidden" aria-label="Healing with Parina">
-        <img src={healing} alt="Parina Agarwal during a traditional healing session" loading="lazy" width={1264} height={848} className="personal-service-image" />
+        <img src={healing} alt="Parina Agravval during a traditional healing session" loading="lazy" width={1264} height={848} className="personal-service-image" />
         <div className="personal-service-copy max-w-6xl mx-auto px-5"><div><p className="eyebrow">Pause · Reconnect · Restore</p><h2 className="mt-4 text-3xl md:text-4xl text-primary">Healing with Parina</h2><p className="mt-5 text-muted-foreground">A quieter space for personal wellbeing. Enquire about Reiki and traditional healing rituals with Parina, and discuss the session that feels right for you.</p><p className="text-xs text-muted-foreground mt-3">Complementary wellbeing practice; not a replacement for medical care.</p><Button asChild className="mt-7"><a href={`${WHATSAPP}?text=${encodeURIComponent("I would like to enquire about a healing session with Parina.")}`}>Enquire about Healing</a></Button></div></div>
       </section>
 
@@ -115,7 +115,7 @@ function Home() {
       </section>
 
       <section className="py-20 px-5 text-center">
-        <SectionTitle eyebrow="Personal Consultation" title="Find your perfect gemstone" sub="Share your birth details and explore gemstone options with Parina Agarwal. Quality, weight, certification and availability determine the final price." />
+        <SectionTitle eyebrow="Personal Consultation" title="Find your perfect gemstone" sub="Share your birth details and explore gemstone options with Parina Agravval. Quality, weight, certification and availability determine the final price." />
         <div className="flex justify-center gap-4 flex-wrap">
           <a href={`tel:+${PHONE}`} className="btn-outline text-primary">Call Now</a>
           <a href={WHATSAPP} className="btn-gold">WhatsApp</a>

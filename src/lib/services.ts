@@ -1,4 +1,4 @@
-export const BRAND = "Noor Ratna by Parina Agarwal";
+export const BRAND = "Noor Ratna by Parina Agravval";
 export const services = [
   { slug: "gemstone", name: "Gemstone recommendation", category: "Astrology", description: "Birth-chart-based gemstone guidance with traditional associations.", engine: "astrology" },
   { slug: "astrology", name: "Complete astrology report", category: "Astrology", description: "A personalized birth-chart interpretation and life themes.", engine: "astrology" },

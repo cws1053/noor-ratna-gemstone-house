@@ -37,7 +37,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-gold/15">
         <div className="mx-auto max-w-7xl grid grid-cols-[minmax(0,1fr)_auto] xl:flex items-center justify-between gap-4 px-5 h-20">
           <Link to="/" className="flex min-w-0 items-center" aria-label="Noor Ratna home" onClick={() => setOpen(false)}>
-            <div className="flex items-center gap-3"><img src={logo} alt="Noor Ratna" className="h-14 w-24 object-contain shrink-0" /><div className="min-w-0"><p className="font-display text-primary text-sm sm:text-base">Noor Ratna</p><span className="block text-xs text-muted-foreground mt-1">by Parina Agarwal</span></div></div>
+            <div className="flex flex-col items-center min-w-0"><img src={logo} alt="Noor Ratna" width={120} height={50} className="h-12 w-28 object-contain shrink-0" /><span className="block text-xs text-muted-foreground leading-4">by Parina Agravval</span></div>
           </Link>
           <nav className="hidden xl:flex gap-5">
             {nav.map((n) => (
@@ -70,7 +70,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <footer className="bg-maroon text-maroon-foreground mt-20">
         <div className="mx-auto max-w-7xl px-5 py-14 grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
-            <p className="font-display text-2xl text-gold-gradient">Noor Ratna</p><p className="mt-2 text-sm">by Parina Agarwal</p>
+            <p className="font-display text-2xl text-gold-gradient">Noor Ratna</p><p className="mt-2 text-sm">by Parina Agravval</p>
             <p className="mt-3 text-sm opacity-80 max-w-sm">Gemstones for a brighter life. Navratna gemstones, personal consultations, tarot and traditional guidance.</p>
           </div>
           <div>
@@ -88,7 +88,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </ul>
           </div>
         </div>
-        <div className="border-t border-gold/30 text-center text-xs py-5"><div className="flex flex-wrap justify-center gap-5 mb-4"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/refunds">Refunds</Link><Link to="/disclaimer">Disclaimer</Link></div><p className="opacity-70">© {new Date().getFullYear()} Noor Ratna by Parina Agarwal. All rights reserved.</p></div>
+        <div className="border-t border-gold/30 text-center text-xs py-5"><div className="flex flex-wrap justify-center gap-5 mb-4"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/refunds">Refunds</Link><Link to="/disclaimer">Disclaimer</Link></div><p className="opacity-70">© {new Date().getFullYear()} Noor Ratna by Parina Agravval. All rights reserved.</p></div>
       </footer>
       <div className="contact-actions fixed z-50 flex flex-col gap-3">
         <a href={`tel:+${PHONE}`} aria-label="Call" className="h-12 w-12 rounded-full bg-primary text-primary-foreground grid place-items-center shadow-gem"><Phone size={20} /></a>

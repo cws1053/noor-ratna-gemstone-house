@@ -1,5 +1,7 @@
 # Noor Ratna upgrade
 
+- [x] Restore stationary round banner, put the byline beneath the existing logo, and replace the surname with Agravval throughout. Verified 320/393/649/768/963/1280/1920px, image loading, round proportions, mobile menu, reduced motion and no runtime errors; ten tests passed.
+
 - [x] Replace the banner wheel with irregularly scattered gemstones, highlighted sequentially in their own colors; preserve Parina and reduced-motion behavior. Nine images and single highlights verified at 393/1280px with no overflow; removed the background wheel too.
 
 - [x] Keep the banner gemstone wheel stationary and round, with gently breathing illumination in each gemstone’s original color. Verified nine colored lights, no rotation, reduced motion and no overflow at 390/648/1280px.
