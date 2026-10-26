@@ -1,5 +1,7 @@
 # Noor Ratna upgrade
 
+- [ ] Provide a transparent PNG of the existing logo and improve phone layouts without changing features.
+
 - [x] Apply the UI colors from the user's uploaded screenshot.
 
 - [x] Preserve existing pages and consultation flow; update brand presentation and gemstone pricing.
