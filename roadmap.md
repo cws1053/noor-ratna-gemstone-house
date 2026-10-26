@@ -1,5 +1,7 @@
 # Noor Ratna upgrade
 
+- [ ] Make Parina the face of the website with source-photo banners, a personal home/about presentation and shared branding on every existing page.
+
 - [x] Add smooth, restrained entrances and card/button/menu transitions; preserve reduced-motion accessibility. Browser confirmed card lift, menu interaction, reduced-motion opt-out and no runtime errors.
 
 - [x] Replace website colors with the latest Deep Void, Nebula Purple, Astral Violet, Cosmic Gold, Mystic Lilac and white reference. Desktop and phone screenshots checked; no overflow or runtime errors.
