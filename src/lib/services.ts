@@ -8,7 +8,7 @@ export const services = [
   { slug: "complete-numerology", name: "Complete numerology report", category: "Numerology", description: "Name, birth-day and life-path numbers in one report.", engine: "numerology" },
   { slug: "name-change", name: "Name-change suggestions", category: "Numerology", description: "Candidate names checked against deterministic numerology calculations.", engine: "numerology" },
   { slug: "tarot", name: "Personalized tarot reading", category: "Tarot", description: "Select your cards for a reflective reading of your question.", engine: "tarot" },
-  ...["career", "marriage", "business", "life"].map((topic) => ({ slug: topic, name: `${topic === "life" ? "General life" : topic[0].toUpperCase() + topic.slice(1)} guidance`, category: "Guidance", description: "Birth-chart-based reflections for your personal question.", engine: "astrology" })),
+  ...["career", "marriage", "business", "life"].map((topic) => ({ slug: topic, name: `${topic === "life" ? "General life" : topic.charAt(0).toUpperCase() + topic.slice(1)} guidance`, category: "Guidance", description: "Birth-chart-based reflections for your personal question.", engine: "astrology" })),
 ] as const;
 export const REPORT_DISCLAIMER = "Astrology, numerology and tarot are traditional belief-based practices, not scientifically validated predictions. Guidance is for reflection only, with no guaranteed outcomes. It does not replace medical, legal, financial or mental-health advice.";
 export const GEM_PRICE_NOTE = "Larger-carat and special gemstones are available on request. Prices depend on quality, weight, certification and availability. Premium/special gemstones: ₹1,00,000–₹2,00,000, quoted individually.";

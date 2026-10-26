@@ -49,7 +49,7 @@ export const downloadReport = createServerFn({ method: "POST" }).middleware([req
     if (report.error || !report.data) throw new Error("Report not found.");
     const signed = await context.supabase.storage.from("private-reports").createSignedUrl(report.data.storage_path, 60);
     if (signed.error) throw new Error("Report download is unavailable.");
-    const browserUrl = import.meta.env.VITE_SUPABASE_URL;
+    const browserUrl = import.meta.env["VITE_SUPABASE_URL"];
     const source = new URL(signed.data.signedUrl);
     return { url: `${browserUrl}${source.pathname}${source.search}` };
   });
@@ -83,7 +83,8 @@ export const saveProduct = createServerFn({ method: "POST" }).middleware([requir
   .handler(async ({ data, context }) => {
     const role = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (role.error || !role.data) throw new Error("Administrator access is required.");
-    const result = await context.supabase.from("products").upsert(data).select("id").single();
+    const { id, ...fields } = data;
+    const result = await context.supabase.from("products").upsert({ ...fields, ...(id ? { id } : {}) }).select("id").single();
     if (result.error) throw new Error("Product could not be saved. Check for a duplicate product address.");
     return result.data;
   });
@@ -92,7 +93,8 @@ export const saveVariant = createServerFn({ method: "POST" }).middleware([requir
   .handler(async ({ data, context }) => {
     const role = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (role.error || !role.data) throw new Error("Administrator access is required.");
-    const result = await context.supabase.from("product_variants").upsert(data);
+    const { id, ...fields } = data;
+    const result = await context.supabase.from("product_variants").upsert({ ...fields, ...(id ? { id } : {}) });
     if (result.error) throw new Error(result.error.message.includes("gemstone") ? result.error.message : "Variant could not be saved.");
     return { saved: true };
   });
