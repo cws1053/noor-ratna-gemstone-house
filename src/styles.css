@@ -35,45 +35,59 @@
   --color-gold-light: var(--gold-light);
   --color-maroon: var(--maroon);
   --color-maroon-foreground: var(--maroon-foreground);
+  --color-emerald: var(--emerald);
 }
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.985 0.012 85);
-  --foreground: oklch(0.25 0.04 40);
-  --card: oklch(0.995 0.008 85);
-  --card-foreground: oklch(0.25 0.04 40);
-  --popover: oklch(0.995 0.008 85);
-  --popover-foreground: oklch(0.25 0.04 40);
-  --primary: oklch(0.36 0.11 20);
-  --primary-foreground: oklch(0.97 0.02 85);
-  --secondary: oklch(0.95 0.025 80);
-  --secondary-foreground: oklch(0.3 0.06 40);
-  --muted: oklch(0.95 0.02 80);
-  --muted-foreground: oklch(0.48 0.04 50);
-  --accent: oklch(0.72 0.12 78);
-  --accent-foreground: oklch(0.2 0.04 40);
+  --background: #0B0414;
+  --foreground: #F8F2E6;
+  --card: color-mix(in srgb, #1B0F30 75%, transparent);
+  --card-foreground: #F8F2E6;
+  --popover: #1B0F30;
+  --popover-foreground: #F8F2E6;
+  --primary: #E2C785;
+  --primary-foreground: #110620;
+  --secondary: #110620;
+  --secondary-foreground: #F8F2E6;
+  --muted: #1B0F30;
+  --muted-foreground: #C9BDD4;
+  --accent: #D4AF37;
+  --accent-foreground: #110620;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.86 0.05 80);
-  --input: oklch(0.86 0.05 80);
-  --ring: oklch(0.72 0.12 78);
-  --gold: oklch(0.68 0.12 75);
-  --gold-light: oklch(0.85 0.1 85);
-  --maroon: oklch(0.25 0.08 18);
-  --maroon-foreground: oklch(0.95 0.03 85);
-  --gradient-gold: linear-gradient(135deg, oklch(0.6 0.12 65), oklch(0.85 0.11 88), oklch(0.62 0.12 68));
-  --shadow-gem: 0 20px 45px -20px oklch(0.36 0.11 20 / 0.45);
+  --border: color-mix(in srgb, #CDB373 30%, transparent);
+  --input: color-mix(in srgb, #CDB373 50%, transparent);
+  --ring: #D4AF37;
+  --gold: #E2C785;
+  --gold-light: #FFE8A3;
+  --maroon: #110620;
+  --emerald: #83D5AD;
+  --maroon-foreground: #F8F2E6;
+  --gradient-gold: linear-gradient(135deg, #FFE8A3 0%, #D4AF37 50%, #AA7C11 100%);
+  --gradient-canvas: linear-gradient(160deg, #0B0414, #110620);
+  --shadow-gem: 0 14px 40px -12px rgba(212, 175, 55, 0.15);
 }
 
 @layer base {
   * { border-color: var(--color-border); }
   body {
     background-color: var(--color-background);
+    background-image: var(--gradient-canvas);
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
   h1, h2, h3 { font-family: var(--font-display); }
+  * { letter-spacing: 0 !important; }
+  input, textarea, select { min-width: 0; }
+  select, option { background-color: var(--popover); color: var(--foreground); }
+  .bg-card { backdrop-filter: blur(16px); }
+  button.bg-primary { background: var(--gradient-gold); color: var(--primary-foreground); }
+}
+
+@utility form-field {
+  display: block; width: 100%; margin-top: 0.4rem; border: 1px solid var(--border); background: var(--card); color: var(--foreground); padding: 0.7rem 0.85rem; border-radius: var(--radius);
+  &:focus { outline: 2px solid var(--ring); outline-offset: 2px; }
 }
 
 @utility text-gold-gradient {

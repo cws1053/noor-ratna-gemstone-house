@@ -5,6 +5,8 @@ import { gems } from "@/lib/gems";
 export const Route = createFileRoute("/navratna/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Navratna Collection — Noor Ratna" },
       { name: "description", content: "Shop all nine certified Navratna gemstones: Ruby, Pearl, Coral, Emerald, Pukhraj, Diamond, Neelam, Gomed and Cat's Eye." },
       { property: "og:title", content: "Navratna Collection — Noor Ratna" },

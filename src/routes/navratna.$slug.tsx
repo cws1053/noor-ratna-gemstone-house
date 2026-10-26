@@ -1,6 +1,7 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { SiteLayout, GemCard } from "@/components/site/SiteLayout";
+import { GEM_PRICE_NOTE, REPORT_DISCLAIMER } from "@/lib/services";
 import { gems, formatINR, WHATSAPP } from "@/lib/gems";
 
 export const Route = createFileRoute("/navratna/$slug")({
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/navratna/$slug")({
     const g = loaderData?.gem;
     const title = g ? `${g.name} (${g.local}) Stone — Noor Ratna` : "Gemstone not found — Noor Ratna";
     const desc = g ? `${g.name} for ${g.planet}. ${g.tagline}` : "This gemstone could not be found.";
-    return { meta: [{ title }, { name: "description", content: desc }, { property: "og:title", content: title }, { property: "og:description", content: desc }] };
+    return { meta: [{ property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { title }, { name: "description", content: desc }, { property: "og:title", content: title }, { property: "og:description", content: desc }] };
   },
   notFoundComponent: () => (
     <SiteLayout><div className="py-32 text-center"><h1 className="text-3xl text-primary">Gemstone not found</h1><Link to="/navratna" className="btn-gold mt-6">View collection</Link></div></SiteLayout>
@@ -33,8 +34,8 @@ function GemPage() {
           <h1 className="mt-3 text-4xl md:text-5xl text-primary">{g.name}</h1>
           <p className="font-serif text-2xl text-muted-foreground">{g.hindi} · {g.local}</p>
           <p className="mt-5 font-serif text-xl">{g.tagline}</p>
-          <p className="mt-6 text-2xl">From <span className="font-semibold text-primary">{formatINR(g.price)}</span> <span className="text-sm text-muted-foreground">per carat</span></p>
-          <ul className="mt-6 space-y-2">
+          <p className="mt-6 text-2xl">From <span className="font-semibold text-primary">{formatINR(g.price)}</span></p>
+          <p className="mt-5 text-sm text-muted-foreground">{GEM_PRICE_NOTE}</p><p className="mt-3 text-xs text-muted-foreground">Illustrative image. Product-specific details and certification are confirmed on enquiry.</p><p className="mt-6 text-sm text-primary">Traditional associations</p><ul className="mt-3 space-y-2">
             {g.benefits.map((b) => <li key={b} className="flex gap-3"><Check className="text-gold shrink-0" size={20} />{b}</li>)}
           </ul>
           <dl className="mt-8 grid grid-cols-3 border divide-x text-center">
@@ -48,6 +49,7 @@ function GemPage() {
           </div>
         </div>
       </section>
+      <p className="mx-auto max-w-7xl px-5 text-sm text-muted-foreground">{REPORT_DISCLAIMER}</p>
       <section className="mx-auto max-w-7xl px-5 py-10">
         <h2 className="text-2xl text-primary text-center mb-8">Other Navratna</h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

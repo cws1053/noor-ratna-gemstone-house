@@ -14,13 +14,345 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      orders: {
+        Row: {
+          amount_paise: number
+          created_at: string
+          currency: string
+          email: string
+          email_status: string
+          id: string
+          input_data: Json
+          payment_status: string
+          provider_order_id: string | null
+          provider_payment_id: string | null
+          report_status: string
+          service_slug: string
+          template_id: string | null
+          user_id: string
+        }
+        Insert: {
+          amount_paise: number
+          created_at?: string
+          currency?: string
+          email: string
+          email_status?: string
+          id?: string
+          input_data?: Json
+          payment_status?: string
+          provider_order_id?: string | null
+          provider_payment_id?: string | null
+          report_status?: string
+          service_slug: string
+          template_id?: string | null
+          user_id: string
+        }
+        Update: {
+          amount_paise?: number
+          created_at?: string
+          currency?: string
+          email?: string
+          email_status?: string
+          id?: string
+          input_data?: Json
+          payment_status?: string
+          provider_order_id?: string | null
+          provider_payment_id?: string | null
+          report_status?: string
+          service_slug?: string
+          template_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "report_templates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_events: {
+        Row: {
+          created_at: string
+          event_type: string
+          order_id: string | null
+          provider_event_id: string
+        }
+        Insert: {
+          created_at?: string
+          event_type: string
+          order_id?: string | null
+          provider_event_id: string
+        }
+        Update: {
+          created_at?: string
+          event_type?: string
+          order_id?: string | null
+          provider_event_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_events_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_variants: {
+        Row: {
+          carats: number | null
+          id: string
+          inventory: number
+          label: string
+          premium: boolean
+          price_paise: number | null
+          product_id: string
+        }
+        Insert: {
+          carats?: number | null
+          id?: string
+          inventory?: number
+          label?: string
+          premium?: boolean
+          price_paise?: number | null
+          product_id: string
+        }
+        Update: {
+          carats?: number | null
+          id?: string
+          inventory?: number
+          label?: string
+          premium?: boolean
+          price_paise?: number | null
+          product_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_variants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          category: string
+          certification_details: string | null
+          created_at: string
+          description: string
+          id: string
+          image_path: string | null
+          name: string
+          published: boolean
+          slug: string
+        }
+        Insert: {
+          category?: string
+          certification_details?: string | null
+          created_at?: string
+          description?: string
+          id?: string
+          image_path?: string | null
+          name: string
+          published?: boolean
+          slug: string
+        }
+        Update: {
+          category?: string
+          certification_details?: string | null
+          created_at?: string
+          description?: string
+          id?: string
+          image_path?: string | null
+          name?: string
+          published?: boolean
+          slug?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string
+          id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string
+          id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      report_jobs: {
+        Row: {
+          attempts: number
+          created_at: string
+          id: string
+          next_attempt_at: string | null
+          order_id: string
+          safe_error: string | null
+          status: string
+        }
+        Insert: {
+          attempts?: number
+          created_at?: string
+          id?: string
+          next_attempt_at?: string | null
+          order_id: string
+          safe_error?: string | null
+          status?: string
+        }
+        Update: {
+          attempts?: number
+          created_at?: string
+          id?: string
+          next_attempt_at?: string | null
+          order_id?: string
+          safe_error?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "report_jobs_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      report_templates: {
+        Row: {
+          created_at: string
+          id: string
+          sections: Json
+          service_slug: string
+          title: string
+          version: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          sections?: Json
+          service_slug: string
+          title: string
+          version?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          sections?: Json
+          service_slug?: string
+          title?: string
+          version?: number
+        }
+        Relationships: []
+      }
+      reports: {
+        Row: {
+          calculations: Json
+          created_at: string
+          id: string
+          order_id: string
+          storage_path: string
+          user_id: string
+        }
+        Insert: {
+          calculations?: Json
+          created_at?: string
+          id?: string
+          order_id: string
+          storage_path: string
+          user_id: string
+        }
+        Update: {
+          calculations?: Json
+          created_at?: string
+          id?: string
+          order_id?: string
+          storage_path?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reports_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      service_settings: {
+        Row: {
+          enabled: boolean
+          price_paise: number | null
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          enabled?: boolean
+          price_paise?: number | null
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          enabled?: boolean
+          price_paise?: number | null
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          role: string
+          user_id: string
+        }
+        Insert: {
+          role: string
+          user_id: string
+        }
+        Update: {
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: { Args: { _role: string; _user_id: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
