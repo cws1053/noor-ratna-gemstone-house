@@ -1,5 +1,7 @@
 # Noor Ratna upgrade
 
+- [x] Add slow breathing banner movement, Parina photo illumination and gold accent pulses. Verified changing animation frames, catalogue navigation, no overflow at 390/649/1280px and stopped animations with reduced motion.
+
 - [x] Apply closer reference colors, compact navigation, golden Navratna banner, rounded actions, collection and planetary guide sections; keep Noor Ratna prices, Parina branding and existing features. Do not copy competitor claims, removed Rudraksha, or unsupplied videos. Seven public pages verified on desktop/phone; routing test passed.
 
 - [x] Align presentation with the inspected shreedevratna.com first-screen reference: dark editorial banner, outlined category label, prominent brand, gemstone/planet browsing strip and refined catalogue cards. Preserve chosen colors, existing details/features and Parina branding; seven public pages checked on desktop and phone.
