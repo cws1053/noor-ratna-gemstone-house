@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Sparkles, Gem as GemIcon, ScrollText } from "lucide-react";
 import portrait from "@/assets/parina-brand-banner.jpg";
+import navratnaBanner from "@/assets/navratna-royal-banner.jpg";
 import healing from "@/assets/parina-healing-banner.jpg";
 import { SiteLayout, SectionTitle, GemCard } from "@/components/site/SiteLayout";
 import { gems, WHATSAPP, PHONE } from "@/lib/gems";
@@ -32,17 +33,18 @@ const stats = [["9", "Sacred Navratna"], ["Personal", "Consultations"], ["Tarot"
 function Home() {
   return (
     <SiteLayout>
-      <section className="parina-hero relative overflow-hidden">
-        <img src={portrait} alt="Parina Agarwal of Noor Ratna" width={1264} height={848} fetchPriority="high" className="parina-hero-image" />
-        <div className="parina-hero-content mx-auto max-w-7xl px-5">
-          <div className="min-w-0 max-w-xl">
+      <section className="reference-hero relative overflow-hidden">
+        <img src={navratnaBanner} alt="Navratna gemstones arranged on an ornate gold plate" width={1536} height={864} fetchPriority="high" className="reference-hero-image" />
+        <div className="reference-hero-content mx-auto max-w-6xl px-5">
+          <div className="reference-hero-copy min-w-0">
             <p className="eyebrow inline-flex border border-gold/40 rounded-full px-4 py-2">Gemstones · Tarot · Traditional healing</p>
-            <h1 className="mt-5 text-4xl sm:text-5xl md:text-6xl leading-tight text-foreground">Noor Ratna <span className="block mt-3 text-2xl sm:text-3xl md:text-4xl text-gold-gradient">by Parina Agarwal</span></h1>
-            <p className="mt-5 font-serif text-xl text-muted-foreground max-w-lg">A personal journey with Parina — through Navratna gemstones, reflective tarot readings and traditional healing.</p>
+            <h1 className="mt-5 text-foreground">Noor Ratna<br /><span className="font-serif italic text-gold-gradient">Gemstones</span> for a<br />brighter life.</h1>
+            <p className="mt-5 text-base text-muted-foreground max-w-lg">Explore the sacred nine gemstones and their traditional planetary associations. Personal guidance, tarot and healing with Parina Agarwal.</p>
             <div className="mt-6 grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex gap-3">
-              <Button asChild className="h-12"><Link to="/navratna">Explore Navratna</Link></Button>
-              <Button asChild variant="outline" className="h-12 text-primary"><a href={WHATSAPP}>Consult Now</a></Button>
+              <Button asChild className="h-12 rounded-full"><Link to="/navratna">Explore Navratna</Link></Button>
+              <Button asChild variant="outline" className="h-12 rounded-full text-primary"><a href={WHATSAPP}>Consult Now</a></Button>
             </div>
+            <Link to="/about" className="reference-hero-byline"><img src={portrait} alt="Parina Agarwal" width={48} height={48} /><span><span className="block text-primary text-sm">By Parina Agarwal</span><span className="text-muted-foreground text-xs">The face of Noor Ratna</span></span></Link>
           </div>
         </div>
       </section>
