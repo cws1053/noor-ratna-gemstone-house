@@ -22,10 +22,10 @@ export const Route = createFileRoute("/")({
 });
 
 const features = [
-  { icon: ScrollText, t: "Expert Astrology", d: "Every stone recommended after studying your birth chart." },
-  { icon: GemIcon, t: "Finest Origins", d: "Sourced from Ceylon, Burma, Colombia & Basra." },
-  { icon: ShieldCheck, t: "Lab Certified", d: "Ask for the certification details of the stone being offered." },
-  { icon: Sparkles, t: "Energised", d: "Pran-pratishtha performed with Vedic mantras." },
+  { icon: ScrollText, t: "Personal Guidance", d: "Discuss your birth details and questions with Parina Agarwal." },
+  { icon: GemIcon, t: "Your Choice of Gem", d: "Larger-carat and special gemstones are available on request." },
+  { icon: ShieldCheck, t: "Certification Details", d: "Ask for the certification details of the stone being offered." },
+  { icon: Sparkles, t: "Tarot & Healing", d: "Book personal tarot readings and traditional healing sessions." },
 ];
 
 const stats = [["9", "Sacred Navratna"], ["Personal", "Consultations"], ["Tarot", "Reflective guidance"]];
@@ -91,6 +91,18 @@ function Home() {
         </div>
       </section>
 
+      <section className="py-20 border-y bg-card/40">
+        <div className="mx-auto max-w-6xl px-5">
+          <SectionTitle eyebrow="The planetary guide" title="Every Planet Has Its Gem" sub="Discover the traditional Navratna associations. Consult Parina before choosing a gemstone for personal guidance." />
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-5">
+            {gems.map((g) => <Link to="/navratna/$slug" params={{ slug: g.slug }} key={g.slug} className="group text-center py-4">
+              <img src={g.image} alt={g.name} width={96} height={96} loading="lazy" className="w-20 h-20 mx-auto rounded-full border border-gold/30 object-cover" />
+              <p className="mt-4 text-primary font-display text-sm">{g.planet.split(" · ")[0]}</p><p className="mt-1 text-sm text-muted-foreground">{g.local}</p>
+            </Link>)}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-maroon text-maroon-foreground py-14">
         <div className="mx-auto max-w-5xl px-5 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
           {stats.map(([n, l]) => (
@@ -100,7 +112,7 @@ function Home() {
       </section>
 
       <section className="py-20 px-5 text-center">
-        <SectionTitle eyebrow="Personal Consultation" title="Find your perfect gemstone" sub="Share your birth details with our Jyotish consultants and receive a horoscope-matched, certified gem." />
+        <SectionTitle eyebrow="Personal Consultation" title="Find your perfect gemstone" sub="Share your birth details and explore gemstone options with Parina Agarwal. Quality, weight, certification and availability determine the final price." />
         <div className="flex justify-center gap-4 flex-wrap">
           <a href={`tel:+${PHONE}`} className="btn-outline text-primary">Call Now</a>
           <a href={WHATSAPP} className="btn-gold">WhatsApp</a>
