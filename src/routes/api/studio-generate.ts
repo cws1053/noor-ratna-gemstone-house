@@ -10,13 +10,15 @@ export const Route = createFileRoute("/api/studio-generate")({ server: { handler
   const { studioAuth } = await import("@/lib/studio-auth.server");
   const auth = await studioAuth(request, url, key);
   if (!auth) return Response.json({ error: "Administrator access is required." }, { status: 403 });
+  const { client, userId } = auth;
   const parsed = z.object({ id: z.string().uuid() }).safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Choose a saved report." }, { status: 400 });
   const access = await auth.client.from("studio_ai_access").select("paused,reason").eq("id", "report-studio").maybeSingle();
   if (access.error) return Response.json({ error: "AI access could not be checked." }, { status: 503 });
   if (access.data?.paused) return Response.json({ error: access.data.reason ?? "AI is paused." }, { status: 403 });
   const report = await auth.client.from("studio_reports").select("*").eq("id", parsed.data.id).eq("owner_id", auth.userId).single();
-  if (report.error) return Response.json({ error: "Report not found." }, { status: 404 });
+  if (report.error || !report.data) return Response.json({ error: "Report not found." }, { status: 404 });
+  const reportId = report.data.id;
   const claim = await auth.client.from("studio_reports").update({ status: "generating", safe_error: null, updated_at: new Date().toISOString() }).eq("id", report.data.id).in("status", ["draft", "failed", "cancelled"]).select("id").maybeSingle();
   if (claim.error || !claim.data) return Response.json({ error: "This report is already completed or generating." }, { status: 409 });
   const { createResponsesCall } = await import("@/lib/studio-ai/responses.server");
@@ -38,8 +40,8 @@ export const Route = createFileRoute("/api/studio-generate")({ server: { handler
       try { const body = JSON.parse(object.responseBody); message = body.message ?? body.error?.message ?? message; if (body.type === "credit_limit_reached" || body.props?.requires === "admin_action") requires = "admin_action"; } catch { /* keep safe SDK message */ }
     }
     message = message.slice(0, 1200);
-    await auth.client.from("studio_reports").update({ status: request.signal.aborted ? "cancelled" : "failed", safe_error: message }).eq("id", report.data.id);
-    if ([402, 403, 404].includes(status)) await auth.client.from("studio_ai_access").upsert({ id: "report-studio", paused: true, reason: message, status_code: status, requires: status === 404 ? "provider_access" : requires, updated_at: new Date().toISOString() });
+    await client.from("studio_reports").update({ status: request.signal.aborted ? "cancelled" : "failed", safe_error: message }).eq("id", reportId).eq("owner_id", userId);
+    if ([402, 403, 404].includes(status)) await client.from("studio_ai_access").upsert({ id: "report-studio", paused: true, reason: message, status_code: status, requires: status === 404 ? "provider_access" : requires, updated_at: new Date().toISOString() });
     return { status, message };
   }
   if (!first.done && first.value.type === "error") { const error = await failure(first.value.error); return Response.json({ error: error.message }, { status: error.status }); }

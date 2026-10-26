@@ -22,7 +22,7 @@ export function loShuGrid(date: string) {
   const birth = birthNumbers(date);
   const digits = [...birth.birthDate.replace(/-/g, "")].map(Number).filter(digit => digit !== 0);
   const counts = Object.fromEntries(Array.from({ length: 9 }, (_, index) => [index + 1, digits.filter(digit => digit === index + 1).length]));
-  return { layout: loShuLayout, counts, missing: Object.keys(counts).map(Number).filter(n => counts[n] === 0), repeated: Object.keys(counts).map(Number).filter(n => counts[n] > 1), convention: "DOB digits only; zeros excluded; no derived numbers added", version: "lo-shu-dob-v1" };
+  return { layout: loShuLayout, counts, missing: Object.keys(counts).map(Number).filter(n => (counts[n] ?? 0) === 0), repeated: Object.keys(counts).map(Number).filter(n => (counts[n] ?? 0) > 1), convention: "DOB digits only; zeros excluded; no derived numbers added", version: "lo-shu-dob-v1" };
 }
 
 export const studioInputSchema = z.object({
@@ -34,7 +34,7 @@ export const studioInputSchema = z.object({
   candidates: z.array(z.string().trim().min(1).max(120)).max(12).default([]),
   cards: z.array(z.object({ name: z.enum(tarotDeck as [string, ...string[]]), reversed: z.boolean() })).max(3).default([]),
   chartText: z.string().trim().max(18000).default(""),
-  consent: z.literal(true, { error: "Client consent is required." }),
+  consent: z.literal(true, { errorMap: () => ({ message: "Client consent is required." }) }),
 });
 export type StudioInput = z.infer<typeof studioInputSchema>;
 export function studioCalculations(input: StudioInput) {
