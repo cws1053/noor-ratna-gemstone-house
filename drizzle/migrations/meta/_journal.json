@@ -15,6 +15,13 @@
       "when": 1792987877460,
       "tag": "0001_noor_ratna_storage_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792988149207,
+      "tag": "0002_restrict_profile_trigger_execution",
+      "breakpoints": true
     }
   ]
 }
