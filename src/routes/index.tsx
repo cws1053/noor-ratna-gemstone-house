@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Sparkles, Gem as GemIcon, ScrollText } from "lucide-react";
 import portrait from "@/assets/parina-aura-banner.jpg";
-import navratnaBanner from "@/assets/navratna-royal-banner.jpg";
 import healing from "@/assets/parina-healing-aura.jpg";
 import { SiteLayout, SectionTitle, GemCard } from "@/components/site/SiteLayout";
 import { gems, WHATSAPP, PHONE } from "@/lib/gems";
@@ -37,7 +36,6 @@ function Home() {
   return (
     <SiteLayout>
       <section className="reference-hero relative overflow-hidden">
-        <img src={navratnaBanner} alt="" width={1536} height={864} className="reference-hero-image scene-background" />
         <RotatingGems />
         <div className="reference-hero-content mx-auto max-w-6xl px-5">
           <div className="reference-hero-copy min-w-0">
