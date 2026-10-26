@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X, Phone, MessageCircle } from "lucide-react";
-import logo from "@/assets/logo.png.asset.json";
+import logo from "@/assets/noor-ratna-logo.png";
 import { PHONE, PHONE_DISPLAY, WHATSAPP } from "@/lib/gems";
 import { Button } from "@/components/ui/button";
 import { useCustomerSession } from "./CustomerSession";
@@ -24,6 +24,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   const { user, loading } = useCustomerSession();
   const navigate = useNavigate();
   const query = useQueryClient();
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
   async function signOut() { await query.cancelQueries(); query.clear(); await supabase.auth.signOut(); await navigate({ to: "/auth", replace: true }); }
   return (
     <div className="min-h-screen flex flex-col">
@@ -31,9 +37,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         Noor Ratna by Parina Agarwal · Gemstones & personal guidance
       </div>
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b">
-        <div className="mx-auto max-w-7xl flex items-center justify-between px-5 h-20">
-          <Link to="/" className="flex items-center">
-            <div><img src={logo.url} alt="Noor Ratna" className="h-12 w-auto" /><span className="block text-xs text-primary text-center">by Parina Agarwal</span></div>
+        <div className="mx-auto max-w-7xl grid grid-cols-[minmax(0,1fr)_auto] xl:flex items-center justify-between gap-4 px-5 h-24">
+          <Link to="/" className="flex min-w-0 items-center" aria-label="Noor Ratna home" onClick={() => setOpen(false)}>
+            <div><img src={logo} alt="Noor Ratna" className="h-14 w-28 object-contain" /><span className="block text-xs text-primary text-center">by Parina Agarwal</span></div>
           </Link>
           <nav className="hidden xl:flex gap-5">
             {nav.map((n) => (
@@ -45,19 +51,19 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="hidden xl:flex gap-2 items-center"><Button asChild variant="outline"><Link to={user ? "/account" : "/auth"}>{loading ? "Account" : user ? "My account" : "Sign in"}</Link></Button>{user && <Button variant="ghost" onClick={signOut}>Sign out</Button>}</div>
-          <Button variant="ghost" size="icon" className="xl:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
+          <Button variant="ghost" size="icon" className="xl:hidden shrink-0" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Menu"} aria-controls="mobile-navigation" aria-expanded={open}>
             {open ? <X /> : <Menu />}
           </Button>
         </div>
         {open && (
-          <nav className="xl:hidden border-t bg-background px-5 py-4 flex flex-col gap-4 max-h-[70dvh] overflow-y-auto">
+          <nav id="mobile-navigation" className="xl:hidden border-t bg-background px-5 py-3 flex flex-col max-h-[calc(100dvh-9rem)] overflow-y-auto">
             {nav.map((n) => (
-              <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="tracking-[0.15em] uppercase text-sm">
+              <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="min-h-11 flex items-center border-b tracking-[0.15em] uppercase text-sm" activeOptions={{ exact: n.to === "/" }} activeProps={{ className: "text-primary font-medium" }}>
                 {n.label}
               </Link>
             ))}
-            <a href={WHATSAPP} className="btn-gold">Consult Now</a>
-            <Link to={user ? "/account" : "/auth"} onClick={() => setOpen(false)}>{user ? "My account" : "Sign in"}</Link>
+            <Button asChild className="mt-4"><a href={WHATSAPP}>Consult Now</a></Button>
+            <Link className="min-h-11 flex items-center" to={user ? "/account" : "/auth"} onClick={() => setOpen(false)}>{user ? "My account" : "Sign in"}</Link>
             {user && <Button variant="outline" onClick={signOut}>Sign out</Button>}
           </nav>
         )}
@@ -86,7 +92,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </div>
         <div className="border-t border-gold/30 text-center text-xs py-5"><div className="flex flex-wrap justify-center gap-5 mb-4"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/refunds">Refunds</Link><Link to="/disclaimer">Disclaimer</Link></div><p className="opacity-70">© {new Date().getFullYear()} Noor Ratna by Parina Agarwal. All rights reserved.</p></div>
       </footer>
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
+      <div className="contact-actions fixed z-50 flex flex-col gap-3">
         <a href={`tel:+${PHONE}`} aria-label="Call" className="h-12 w-12 rounded-full bg-primary text-primary-foreground grid place-items-center shadow-gem"><Phone size={20} /></a>
         <a href={WHATSAPP} aria-label="WhatsApp" className="h-12 w-12 rounded-full bg-gold-gradient text-accent-foreground grid place-items-center shadow-gem"><MessageCircle size={20} /></a>
       </div>
@@ -96,9 +102,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
 export function SectionTitle({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
   return (
-    <div className="text-center max-w-2xl mx-auto mb-12">
+    <div className="text-center max-w-2xl mx-auto mb-8 md:mb-12">
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-3 text-3xl md:text-4xl text-primary">{title}</h2>
+      <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl text-primary">{title}</h2>
       <div className="mx-auto mt-4 h-px w-24 bg-gold-gradient" />
       {sub && <p className="mt-4 font-serif text-lg text-muted-foreground">{sub}</p>}
     </div>

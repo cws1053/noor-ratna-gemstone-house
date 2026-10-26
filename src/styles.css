@@ -80,9 +80,23 @@
   h1, h2, h3 { font-family: var(--font-display); }
   * { letter-spacing: 0 !important; }
   input, textarea, select { min-width: 0; }
+  main { min-width: 0; }
+  main p, main h1, main h2, main h3 { overflow-wrap: anywhere; }
   select, option { background-color: var(--popover); color: var(--foreground); }
   .bg-card { backdrop-filter: blur(16px); }
   button.bg-primary { background: var(--gradient-gold); color: var(--primary-foreground); }
+}
+
+.contact-actions {
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 767px) {
+  input, textarea, select { font-size: 16px; }
+  main > section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  footer { padding-bottom: 5rem; }
+  .btn-gold, .btn-outline { min-height: 44px; }
 }
 
 @utility form-field {

@@ -4,6 +4,7 @@ import hero from "@/assets/hero.jpg";
 import tarot from "@/assets/tarot.jpg";
 import { SiteLayout, SectionTitle, GemCard } from "@/components/site/SiteLayout";
 import { gems, WHATSAPP, PHONE } from "@/lib/gems";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,17 +33,17 @@ function Home() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden">
-        <div className="mx-auto max-w-7xl px-5 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
-          <div>
+        <div className="mx-auto max-w-7xl px-5 py-9 sm:py-12 md:py-20 grid md:grid-cols-2 gap-7 md:gap-12 items-center">
+          <div className="min-w-0">
             <p className="eyebrow">Vedic Astrology · Gemstones</p>
-            <h1 className="mt-5 text-4xl md:text-6xl leading-tight text-primary">Noor Ratna <span className="text-gold-gradient">by Parina Agarwal</span></h1>
-            <p className="mt-6 font-serif text-xl text-muted-foreground max-w-lg">Navratna gemstones, traditional guidance and personal tarot readings — selected with care for your journey.</p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link to="/navratna" className="btn-gold">Explore Navratna</Link>
-              <a href={WHATSAPP} className="btn-outline text-primary">Consult Now</a>
+            <h1 className="mt-4 text-3xl sm:text-4xl md:text-6xl leading-tight text-primary">Noor Ratna <span className="block mt-2 text-2xl sm:text-3xl md:text-4xl text-gold-gradient">by Parina Agarwal</span></h1>
+            <p className="mt-5 font-serif text-xl text-muted-foreground max-w-lg">Navratna gemstones, traditional guidance and personal tarot readings — selected with care for your journey.</p>
+            <div className="mt-6 grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex gap-3">
+              <Button asChild className="h-12"><Link to="/navratna">Explore Navratna</Link></Button>
+              <Button asChild variant="outline" className="h-12 text-primary"><a href={WHATSAPP}>Consult Now</a></Button>
             </div>
           </div>
-          <img src={hero} alt="Noor Ratna Navratna gemstones" width={1600} height={1104} className="w-full shadow-gem" />
+          <img src={hero} alt="Noor Ratna Navratna gemstones" width={1600} height={1104} className="w-full aspect-[1600/1104] object-cover shadow-gem" />
         </div>
       </section>
 
@@ -79,7 +80,7 @@ function Home() {
       </section>
 
       <section className="bg-maroon text-maroon-foreground py-14">
-        <div className="mx-auto max-w-5xl px-5 grid grid-cols-2 md:grid-cols-3 gap-8 text-center">
+        <div className="mx-auto max-w-5xl px-5 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
           {stats.map(([n, l]) => (
             <div key={l}><p className="font-display text-4xl text-gold-gradient">{n}</p><p className="mt-2 text-xs tracking-[0.2em] uppercase opacity-80">{l}</p></div>
           ))}
