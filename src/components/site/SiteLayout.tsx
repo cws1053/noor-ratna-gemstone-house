@@ -8,6 +8,7 @@ import { useCustomerSession } from "./CustomerSession";
 import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
+import { ParinaBrand } from "./ParinaBrand";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -39,7 +40,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b">
         <div className="mx-auto max-w-7xl grid grid-cols-[minmax(0,1fr)_auto] xl:flex items-center justify-between gap-4 px-5 h-24">
           <Link to="/" className="flex min-w-0 items-center" aria-label="Noor Ratna home" onClick={() => setOpen(false)}>
-            <div><img src={logo} alt="Noor Ratna" className="h-14 w-28 object-contain" /><span className="block text-xs text-primary text-center">by Parina Agarwal</span></div>
+            <div className="flex items-center gap-3"><img src={logo} alt="Noor Ratna" className="h-14 w-24 object-contain shrink-0" /><div className="min-w-0"><p className="font-display text-primary text-sm sm:text-base">Noor Ratna</p><span className="block text-xs text-muted-foreground mt-1">by Parina Agarwal</span></div></div>
           </Link>
           <nav className="hidden xl:flex gap-5">
             {nav.map((n) => (
@@ -68,7 +69,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </nav>
         )}
       </header>
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">{children}<ParinaBrand /></main>
       <footer className="bg-maroon text-maroon-foreground mt-20">
         <div className="mx-auto max-w-7xl px-5 py-14 grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
@@ -113,7 +114,7 @@ export function SectionTitle({ eyebrow, title, sub }: { eyebrow: string; title: 
 
 export function GemCard({ g }: { g: import("@/lib/gems").Gem }) {
   return (
-    <Link to="/navratna/$slug" params={{ slug: g.slug }} className="group block bg-card border hover:shadow-gem transition-shadow">
+    <Link to="/navratna/$slug" params={{ slug: g.slug }} className="group block bg-card border rounded-lg overflow-hidden hover:shadow-gem transition-shadow">
       <div className="overflow-hidden aspect-square">
         <img src={g.image} alt={g.name} loading="lazy" width={816} height={816} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
       </div>

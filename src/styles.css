@@ -96,6 +96,19 @@
   bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
+.parina-hero { background: var(--background); }
+.parina-hero-image { display: block; width: 100%; height: 270px; object-fit: cover; object-position: right top; }
+.parina-hero-content { position: relative; padding-top: 1.5rem; padding-bottom: 2rem; }
+@media (min-width: 768px) {
+  .parina-hero { min-height: 600px; }
+  .parina-hero-image { position: absolute; inset: 0; height: 100%; object-position: center top; }
+  .parina-hero-content { padding-top: 8rem; padding-bottom: 8rem; }
+  .parina-hero-content > div { max-width: 48%; }
+}
+@media (max-width: 767px) {
+  main > section.parina-hero { padding-top: 0; padding-bottom: 0; }
+}
+
 @keyframes gentle-entrance {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }

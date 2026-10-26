@@ -1,5 +1,9 @@
 # Noor Ratna upgrade
 
+- [x] Align presentation with the inspected shreedevratna.com first-screen reference: dark editorial banner, outlined category label, prominent brand, gemstone/planet browsing strip and refined catalogue cards. Preserve chosen colors, existing details/features and Parina branding; seven public pages checked on desktop and phone.
+
+- [x] Make Parina the face of the website with source-photo banners, a personal home/about presentation and shared branding on every existing page. Seven public pages checked at desktop and phone widths; banner loading and consultation links verified.
+
 - [x] Add smooth, restrained entrances and card/button/menu transitions; preserve reduced-motion accessibility. Browser confirmed card lift, menu interaction, reduced-motion opt-out and no runtime errors.
 
 - [x] Replace website colors with the latest Deep Void, Nebula Purple, Astral Violet, Cosmic Gold, Mystic Lilac and white reference. Desktop and phone screenshots checked; no overflow or runtime errors.
