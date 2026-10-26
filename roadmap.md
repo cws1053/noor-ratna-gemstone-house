@@ -1,6 +1,6 @@
 # Noor Ratna upgrade
 
-- [ ] Strengthen Parina’s hand magic and aura; refine the gemstone wheel with breathing illumination and verify pause/reduced-motion behavior on phones and desktop.
+- [x] Strengthen Parina’s hand magic and aura; refine the gemstone wheel with breathing illumination. Image loading, breathing, pause/resume, reduced motion and no overflow verified at 390/649/1280px.
 
 - [x] Replace thumbnail orbit with reference-style rotating gold gemstone plate beside Parina; update all displayed Parina photos with gold-violet aura and magical hand effects. Rotation/pause, banner loading, mobile widths and reduced motion verified at 390/649/1280px.
 
