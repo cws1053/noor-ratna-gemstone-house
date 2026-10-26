@@ -40,33 +40,33 @@
 
 :root {
   --radius: 0.25rem;
-  --background: #0B0414;
-  --foreground: #F8F2E6;
-  --card: color-mix(in srgb, #1B0F30 75%, transparent);
-  --card-foreground: #F8F2E6;
-  --popover: #1B0F30;
-  --popover-foreground: #F8F2E6;
-  --primary: #E2C785;
-  --primary-foreground: #110620;
-  --secondary: #110620;
-  --secondary-foreground: #F8F2E6;
-  --muted: #1B0F30;
-  --muted-foreground: #C9BDD4;
+  --background: #0C0614;
+  --foreground: #FFFFFF;
+  --card: #25123E;
+  --card-foreground: #FFFFFF;
+  --popover: #25123E;
+  --popover-foreground: #FFFFFF;
+  --primary: #D4AF37;
+  --primary-foreground: #0C0614;
+  --secondary: #512B81;
+  --secondary-foreground: #FFFFFF;
+  --muted: #25123E;
+  --muted-foreground: #A992CC;
   --accent: #D4AF37;
-  --accent-foreground: #110620;
+  --accent-foreground: #0C0614;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: color-mix(in srgb, #CDB373 30%, transparent);
-  --input: color-mix(in srgb, #CDB373 50%, transparent);
+  --border: #512B81;
+  --input: #512B81;
   --ring: #D4AF37;
-  --gold: #E2C785;
-  --gold-light: #FFE8A3;
-  --maroon: #110620;
+  --gold: #D4AF37;
+  --gold-light: #D4AF37;
+  --maroon: #25123E;
   --emerald: #83D5AD;
-  --maroon-foreground: #F8F2E6;
-  --gradient-gold: linear-gradient(135deg, #FFE8A3 0%, #D4AF37 50%, #AA7C11 100%);
-  --gradient-canvas: linear-gradient(160deg, #0B0414, #110620);
-  --shadow-gem: 0 14px 40px -12px rgba(212, 175, 55, 0.15);
+  --maroon-foreground: #FFFFFF;
+  --gradient-gold: linear-gradient(135deg, var(--gold), var(--gold));
+  --gradient-canvas: linear-gradient(160deg, var(--background), var(--background));
+  --shadow-gem: 0 14px 40px -12px color-mix(in srgb, var(--secondary) 45%, transparent);
 }
 
 @layer base {

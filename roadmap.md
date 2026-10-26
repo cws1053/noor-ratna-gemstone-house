@@ -1,5 +1,7 @@
 # Noor Ratna upgrade
 
+- [ ] Replace website colors with the latest Deep Void, Nebula Purple, Astral Violet, Cosmic Gold, Mystic Lilac and white reference.
+
 - [x] Provide a transparent PNG of the existing logo and improve phone layouts without changing features. Checked six public pages at 320, 390, 649 and 1280px; menu and WhatsApp form verified with no runtime errors.
 
 - [x] Apply the UI colors from the user's uploaded screenshot.
