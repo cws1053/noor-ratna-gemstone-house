@@ -119,23 +119,19 @@
 .scene-background { opacity: 0.15; }
 .hero-brand-scene { position: absolute; right: 2%; top: 40px; width: 50%; height: 560px; }
 .hero-parina { position: absolute; width: 61%; height: 100%; object-fit: contain; object-position: bottom; right: 0; bottom: 0; }
-.gem-orbit { position: absolute; width: 310px; height: 310px; left: -15px; top: 135px; border-radius: 50%; }
-.gemstone-plate { isolation: isolate; }
-.gemstone-plate img { filter: drop-shadow(0 0 12px var(--aura-gold)); }
-.gem-illumination { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; pointer-events: none; }
-.gem-light { position: absolute; width: 23%; height: 19%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(ellipse, color-mix(in oklab, var(--gem-light-color) 42%, transparent), color-mix(in oklab, var(--gem-light-color) 18%, transparent) 45%, transparent 72%); mix-blend-mode: screen; opacity: 0.65; }
-.gem-light-ruby { left: 49%; top: 32%; --gem-light-color: var(--gem-ruby); }
-.gem-light-emerald { left: 30%; top: 39%; --gem-light-color: var(--gem-emerald); }
-.gem-light-sapphire { left: 67%; top: 40%; --gem-light-color: var(--gem-sapphire); }
-.gem-light-yellow-sapphire { left: 23%; top: 53%; --gem-light-color: var(--gem-yellow-sapphire); }
-.gem-light-diamond { left: 49%; top: 53%; --gem-light-color: var(--gem-diamond); }
-.gem-light-pearl { left: 75%; top: 54%; --gem-light-color: var(--gem-pearl); }
-.gem-light-coral { left: 30%; top: 68%; --gem-light-color: var(--gem-coral); }
-.gem-light-cats-eye { left: 68%; top: 69%; --gem-light-color: var(--gem-cats-eye); }
-.gem-light-hessonite { left: 49%; top: 76%; --gem-light-color: var(--gem-hessonite); }
-.gemstone-plate::before, .gemstone-plate::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; }
-.gemstone-plate::before { inset: 3%; border: 1px solid var(--aura-gold); box-shadow: var(--aura-shadow); }
-.gemstone-plate::after { inset: -3%; border: 1px solid var(--aura-gold); border-inline-color: transparent; opacity: 0.65; }
+.scattered-gems { position: absolute; width: 54%; height: 78%; left: -3%; top: 12%; }
+.scattered-gem { position: absolute; width: 25%; aspect-ratio: 1; border-radius: 50%; }
+.scattered-gem img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 1px solid color-mix(in oklab, var(--gem-color) 40%, transparent); }
+.scattered-gem::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 1px solid var(--gem-color); box-shadow: 0 0 18px color-mix(in oklab, var(--gem-color) 65%, transparent), inset 0 0 8px color-mix(in oklab, var(--gem-color) 35%, transparent); opacity: 0; pointer-events: none; }
+.scattered-gem-emerald-panna { left: 9%; top: 7%; --gem-color: var(--gem-emerald); }
+.scattered-gem-diamond-heera { left: 65%; top: 2%; --gem-color: var(--gem-diamond); }
+.scattered-gem-ruby-manik { left: 38%; top: 24%; --gem-color: var(--gem-ruby); }
+.scattered-gem-pearl-moti { left: 1%; top: 36%; --gem-color: var(--gem-pearl); }
+.scattered-gem-blue-sapphire-neelam { left: 72%; top: 35%; --gem-color: var(--gem-sapphire); }
+.scattered-gem-red-coral-moonga { left: 33%; top: 55%; --gem-color: var(--gem-coral); }
+.scattered-gem-yellow-sapphire-pukhraj { left: 0%; top: 70%; --gem-color: var(--gem-yellow-sapphire); }
+.scattered-gem-cats-eye-lahsuniya { left: 69%; top: 69%; --gem-color: var(--gem-cats-eye); }
+.scattered-gem-hessonite-gomed { left: 36%; top: 83%; --gem-color: var(--gem-hessonite); }
 .hero-parina { filter: drop-shadow(0 0 10px var(--aura-gold)) drop-shadow(0 0 18px var(--aura-violet)); }
 .hand-enchantment { position: absolute; right: 11%; bottom: 11%; width: 37%; height: 12%; pointer-events: none; border-radius: 50%; border: 1px solid var(--gold-light); border-inline-color: transparent; box-shadow: 0 0 12px var(--aura-gold); transform: rotate(-12deg); }
 .hand-enchantment::after { content: ""; position: absolute; inset: -25% 5%; border: 1px solid var(--aura-gold); border-radius: 50%; transform: rotate(24deg); }
@@ -165,7 +161,7 @@
   .reference-hero-copy { max-width: 100%; }
   .reference-hero-copy h1 { font-size: 2.5rem; }
   .hero-brand-scene { top: 0; right: 2%; width: 96%; height: 330px; }
-  .gem-orbit { width: 200px; height: 200px; top: 68px; left: 0; }
+  .scattered-gems { width: 53%; height: 82%; top: 5%; left: 1%; }
   .orbit-position { left: calc(50% - 25px); top: calc(50% - 25px); width: 50px; height: 50px; }
   .orbit-gem { width: 50px; height: 50px; }
   .gem-orbit { scale: 1; transform-origin: center; }
@@ -221,7 +217,7 @@
   0%, 100% { filter: brightness(1) drop-shadow(0 0 8px var(--aura-gold)); }
   50% { filter: brightness(1.06) drop-shadow(0 0 16px var(--aura-gold)); }
 }
-@keyframes gem-radiance { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+@keyframes gem-spotlight { 0%, 11.111%, 100% { opacity: 0; } 2%, 8% { opacity: 1; } }
 @keyframes aura-breath {
   0%, 100% { scale: 0.98; opacity: 0.45; }
   50% { scale: 1.06; opacity: 0.95; }
@@ -233,12 +229,15 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .gem-light { animation: gem-radiance 6s ease-in-out infinite; }
-  .gem-light:nth-child(3n + 2) { animation-delay: -2s; }
-  .gem-light:nth-child(3n) { animation-delay: -4s; }
-  .gemstone-plate img { animation: wheel-breath 7s ease-in-out infinite; }
-  .gemstone-plate::before, .gemstone-plate::after { animation: aura-breath 7s ease-in-out infinite; }
-  .gemstone-plate::after { animation-delay: -3.5s; }
+  .scattered-gem::after { animation: gem-spotlight 18s ease-in-out infinite; }
+  .scattered-gem:nth-child(2)::after { animation-delay: -16s; }
+  .scattered-gem:nth-child(3)::after { animation-delay: -14s; }
+  .scattered-gem:nth-child(4)::after { animation-delay: -12s; }
+  .scattered-gem:nth-child(5)::after { animation-delay: -10s; }
+  .scattered-gem:nth-child(6)::after { animation-delay: -8s; }
+  .scattered-gem:nth-child(7)::after { animation-delay: -6s; }
+  .scattered-gem:nth-child(8)::after { animation-delay: -4s; }
+  .scattered-gem:nth-child(9)::after { animation-delay: -2s; }
   .hand-enchantment { animation: hand-magic 6s ease-in-out infinite; }
   .orbit-gem { animation: gemstone-counterturn 55s linear infinite; }
   .hero-parina { animation: slow-float 10s ease-in-out infinite; }
