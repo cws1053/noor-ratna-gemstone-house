@@ -104,12 +104,47 @@
 .reference-hero-copy h1 { font-size: 3.5rem; line-height: 1.12; }
 .reference-hero-byline { display: flex; gap: 12px; align-items: center; margin-top: 24px; }
 .reference-hero-byline img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 85% 18%; border: 1px solid var(--gold); }
+.scene-background { opacity: 0.15; }
+.hero-brand-scene { position: absolute; right: 2%; top: 40px; width: 50%; height: 560px; }
+.hero-parina { position: absolute; width: 61%; height: 100%; object-fit: contain; object-position: bottom; right: 0; bottom: 0; }
+.gem-orbit { position: absolute; width: 290px; height: 290px; left: 0; top: 155px; border-radius: 50%; border: 1px solid var(--border); }
+.orbit-position { position: absolute; left: calc(50% - 32px); top: calc(50% - 32px); width: 64px; height: 64px; }
+.orbit-gem { width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 2px solid var(--gold); }
+.orbit-position:nth-child(1) { transform: rotate(0deg) translateY(-120px); }
+.orbit-position:nth-child(2) { transform: rotate(40deg) translateY(-120px); }
+.orbit-position:nth-child(3) { transform: rotate(80deg) translateY(-120px); }
+.orbit-position:nth-child(4) { transform: rotate(120deg) translateY(-120px); }
+.orbit-position:nth-child(5) { transform: rotate(160deg) translateY(-120px); }
+.orbit-position:nth-child(6) { transform: rotate(200deg) translateY(-120px); }
+.orbit-position:nth-child(7) { transform: rotate(240deg) translateY(-120px); }
+.orbit-position:nth-child(8) { transform: rotate(280deg) translateY(-120px); }
+.orbit-position:nth-child(9) { transform: rotate(320deg) translateY(-120px); }
+.orbit-control { position: absolute; left: 125px; top: 280px; border-radius: 50%; }
+.personal-service-banner { isolation: isolate; margin-top: 32px; min-height: 480px; }
+.personal-service-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.personal-service-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--background), color-mix(in oklab, var(--background) 85%, transparent) 35%, transparent 75%); }
+.personal-service-copy { padding-top: 90px; padding-bottom: 90px; }
+.personal-service-copy > div { max-width: 43%; }
+@keyframes gemstone-revolution { to { transform: rotate(360deg); } }
+@keyframes gemstone-counterturn { to { transform: rotate(-360deg); } }
+@keyframes slow-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @media (max-width: 767px) {
   main > section.reference-hero { padding: 0; min-height: 760px; }
   .reference-hero-image { height: 340px; object-position: right center; }
   .reference-hero-content { padding-top: 350px; padding-bottom: 36px; }
   .reference-hero-copy { max-width: 100%; }
   .reference-hero-copy h1 { font-size: 2.5rem; }
+  .hero-brand-scene { top: 0; right: 2%; width: 96%; height: 330px; }
+  .gem-orbit { width: 220px; height: 220px; top: 60px; left: 2%; }
+  .orbit-position { left: calc(50% - 25px); top: calc(50% - 25px); width: 50px; height: 50px; }
+  .orbit-gem { width: 50px; height: 50px; }
+  .gem-orbit { scale: 0.8; transform-origin: center; }
+  .orbit-control { left: calc(2% + 90px); top: 150px; }
+  .personal-service-image { position: relative; height: 300px; object-position: right center; }
+  .personal-service-banner::after { display: none; }
+  .personal-service-copy { padding-top: 24px; padding-bottom: 32px; }
+  .personal-service-copy > div { max-width: 100%; }
+  main > section.personal-service-banner { padding-top: 0; padding-bottom: 0; }
 }
 .parina-hero-image { display: block; width: 100%; height: 270px; object-fit: cover; object-position: right top; }
 .parina-hero-content { position: relative; padding-top: 1.5rem; padding-bottom: 2rem; }
@@ -155,6 +190,13 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .gem-orbit { animation: gemstone-revolution 55s linear infinite; }
+  .orbit-gem { animation: gemstone-counterturn 55s linear infinite; }
+  .hero-parina { animation: slow-float 10s ease-in-out infinite; }
+  .personal-service-image { animation: portrait-breath 12s ease-in-out infinite; }
+  .gem-explorer-detail { animation: gentle-entrance 500ms var(--motion-ease); }
+  .motion-paused .gem-orbit, .motion-paused .orbit-gem, .motion-paused .hero-parina { animation-play-state: paused; }
+  .gem-orbit:focus-within, .gem-orbit:focus-within .orbit-gem { animation-play-state: paused; }
   .parina-hero-image,
   section[aria-label="Personal guidance with Parina Agarwal"] img {
     animation: portrait-breath 12s ease-in-out infinite;

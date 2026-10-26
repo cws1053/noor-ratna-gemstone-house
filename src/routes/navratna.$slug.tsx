@@ -2,7 +2,7 @@ import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { SiteLayout, GemCard } from "@/components/site/SiteLayout";
 import { GEM_PRICE_NOTE, REPORT_DISCLAIMER } from "@/lib/services";
-import { gems, formatINR, WHATSAPP } from "@/lib/gems";
+import { gems, gemGuides, formatINR, WHATSAPP } from "@/lib/gems";
 
 export const Route = createFileRoute("/navratna/$slug")({
   loader: ({ params }) => {
@@ -24,6 +24,7 @@ export const Route = createFileRoute("/navratna/$slug")({
 
 function GemPage() {
   const { gem: g } = Route.useLoaderData();
+  const guide = gemGuides[g.slug];
   const msg = encodeURIComponent(`Namaste, I'm interested in ${g.name} (${g.local}).`);
   return (
     <SiteLayout>
@@ -49,6 +50,11 @@ function GemPage() {
           </div>
         </div>
       </section>
+      {guide && <section className="max-w-7xl mx-auto px-5 pb-12">
+        <h2 className="text-2xl text-primary mb-6">A closer look at {g.name}</h2>
+        <div className="grid md:grid-cols-3 gap-8">{[["About the gemstone", guide.identity], ["Care & keeping", guide.care], ["Before you buy", guide.buying]].map(([title, text]) => <div key={title} className="border-t border-gold/30 pt-5"><h3 className="text-lg text-primary">{title}</h3><p className="mt-3 text-muted-foreground text-sm leading-relaxed">{text}</p></div>)}</div>
+        <details className="mt-8 border-y py-5"><summary className="cursor-pointer text-primary">Is this gemstone suitable for everyone?</summary><p className="mt-4 text-sm text-muted-foreground">Traditional planetary associations are beliefs, not proven guarantees. Discuss suitability with Parina. The information here describes the gem variety, not the condition, origin or certification of an individual stone.</p></details>
+      </section>}
       <p className="mx-auto max-w-7xl px-5 text-sm text-muted-foreground">{REPORT_DISCLAIMER}</p>
       <section className="mx-auto max-w-7xl px-5 py-10">
         <h2 className="text-2xl text-primary text-center mb-8">Other Navratna</h2>
