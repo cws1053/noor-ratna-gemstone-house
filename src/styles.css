@@ -35,17 +35,18 @@
   --color-gold-light: var(--gold-light);
   --color-maroon: var(--maroon);
   --color-maroon-foreground: var(--maroon-foreground);
+  --color-emerald: var(--emerald);
 }
 
 :root {
   --radius: 0.25rem;
   --background: oklch(0.985 0.012 85);
-  --foreground: oklch(0.25 0.04 40);
+  --foreground: oklch(0.25 0.035 260);
   --card: oklch(0.995 0.008 85);
   --card-foreground: oklch(0.25 0.04 40);
   --popover: oklch(0.995 0.008 85);
   --popover-foreground: oklch(0.25 0.04 40);
-  --primary: oklch(0.36 0.11 20);
+  --primary: oklch(0.36 0.14 265);
   --primary-foreground: oklch(0.97 0.02 85);
   --secondary: oklch(0.95 0.025 80);
   --secondary-foreground: oklch(0.3 0.06 40);
@@ -60,10 +61,11 @@
   --ring: oklch(0.72 0.12 78);
   --gold: oklch(0.68 0.12 75);
   --gold-light: oklch(0.85 0.1 85);
-  --maroon: oklch(0.25 0.08 18);
+  --maroon: oklch(0.28 0.09 265);
+  --emerald: oklch(0.46 0.105 165);
   --maroon-foreground: oklch(0.95 0.03 85);
   --gradient-gold: linear-gradient(135deg, oklch(0.6 0.12 65), oklch(0.85 0.11 88), oklch(0.62 0.12 68));
-  --shadow-gem: 0 20px 45px -20px oklch(0.36 0.11 20 / 0.45);
+  --shadow-gem: 0 20px 45px -20px oklch(0.36 0.14 265 / 0.3);
 }
 
 @layer base {
@@ -74,6 +76,13 @@
     font-family: var(--font-sans);
   }
   h1, h2, h3 { font-family: var(--font-display); }
+  * { letter-spacing: 0 !important; }
+  input, textarea, select { min-width: 0; }
+}
+
+@utility form-field {
+  display: block; width: 100%; margin-top: 0.4rem; border: 1px solid var(--border); background: var(--card); color: var(--foreground); padding: 0.7rem 0.85rem; border-radius: var(--radius);
+  &:focus { outline: 2px solid var(--ring); outline-offset: 2px; }
 }
 
 @utility text-gold-gradient {

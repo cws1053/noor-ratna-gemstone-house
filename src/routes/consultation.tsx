@@ -6,6 +6,8 @@ import { WHATSAPP } from "@/lib/gems";
 export const Route = createFileRoute("/consultation")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Free Gemstone Consultation — Noor Ratna" },
       { name: "description", content: "Share your birth details and get a horoscope-matched gemstone recommendation from our astrologers." },
       { property: "og:title", content: "Gemstone Consultation — Noor Ratna" },

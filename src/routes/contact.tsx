@@ -6,6 +6,8 @@ import { PHONE, PHONE_DISPLAY, WHATSAPP } from "@/lib/gems";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Contact Noor Ratna" },
       { name: "description", content: "Call, WhatsApp or email Noor Ratna for gemstone consultations and enquiries." },
       { property: "og:title", content: "Contact Noor Ratna" },

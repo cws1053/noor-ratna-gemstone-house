@@ -15,10 +15,15 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ConsultationRouteImport } from './routes/consultation'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RefundsRouteImport } from './routes/refunds'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as StoreRouteImport } from './routes/store'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as NavratnaIndexRouteImport } from './routes/navratna.index'
 import { Route as NavratnaSlugRouteImport } from './routes/navratna.$slug'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
@@ -53,6 +58,21 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundsRoute = RefundsRouteImport.update({
+  id: '/refunds',
+  path: '/refunds',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -68,9 +88,19 @@ const StoreRoute = StoreRouteImport.update({
   path: '/store',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   id: '/account',
   path: '/account',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const NavratnaIndexRoute = NavratnaIndexRouteImport.update({
@@ -100,10 +130,15 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/privacy': typeof PrivacyRoute
+  '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRouteWithChildren
   '/store': typeof StoreRoute
+  '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/navratna/$slug': typeof NavratnaSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/navratna/': typeof NavratnaIndexRoute
@@ -115,10 +150,15 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/privacy': typeof PrivacyRoute
+  '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRouteWithChildren
   '/store': typeof StoreRoute
+  '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/navratna/$slug': typeof NavratnaSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/navratna': typeof NavratnaIndexRoute
@@ -132,10 +172,15 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/privacy': typeof PrivacyRoute
+  '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRouteWithChildren
   '/store': typeof StoreRoute
+  '/terms': typeof TermsRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/navratna/$slug': typeof NavratnaSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/navratna/': typeof NavratnaIndexRoute
@@ -149,10 +194,15 @@ export interface FileRouteTypes {
     | '/auth'
     | '/consultation'
     | '/contact'
+    | '/disclaimer'
+    | '/privacy'
+    | '/refunds'
     | '/reset-password'
     | '/services'
     | '/store'
+    | '/terms'
     | '/account'
+    | '/admin'
     | '/navratna/$slug'
     | '/services/$slug'
     | '/navratna/'
@@ -164,10 +214,15 @@ export interface FileRouteTypes {
     | '/auth'
     | '/consultation'
     | '/contact'
+    | '/disclaimer'
+    | '/privacy'
+    | '/refunds'
     | '/reset-password'
     | '/services'
     | '/store'
+    | '/terms'
     | '/account'
+    | '/admin'
     | '/navratna/$slug'
     | '/services/$slug'
     | '/navratna'
@@ -180,10 +235,15 @@ export interface FileRouteTypes {
     | '/auth'
     | '/consultation'
     | '/contact'
+    | '/disclaimer'
+    | '/privacy'
+    | '/refunds'
     | '/reset-password'
     | '/services'
     | '/store'
+    | '/terms'
     | '/_authenticated/account'
+    | '/_authenticated/admin'
     | '/navratna/$slug'
     | '/services/$slug'
     | '/navratna/'
@@ -197,9 +257,13 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ConsultationRoute: typeof ConsultationRoute
   ContactRoute: typeof ContactRoute
+  DisclaimerRoute: typeof DisclaimerRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RefundsRoute: typeof RefundsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ServicesRoute: typeof ServicesRouteWithChildren
   StoreRoute: typeof StoreRoute
+  TermsRoute: typeof TermsRoute
   NavratnaSlugRoute: typeof NavratnaSlugRoute
   NavratnaIndexRoute: typeof NavratnaIndexRoute
   ApiPublicProductImageRoute: typeof ApiPublicProductImageRoute
@@ -249,6 +313,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refunds': {
+      id: '/refunds'
+      path: '/refunds'
+      fullPath: '/refunds'
+      preLoaderRoute: typeof RefundsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -270,11 +355,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/account': {
       id: '/_authenticated/account'
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AuthenticatedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/navratna/': {
@@ -310,10 +409,12 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountRoute: AuthenticatedAccountRoute,
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -338,9 +439,13 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ConsultationRoute: ConsultationRoute,
   ContactRoute: ContactRoute,
+  DisclaimerRoute: DisclaimerRoute,
+  PrivacyRoute: PrivacyRoute,
+  RefundsRoute: RefundsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ServicesRoute: ServicesRouteWithChildren,
   StoreRoute: StoreRoute,
+  TermsRoute: TermsRoute,
   NavratnaSlugRoute: NavratnaSlugRoute,
   NavratnaIndexRoute: NavratnaIndexRoute,
   ApiPublicProductImageRoute: ApiPublicProductImageRoute,

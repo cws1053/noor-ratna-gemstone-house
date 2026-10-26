@@ -3,10 +3,17 @@ import { useState, type ReactNode } from "react";
 import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import logo from "@/assets/logo.png.asset.json";
 import { PHONE, PHONE_DISPLAY, WHATSAPP } from "@/lib/gems";
+import { Button } from "@/components/ui/button";
+import { useCustomerSession } from "./CustomerSession";
+import { supabase } from "@/integrations/supabase/client";
+import { useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 
 const nav = [
   { to: "/", label: "Home" },
   { to: "/navratna", label: "Navratna" },
+  { to: "/services", label: "Reports" },
+  { to: "/store", label: "Store" },
   { to: "/consultation", label: "Consultation" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
@@ -14,17 +21,21 @@ const nav = [
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const { user, loading } = useCustomerSession();
+  const navigate = useNavigate();
+  const query = useQueryClient();
+  async function signOut() { await query.cancelQueries(); query.clear(); await supabase.auth.signOut(); await navigate({ to: "/auth", replace: true }); }
   return (
     <div className="min-h-screen flex flex-col">
       <div className="bg-maroon text-maroon-foreground text-center text-xs tracking-[0.2em] uppercase py-2 px-4">
-        Lab-certified Navratna · Free energisation · Pan-India shipping
+        Noor Ratna by Parina Agarwal · Gemstones & personal guidance
       </div>
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b">
         <div className="mx-auto max-w-7xl flex items-center justify-between px-5 h-20">
           <Link to="/" className="flex items-center">
-            <img src={logo.url} alt="Noor Ratna" className="h-16 w-auto" />
+            <div><img src={logo.url} alt="Noor Ratna" className="h-12 w-auto" /><span className="block text-xs text-primary text-center">by Parina Agarwal</span></div>
           </Link>
-          <nav className="hidden lg:flex gap-8">
+          <nav className="hidden xl:flex gap-5">
             {nav.map((n) => (
               <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
                 className="text-sm tracking-[0.15em] uppercase text-foreground/80 hover:text-primary"
@@ -33,19 +44,21 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          <a href={WHATSAPP} className="hidden lg:inline-flex btn-gold">Consult Now</a>
-          <button className="lg:hidden p-2" onClick={() => setOpen(!open)} aria-label="Menu">
+          <div className="hidden xl:flex gap-2 items-center"><Button asChild variant="outline"><Link to={user ? "/account" : "/auth"}>{loading ? "Account" : user ? "My account" : "Sign in"}</Link></Button>{user && <Button variant="ghost" onClick={signOut}>Sign out</Button>}</div>
+          <Button variant="ghost" size="icon" className="xl:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
             {open ? <X /> : <Menu />}
-          </button>
+          </Button>
         </div>
         {open && (
-          <nav className="lg:hidden border-t bg-background px-5 py-4 flex flex-col gap-4">
+          <nav className="xl:hidden border-t bg-background px-5 py-4 flex flex-col gap-4 max-h-[70dvh] overflow-y-auto">
             {nav.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="tracking-[0.15em] uppercase text-sm">
                 {n.label}
               </Link>
             ))}
             <a href={WHATSAPP} className="btn-gold">Consult Now</a>
+            <Link to={user ? "/account" : "/auth"} onClick={() => setOpen(false)}>{user ? "My account" : "Sign in"}</Link>
+            {user && <Button variant="outline" onClick={signOut}>Sign out</Button>}
           </nav>
         )}
       </header>
@@ -53,8 +66,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <footer className="bg-maroon text-maroon-foreground mt-20">
         <div className="mx-auto max-w-7xl px-5 py-14 grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
-            <p className="font-display text-2xl text-gold-gradient">Noor Ratna</p>
-            <p className="mt-3 text-sm opacity-80 max-w-sm">Gemstones for a brighter life. Horoscope-matched, energised and lab-certified Navratna gemstones.</p>
+            <p className="font-display text-2xl text-gold-gradient">Noor Ratna</p><p className="mt-2 text-sm">by Parina Agarwal</p>
+            <p className="mt-3 text-sm opacity-80 max-w-sm">Gemstones for a brighter life. Navratna gemstones, personal consultations, tarot and traditional guidance.</p>
           </div>
           <div>
             <p className="eyebrow mb-4">Explore</p>
@@ -71,7 +84,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </ul>
           </div>
         </div>
-        <div className="border-t border-gold/30 text-center text-xs py-5 opacity-70">© {new Date().getFullYear()} Noor Ratna. All rights reserved.</div>
+        <div className="border-t border-gold/30 text-center text-xs py-5"><div className="flex flex-wrap justify-center gap-5 mb-4"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/refunds">Refunds</Link><Link to="/disclaimer">Disclaimer</Link></div><p className="opacity-70">© {new Date().getFullYear()} Noor Ratna by Parina Agarwal. All rights reserved.</p></div>
       </footer>
       <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
         <a href={`tel:+${PHONE}`} aria-label="Call" className="h-12 w-12 rounded-full bg-primary text-primary-foreground grid place-items-center shadow-gem"><Phone size={20} /></a>
@@ -103,7 +116,7 @@ export function GemCard({ g }: { g: import("@/lib/gems").Gem }) {
         <h3 className="mt-2 text-xl text-primary">{g.name}</h3>
         <p className="font-serif text-muted-foreground">{g.hindi} · {g.local}</p>
         <p className="mt-3 text-sm text-muted-foreground">{g.tagline}</p>
-        <p className="mt-4 text-sm">From <span className="font-semibold text-primary">₹{g.price.toLocaleString("en-IN")}</span>/carat</p>
+        <p className="mt-4 text-sm">Starting <span className="font-semibold text-primary">₹{g.price.toLocaleString("en-IN")}</span></p>
       </div>
     </Link>
   );

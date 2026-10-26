@@ -8,6 +8,8 @@ import { gems, WHATSAPP, PHONE } from "@/lib/gems";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Noor Ratna — Certified Navratna Gemstones by Vedic Astrology" },
       { name: "description", content: "Horoscope-matched, energised and lab-certified Navratna gemstones, tarot reading and healing rituals from Noor Ratna." },
       { property: "og:title", content: "Noor Ratna — Gemstones for a Brighter Life" },
@@ -20,11 +22,11 @@ export const Route = createFileRoute("/")({
 const features = [
   { icon: ScrollText, t: "Expert Astrology", d: "Every stone recommended after studying your birth chart." },
   { icon: GemIcon, t: "Finest Origins", d: "Sourced from Ceylon, Burma, Colombia & Basra." },
-  { icon: ShieldCheck, t: "Lab Certified", d: "Each gem ships with a government-approved lab report." },
+  { icon: ShieldCheck, t: "Lab Certified", d: "Ask for the certification details of the stone being offered." },
   { icon: Sparkles, t: "Energised", d: "Pran-pratishtha performed with Vedic mantras." },
 ];
 
-const stats = [["10,000+", "Happy Seekers"], ["9", "Sacred Navratna"], ["100%", "Lab Certified"]];
+const stats = [["9", "Sacred Navratna"], ["Personal", "Consultations"], ["Tarot", "Reflective guidance"]];
 
 function Home() {
   return (
@@ -33,8 +35,8 @@ function Home() {
         <div className="mx-auto max-w-7xl px-5 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
           <div>
             <p className="eyebrow">Vedic Astrology · Gemstones</p>
-            <h1 className="mt-5 text-4xl md:text-6xl leading-tight text-primary">The right gemstone will <span className="text-gold-gradient">change your luck.</span></h1>
-            <p className="mt-6 font-serif text-xl text-muted-foreground max-w-lg">Selected as per Vedic astrology, energised as per scriptures and lab-certified — each gemstone is matched to your horoscope.</p>
+            <h1 className="mt-5 text-4xl md:text-6xl leading-tight text-primary">Noor Ratna <span className="text-gold-gradient">by Parina Agarwal</span></h1>
+            <p className="mt-6 font-serif text-xl text-muted-foreground max-w-lg">Navratna gemstones, traditional guidance and personal tarot readings — selected with care for your journey.</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link to="/navratna" className="btn-gold">Explore Navratna</Link>
               <a href={WHATSAPP} className="btn-outline text-primary">Consult Now</a>
@@ -67,11 +69,11 @@ function Home() {
       </section>
 
       <section className="py-20 mx-auto max-w-7xl px-5 grid md:grid-cols-2 gap-12 items-center">
-        <img src={tarot} alt="Tarot reading and healing rituals by Parina Agrawal" loading="lazy" width={1024} height={1024} className="w-full shadow-gem" />
+        <img src={tarot} alt="Tarot reading and healing rituals by Parina Agarwal" loading="lazy" width={1024} height={1024} className="w-full shadow-gem" />
         <div>
           <p className="eyebrow">Tarot & Healing</p>
           <h2 className="mt-3 text-3xl md:text-4xl text-primary">Tarot Reading & Healing Rituals</h2>
-          <p className="mt-5 font-serif text-lg text-muted-foreground">Personalised tarot readings and healing rituals guided by Parina Agrawal — clarity for your questions, peace for your mind and positive energy for your path.</p>
+          <p className="mt-5 font-serif text-lg text-muted-foreground">Personalised tarot readings and healing rituals guided by Parina Agarwal — clarity for your questions, peace for your mind and positive energy for your path.</p>
           <a href={WHATSAPP} className="btn-gold mt-8">Book a Session</a>
         </div>
       </section>
