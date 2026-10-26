@@ -36,8 +36,8 @@ function Home() {
         <img src={portrait} alt="Parina Agarwal of Noor Ratna" width={1264} height={848} fetchPriority="high" className="parina-hero-image" />
         <div className="parina-hero-content mx-auto max-w-7xl px-5">
           <div className="min-w-0 max-w-xl">
-            <p className="eyebrow">Gemstones · Tarot · Traditional healing</p>
-            <h1 className="mt-4 text-3xl sm:text-4xl md:text-6xl leading-tight text-primary">Noor Ratna <span className="block mt-2 text-2xl sm:text-3xl md:text-4xl text-gold-gradient">by Parina Agarwal</span></h1>
+            <p className="eyebrow inline-flex border border-gold/40 rounded-full px-4 py-2">Gemstones · Tarot · Traditional healing</p>
+            <h1 className="mt-5 text-4xl sm:text-5xl md:text-6xl leading-tight text-foreground">Noor Ratna <span className="block mt-3 text-2xl sm:text-3xl md:text-4xl text-gold-gradient">by Parina Agarwal</span></h1>
             <p className="mt-5 font-serif text-xl text-muted-foreground max-w-lg">A personal journey with Parina — through Navratna gemstones, reflective tarot readings and traditional healing.</p>
             <div className="mt-6 grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex gap-3">
               <Button asChild className="h-12"><Link to="/navratna">Explore Navratna</Link></Button>
@@ -47,8 +47,18 @@ function Home() {
         </div>
       </section>
 
+      <section className="border-y bg-maroon/40 py-7" aria-label="Explore gemstones by planet">
+        <div className="max-w-7xl mx-auto px-5 flex gap-6 overflow-x-auto pb-2">
+          {gems.map((g) => <Link key={g.slug} to="/navratna/$slug" params={{ slug: g.slug }} className="group shrink-0 w-24 text-center">
+            <img src={g.image} alt="" width={64} height={64} className="h-16 w-16 mx-auto rounded-full object-cover border border-gold/40 group-hover:border-gold transition-colors" />
+            <p className="text-xs text-primary mt-3">{g.local}</p>
+            <p className="text-xs text-muted-foreground mt-1">{g.planet.split(" · ")[0]}</p>
+          </Link>)}
+        </div>
+      </section>
+
       <section className="py-16 mx-auto max-w-7xl px-5">
-        <SectionTitle eyebrow="The Sacred Nine" title="The Navratna Collection" sub="Nine celestial gemstones — each a conduit between a planet's energy and your destiny." />
+        <SectionTitle eyebrow="नवरत्न · The Sacred Nine" title="The Navratna Collection" sub="Nine celestial gemstones — explore their traditional planetary associations with Noor Ratna by Parina Agarwal." />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {gems.map((g) => <GemCard key={g.slug} g={g} />)}
         </div>
