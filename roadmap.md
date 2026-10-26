@@ -1,5 +1,7 @@
 # Noor Ratna upgrade
 
+- [ ] Match reference UI and add illustrative alternate-angle, ring and pendant galleries for all nine gemstones; verify gallery interaction and phone layouts.
+
 - [ ] Verify the Vercel gemstone image fix after repository sync and redeployment — the current deployment requests a Lovable-only relative image endpoint.
 - [ ] Diagnose the separate Vercel /services page failure — needs hosted server error details or deployment configuration access; public browser shows the generic page error.
 
