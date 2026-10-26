@@ -17,8 +17,8 @@ export function ReportStudio() {
   const controller = useRef<AbortController | null>(null);
   const selected = data.reports.find(report => report.id === activeId);
   const calculations = selected?.calculations;
-  const grid = calculations && typeof calculations === "object" && !Array.isArray(calculations) ? calculations.grid : null;
-  const counts = grid && typeof grid === "object" && !Array.isArray(grid) ? grid.counts : null;
+  const grid = calculations && typeof calculations === "object" && !Array.isArray(calculations) ? calculations["grid"] : null;
+  const counts = grid && typeof grid === "object" && !Array.isArray(grid) ? grid["counts"] : null;
   async function generate(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setMessage(""); setText(""); setFile(null);
     const form = new FormData(event.currentTarget);
