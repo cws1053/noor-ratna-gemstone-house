@@ -1,14 +1,14 @@
 # Noor Ratna upgrade
 
-- [ ] Apply the UI colors from the user's uploaded screenshot.
+- [x] Apply the UI colors from the user's uploaded screenshot.
 
-- [ ] Preserve existing pages and consultation flow; update brand presentation and gemstone pricing.
-- [ ] Enable Cloud; add customer profiles, secure accounts, roles, and private report access.
-- [ ] Add editable service/product catalogues and administrator management.
+- [x] Preserve existing pages and consultation flow; update brand presentation and gemstone pricing.
+- [x] Enable Cloud; add customer profiles, secure accounts, roles, and private report access (no generated reports yet).
+- [x] Add service-price, product, image upload, inventory-variation, template-version management and protected admin order/customer views. Customer/admin/profile/product readback verified with disposable QA accounts.
 - [ ] Connect Razorpay and verify captured payments and signed webhooks.
 - [ ] Implement verified calculations, AI interpretation, branded PDFs, durable report recovery, and secure downloads.
 - [ ] Configure owned email domain and send report-ready emails; track delivery outcomes.
-- [ ] Add privacy, terms, refunds, and astrology/numerology disclaimers.
+- [x] Add privacy, terms, refunds, and astrology/numerology disclaimers (legal policies remain drafts pending owner details).
 - [ ] Test payment-to-report-to-email, failure recovery, authorization, and mobile layouts.
 
 ## Pending inputs
@@ -16,3 +16,16 @@
 - Razorpay credentials and owned sender domain.
 - Verified astrology calculation access and validation benchmarks.
 - Legal business/refund details and first administrator account.
+
+## Blocked paid-service milestone
+- Razorpay credential form was declined; no checkout/payment integration is active.
+- No owned email domain is configured; email templates/sending cannot be activated.
+- AI interpretation, PDF generation and job recovery are not implemented or tested; paid reports remain disabled until the prerequisites and full workflow are available.
+- Admin retries/resends and lifetime analytics depend on the paid-report workflow; current overview shows latest 200 records only.
+- Numerology engine has deterministic tests; astrology/Lal Kitab need validated calculation and reviewed remedy sources.
+- To make the owner an admin, identify their signed-in account and grant the separate role securely; no first-signup promotion.
+
+## Checks
+- 10 tests passed (prices, numerology and existing routing).
+- Browser verified sign-in, profile save/readback, non-admin denial, authorized admin product save/public readback, sign-out and mobile menu.
+- Screenshot palette verified after refresh; no horizontal overflow at 390px.
