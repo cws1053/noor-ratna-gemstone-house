@@ -24,6 +24,7 @@ import { Route as StoreRouteImport } from './routes/store'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as ApiStudioGenerateRouteImport } from './routes/api/studio-generate'
 import { Route as NavratnaIndexRouteImport } from './routes/navratna.index'
 import { Route as NavratnaSlugRouteImport } from './routes/navratna.$slug'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
@@ -103,6 +104,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiStudioGenerateRoute = ApiStudioGenerateRouteImport.update({
+  id: '/api/studio-generate',
+  path: '/api/studio-generate',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NavratnaIndexRoute = NavratnaIndexRouteImport.update({
   id: '/navratna/',
   path: '/navratna/',
@@ -139,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/api/studio-generate': typeof ApiStudioGenerateRoute
   '/navratna/$slug': typeof NavratnaSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/navratna/': typeof NavratnaIndexRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/api/studio-generate': typeof ApiStudioGenerateRoute
   '/navratna/$slug': typeof NavratnaSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/navratna': typeof NavratnaIndexRoute
@@ -181,6 +189,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/api/studio-generate': typeof ApiStudioGenerateRoute
   '/navratna/$slug': typeof NavratnaSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/navratna/': typeof NavratnaIndexRoute
@@ -203,6 +212,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/account'
     | '/admin'
+    | '/api/studio-generate'
     | '/navratna/$slug'
     | '/services/$slug'
     | '/navratna/'
@@ -223,6 +233,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/account'
     | '/admin'
+    | '/api/studio-generate'
     | '/navratna/$slug'
     | '/services/$slug'
     | '/navratna'
@@ -244,6 +255,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/_authenticated/account'
     | '/_authenticated/admin'
+    | '/api/studio-generate'
     | '/navratna/$slug'
     | '/services/$slug'
     | '/navratna/'
@@ -264,6 +276,7 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRouteWithChildren
   StoreRoute: typeof StoreRoute
   TermsRoute: typeof TermsRoute
+  ApiStudioGenerateRoute: typeof ApiStudioGenerateRoute
   NavratnaSlugRoute: typeof NavratnaSlugRoute
   NavratnaIndexRoute: typeof NavratnaIndexRoute
   ApiPublicProductImageRoute: typeof ApiPublicProductImageRoute
@@ -376,6 +389,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/studio-generate': {
+      id: '/api/studio-generate'
+      path: '/api/studio-generate'
+      fullPath: '/api/studio-generate'
+      preLoaderRoute: typeof ApiStudioGenerateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/navratna/': {
       id: '/navratna/'
       path: '/navratna'
@@ -446,6 +466,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRouteWithChildren,
   StoreRoute: StoreRoute,
   TermsRoute: TermsRoute,
+  ApiStudioGenerateRoute: ApiStudioGenerateRoute,
   NavratnaSlugRoute: NavratnaSlugRoute,
   NavratnaIndexRoute: NavratnaIndexRoute,
   ApiPublicProductImageRoute: ApiPublicProductImageRoute,

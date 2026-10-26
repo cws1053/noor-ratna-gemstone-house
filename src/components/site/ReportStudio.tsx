@@ -1,0 +1,79 @@
+import { useState, useRef } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { queryOptions, useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
+import { Download, FileText, Sparkles, Square, Mail, RefreshCw } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { getStudio, prepareStudioReport, studioPDF, resumeStudioAI } from "@/lib/studio.functions";
+import { studioInputSchema, studioServices, tarotDeck } from "@/lib/studio";
+import { REPORT_DISCLAIMER } from "@/lib/services";
+
+export const studioOptions = queryOptions({ queryKey: ["report-studio"], queryFn: () => getStudio() });
+export function ReportStudio() {
+  const { data } = useSuspenseQuery(studioOptions);
+  const prepare = useServerFn(prepareStudioReport); const pdf = useServerFn(studioPDF); const resume = useServerFn(resumeStudioAI); const query = useQueryClient();
+  const [service, setService] = useState("complete-numerology"); const [busy, setBusy] = useState(false); const [message, setMessage] = useState(""); const [text, setText] = useState("");
+  const [activeId, setActiveId] = useState(""); const [file, setFile] = useState<{ url: string; filename: string } | null>(null);
+  const controller = useRef<AbortController | null>(null);
+  const selected = data.reports.find(report => report.id === activeId);
+  async function generate(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy(true); setMessage(""); setText(""); setFile(null);
+    const form = new FormData(event.currentTarget);
+    try {
+      const input = studioInputSchema.parse({ service, clientName: form.get("clientName"), birthDate: form.get("birthDate") || "", mobile: form.get("mobile") || "", question: form.get("question") || "", candidates: String(form.get("candidates") || "").split("\n").map(name => name.trim()).filter(Boolean), chartText: form.get("chartText") || "", cards: service === "tarot" ? [0, 1, 2].map(i => ({ name: String(form.get(`card${i}`)), reversed: form.get(`reversed${i}`) === "on" })) : [], consent: form.get("consent") === "on" });
+      const draft = await prepare({ data: input }); setActiveId(draft.id);
+      const session = await supabase.auth.getSession();
+      if (!session.data.session) throw new Error("Please sign in again.");
+      controller.current = new AbortController();
+      const response = await fetch("/api/studio-generate", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.data.session.access_token}` }, body: JSON.stringify(draft), signal: controller.current.signal });
+      if (!response.ok) { const error = await response.json(); throw new Error(error.error ?? "Report generation failed."); }
+      if (!response.body) throw new Error("No report stream was received.");
+      const reader = response.body.getReader(); const decoder = new TextDecoder(); let pending = "";
+      while (true) {
+        const chunk = await reader.read(); if (chunk.done) break;
+        pending += decoder.decode(chunk.value, { stream: true });
+        const lines = pending.split("\n"); pending = lines.pop() ?? "";
+        for (const line of lines) {
+          if (!line) continue; const event = JSON.parse(line);
+          if (event.type === "text") setText(previous => previous + event.text);
+          if (event.type === "status") setMessage(event.message);
+          if (event.type === "error") throw new Error(event.error);
+          if (event.type === "done") setMessage("Report saved privately.");
+        }
+      }
+    } catch (error) { setMessage(error instanceof Error && error.name === "AbortError" ? "Generation stopped." : error instanceof Error ? error.message : "Unable to generate report."); }
+    finally { setBusy(false); controller.current = null; await query.invalidateQueries({ queryKey: ["report-studio"] }); }
+  }
+  async function preparePDF() {
+    if (!activeId) return; setBusy(true);
+    try { const result = await pdf({ data: { id: activeId } }); if (file) URL.revokeObjectURL(file.url); const bytes = Uint8Array.from(atob(result.base64), c => c.charCodeAt(0)); setFile({ url: URL.createObjectURL(new Blob([bytes], { type: "application/pdf" })), filename: result.filename }); setMessage("PDF ready to download."); }
+    catch (error) { setMessage(error instanceof Error ? error.message : "PDF unavailable."); } finally { setBusy(false); }
+  }
+  return <div className="mt-8 min-w-0">
+    <div className="flex flex-wrap justify-between gap-4 items-start border-b pb-6"><div><p className="eyebrow">Parina’s private workspace</p><h2 className="text-2xl text-primary mt-2">Report Studio</h2></div><span className="text-sm text-muted-foreground">Private · AI-powered</span></div>
+    {data.access?.paused && <div className="border-l-2 border-gold pl-4 my-6"><p>{data.access.reason}</p>{data.access.requires !== "provider_access" && <Button variant="outline" className="mt-3" onClick={async () => { try { await resume(); await query.invalidateQueries({ queryKey: ["report-studio"] }); } catch (error) { setMessage(error instanceof Error ? error.message : "Unable to resume."); } }}><RefreshCw/>Resume after fixing access</Button>}</div>}
+    <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-10 mt-7">
+      <form className="space-y-5 min-w-0" onSubmit={generate}>
+        <label className="block text-sm">Report type<select className="form-field" value={service} onChange={e => setService(e.target.value)} disabled={busy}>{studioServices.map(item => <option key={item.slug} value={item.slug}>{item.name}</option>)}</select></label>
+        <label className="block text-sm">Client name<input name="clientName" className="form-field" required maxLength={120}/></label>
+        {!["tarot", "chart-interpretation", "name-numerology", "mobile-numerology"].includes(service) && <label className="block text-sm">Birth date<input type="date" name="birthDate" className="form-field" required/></label>}
+        {!["tarot", "chart-interpretation", "name-numerology", "lo-shu"].includes(service) && <label className="block text-sm">Mobile number · 10 digits<input name="mobile" type="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength={10} required={service === "mobile-numerology"} className="form-field"/></label>}
+        {service === "name-change" && <label className="block text-sm">Preferred name spellings · one per line<textarea name="candidates" className="form-field" rows={4} required maxLength={1500}/></label>}
+        {service === "chart-interpretation" && <label className="block text-sm">Existing chart details and source<textarea name="chartText" className="form-field" rows={8} required minLength={80} maxLength={18000}/><span className="text-xs text-muted-foreground">Practitioner supplied; not independently verified.</span></label>}
+        {service === "tarot" && <div className="space-y-4">{["Situation", "Consideration", "Next step"].map((position, index) => <div key={position}><label className="block text-sm">{position}<select name={`card${index}`} className="form-field" defaultValue={tarotDeck[index]}>{tarotDeck.map(card => <option key={card}>{card}</option>)}</select></label><label className="flex gap-2 items-center mt-2 text-xs"><input type="checkbox" name={`reversed${index}`}/>Reversed</label></div>)}</div>}
+        <label className="block text-sm">Consultation question<textarea name="question" className="form-field" rows={3} maxLength={3000}/></label>
+        <label className="flex items-start gap-3 text-sm"><input type="checkbox" name="consent" required className="mt-1"/><span>The client has agreed to AI processing of these details.</span></label>
+        <div className="flex gap-3 flex-wrap"><Button disabled={busy || Boolean(data.access?.paused)} type="submit"><Sparkles/>{busy ? "Preparing…" : "Generate detailed report"}</Button>{busy && controller.current && <Button type="button" variant="outline" onClick={() => controller.current?.abort()}><Square/>Stop</Button>}</div>
+        <p className="text-xs text-muted-foreground">AI generation uses workspace credits.</p>
+        <div className="border-y py-4 text-sm text-muted-foreground"><p className="text-primary">Kundli & Lal Kitab · Awaiting verified calculation access</p><p className="mt-2">Automatic chart calculation, divisional charts, dashas and reviewed remedies are not active.</p></div>
+      </form>
+      <div className="min-w-0"><div className="flex flex-wrap gap-3 items-center justify-between border-b pb-4"><h3 className="text-xl text-primary">Report preview</h3><div className="flex flex-wrap gap-2">{selected?.status === "ready" && <Button variant="outline" disabled={busy} onClick={preparePDF}><FileText/>Prepare PDF</Button>}{file && <Button asChild><a href={file.url} download={file.filename}><Download/>Download PDF</a></Button>}<Button variant="outline" disabled title="An owned sender domain is required"><Mail/>Email · setup needed</Button></div></div>
+        {message && <p role="status" className="text-sm text-primary mt-4">{message}</p>}
+        {text || selected?.report_text ? <div className="mt-6 whitespace-pre-wrap text-sm leading-7 break-words">{text || selected?.report_text}</div> : <div className="py-16 border-b text-muted-foreground text-sm">No report selected.</div>}
+        {selected?.calculations && <details className="mt-6 border-y py-4"><summary className="text-primary cursor-pointer">Calculation record</summary><pre className="text-xs whitespace-pre-wrap break-words mt-4">{JSON.stringify(selected.calculations, null, 2)}</pre></details>}
+      </div>
+    </div>
+    <div className="mt-12 border-t pt-7"><h3 className="text-xl text-primary">Private report history</h3><div className="mt-4 divide-y">{data.reports.length === 0 && <p className="text-sm text-muted-foreground py-5">No saved reports yet.</p>}{data.reports.map(report => <Button key={report.id} variant="ghost" className="w-full h-auto py-4 justify-between whitespace-normal gap-4" onClick={() => { setActiveId(report.id); setText(""); setFile(null); setMessage(report.safe_error ?? ""); }}><span className="text-left">{report.client_name}<span className="block text-xs text-muted-foreground mt-1">{studioServices.find(item => item.slug === report.service)?.name} · {new Date(report.created_at).toLocaleDateString("en-IN")}</span></span><span className="text-xs">{report.status}</span></Button>)}</div></div>
+    <p className="text-xs text-muted-foreground mt-8 border-t pt-5">{REPORT_DISCLAIMER}</p>
+  </div>;
+}
