@@ -16,9 +16,13 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ConsultationRouteImport } from './routes/consultation'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as StoreRouteImport } from './routes/store'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as NavratnaIndexRouteImport } from './routes/navratna.index'
 import { Route as NavratnaSlugRouteImport } from './routes/navratna.$slug'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as ApiPublicProductImageRouteImport } from './routes/api/public/product-image'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -54,6 +58,16 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoreRoute = StoreRouteImport.update({
+  id: '/store',
+  path: '/store',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   id: '/account',
   path: '/account',
@@ -69,6 +83,16 @@ const NavratnaSlugRoute = NavratnaSlugRouteImport.update({
   path: '/navratna/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ApiPublicProductImageRoute = ApiPublicProductImageRouteImport.update({
+  id: '/api/public/product-image',
+  path: '/api/public/product-image',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -77,9 +101,13 @@ export interface FileRoutesByFullPath {
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/services': typeof ServicesRouteWithChildren
+  '/store': typeof StoreRoute
   '/account': typeof AuthenticatedAccountRoute
   '/navratna/$slug': typeof NavratnaSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/navratna/': typeof NavratnaIndexRoute
+  '/api/public/product-image': typeof ApiPublicProductImageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -88,9 +116,13 @@ export interface FileRoutesByTo {
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/services': typeof ServicesRouteWithChildren
+  '/store': typeof StoreRoute
   '/account': typeof AuthenticatedAccountRoute
   '/navratna/$slug': typeof NavratnaSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/navratna': typeof NavratnaIndexRoute
+  '/api/public/product-image': typeof ApiPublicProductImageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -101,9 +133,13 @@ export interface FileRoutesById {
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/services': typeof ServicesRouteWithChildren
+  '/store': typeof StoreRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/navratna/$slug': typeof NavratnaSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/navratna/': typeof NavratnaIndexRoute
+  '/api/public/product-image': typeof ApiPublicProductImageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -114,9 +150,13 @@ export interface FileRouteTypes {
     | '/consultation'
     | '/contact'
     | '/reset-password'
+    | '/services'
+    | '/store'
     | '/account'
     | '/navratna/$slug'
+    | '/services/$slug'
     | '/navratna/'
+    | '/api/public/product-image'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -125,9 +165,13 @@ export interface FileRouteTypes {
     | '/consultation'
     | '/contact'
     | '/reset-password'
+    | '/services'
+    | '/store'
     | '/account'
     | '/navratna/$slug'
+    | '/services/$slug'
     | '/navratna'
+    | '/api/public/product-image'
   id:
     | '__root__'
     | '/'
@@ -137,9 +181,13 @@ export interface FileRouteTypes {
     | '/consultation'
     | '/contact'
     | '/reset-password'
+    | '/services'
+    | '/store'
     | '/_authenticated/account'
     | '/navratna/$slug'
+    | '/services/$slug'
     | '/navratna/'
+    | '/api/public/product-image'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -150,8 +198,11 @@ export interface RootRouteChildren {
   ConsultationRoute: typeof ConsultationRoute
   ContactRoute: typeof ContactRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ServicesRoute: typeof ServicesRouteWithChildren
+  StoreRoute: typeof StoreRoute
   NavratnaSlugRoute: typeof NavratnaSlugRoute
   NavratnaIndexRoute: typeof NavratnaIndexRoute
+  ApiPublicProductImageRoute: typeof ApiPublicProductImageRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -205,6 +256,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/store': {
+      id: '/store'
+      path: '/store'
+      fullPath: '/store'
+      preLoaderRoute: typeof StoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/account': {
       id: '/_authenticated/account'
       path: '/account'
@@ -226,6 +291,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NavratnaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/api/public/product-image': {
+      id: '/api/public/product-image'
+      path: '/api/public/product-image'
+      fullPath: '/api/public/product-image'
+      preLoaderRoute: typeof ApiPublicProductImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -240,6 +319,18 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface ServicesRouteChildren {
+  ServicesSlugRoute: typeof ServicesSlugRoute
+}
+
+const ServicesRouteChildren: ServicesRouteChildren = {
+  ServicesSlugRoute: ServicesSlugRoute,
+}
+
+const ServicesRouteWithChildren = ServicesRoute._addFileChildren(
+  ServicesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -248,8 +339,11 @@ const rootRouteChildren: RootRouteChildren = {
   ConsultationRoute: ConsultationRoute,
   ContactRoute: ContactRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ServicesRoute: ServicesRouteWithChildren,
+  StoreRoute: StoreRoute,
   NavratnaSlugRoute: NavratnaSlugRoute,
   NavratnaIndexRoute: NavratnaIndexRoute,
+  ApiPublicProductImageRoute: ApiPublicProductImageRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
