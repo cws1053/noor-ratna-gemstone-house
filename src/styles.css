@@ -130,7 +130,6 @@
 .orbit-position:nth-child(7) { transform: rotate(240deg) translateY(-120px); }
 .orbit-position:nth-child(8) { transform: rotate(280deg) translateY(-120px); }
 .orbit-position:nth-child(9) { transform: rotate(320deg) translateY(-120px); }
-.orbit-control { position: absolute; left: 120px; top: 470px; border-radius: 50%; }
 .personal-service-banner { isolation: isolate; margin-top: 32px; min-height: 480px; }
 .personal-service-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .personal-service-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--background), color-mix(in oklab, var(--background) 85%, transparent) 35%, transparent 75%); }
@@ -150,7 +149,6 @@
   .orbit-position { left: calc(50% - 25px); top: calc(50% - 25px); width: 50px; height: 50px; }
   .orbit-gem { width: 50px; height: 50px; }
   .gem-orbit { scale: 1; transform-origin: center; }
-  .orbit-control { left: 80px; top: 275px; }
   .personal-service-image { position: relative; height: 300px; object-position: right center; }
   .personal-service-banner::after { display: none; }
   .personal-service-copy { padding-top: 24px; padding-bottom: 32px; }
@@ -223,8 +221,6 @@
   .hero-parina { animation: slow-float 10s ease-in-out infinite; }
   .personal-service-image { animation: portrait-breath 12s ease-in-out infinite; }
   .gem-explorer-detail { animation: gentle-entrance 500ms var(--motion-ease); }
-  .motion-paused .gem-orbit, .motion-paused .orbit-gem, .motion-paused .hero-parina { animation-play-state: paused; }
-  .motion-paused .gemstone-plate img, .motion-paused .gemstone-plate::before, .motion-paused .gemstone-plate::after, .motion-paused .hand-enchantment { animation-play-state: paused; }
   .gem-orbit:focus-within, .gem-orbit:focus-within .orbit-gem { animation-play-state: paused; }
   .parina-hero-image,
   section[aria-label="Personal guidance with Parina Agarwal"] img {
