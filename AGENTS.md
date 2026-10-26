@@ -11,6 +11,7 @@
 
 - Gem catalogue and contact numbers live in src/lib/gems.ts; pages read from it so details change in one place.
 - Shared phone tap targets and form sizing belong in the Button component and global styles; mobile navigation and safe-area contact controls stay in SiteLayout so every page receives the same improvements.
+- Shared entrance and interaction motion is CSS-only in global styles, gated by reduced-motion and fine-pointer media queries to avoid hiding content or adding touch hover effects.
 - Keep the existing public routes and WhatsApp consultation intact; extend the TanStack Start app rather than replacing it.
 - Paid-service definitions and deterministic calculations belong in browser-safe library modules; price settings and purchase records live in Cloud, so unconfigured services cannot be sold.
 - Privileged administration uses authenticated server functions with a separate user_roles check; never assign admin from signup metadata or first-signup order.
