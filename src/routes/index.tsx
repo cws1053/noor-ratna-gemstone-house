@@ -6,6 +6,9 @@ import healing from "@/assets/parina-healing-banner.jpg";
 import { SiteLayout, SectionTitle, GemCard } from "@/components/site/SiteLayout";
 import { gems, WHATSAPP, PHONE } from "@/lib/gems";
 import { Button } from "@/components/ui/button";
+import tarot from "@/assets/parina-tarot-banner.jpg";
+import { GemExplorer } from "@/components/site/GemExplorer";
+import { RotatingGems } from "@/components/site/RotatingGems";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,7 +37,8 @@ function Home() {
   return (
     <SiteLayout>
       <section className="reference-hero relative overflow-hidden">
-        <img src={navratnaBanner} alt="Navratna gemstones arranged on an ornate gold plate" width={1536} height={864} fetchPriority="high" className="reference-hero-image" />
+        <img src={navratnaBanner} alt="" width={1536} height={864} className="reference-hero-image scene-background" />
+        <RotatingGems />
         <div className="reference-hero-content mx-auto max-w-6xl px-5">
           <div className="reference-hero-copy min-w-0">
             <p className="eyebrow inline-flex border border-gold/40 rounded-full px-4 py-2">Gemstones · Tarot · Traditional healing</p>
@@ -81,15 +85,16 @@ function Home() {
         </div>
       </section>
 
-      <section className="py-20 mx-auto max-w-7xl px-5 grid md:grid-cols-2 gap-12 items-center">
-        <img src={healing} alt="Parina Agarwal guiding a traditional healing session" loading="lazy" width={1264} height={848} className="w-full shadow-gem" />
-        <div>
-          <p className="eyebrow">With Parina Agarwal</p>
-          <h2 className="mt-3 text-3xl md:text-4xl text-primary">Tarot Reading & Healing Rituals</h2>
-          <p className="mt-5 font-serif text-lg text-muted-foreground">Personalised tarot readings and healing rituals guided by Parina Agarwal — clarity for your questions, peace for your mind and positive energy for your path.</p>
-          <Button asChild className="mt-8"><a href={WHATSAPP}>Book a Session with Parina</a></Button>
-        </div>
+      <section className="personal-service-banner relative overflow-hidden" aria-label="Tarot with Parina">
+        <img src={tarot} alt="Parina Agarwal with a spread of tarot cards" loading="lazy" width={1376} height={768} className="personal-service-image" />
+        <div className="personal-service-copy max-w-6xl mx-auto px-5"><div><p className="eyebrow">Reflection · Perspective · Possibility</p><h2 className="mt-4 text-3xl md:text-4xl text-primary">Tarot with Parina</h2><p className="mt-5 text-muted-foreground">Bring your questions about relationships, career or a new chapter. Explore the symbolism of tarot in a personal, reflective conversation with Parina Agarwal.</p><p className="text-xs text-muted-foreground mt-3">For reflection, not certain predictions or professional advice.</p><Button asChild className="mt-7"><a href={`${WHATSAPP}?text=${encodeURIComponent("I would like to enquire about a tarot session with Parina.")}`}>Enquire about Tarot</a></Button></div></div>
       </section>
+      <section className="personal-service-banner relative overflow-hidden" aria-label="Healing with Parina">
+        <img src={healing} alt="Parina Agarwal during a traditional healing session" loading="lazy" width={1264} height={848} className="personal-service-image" />
+        <div className="personal-service-copy max-w-6xl mx-auto px-5"><div><p className="eyebrow">Pause · Reconnect · Restore</p><h2 className="mt-4 text-3xl md:text-4xl text-primary">Healing with Parina</h2><p className="mt-5 text-muted-foreground">A quieter space for personal wellbeing. Enquire about Reiki and traditional healing rituals with Parina, and discuss the session that feels right for you.</p><p className="text-xs text-muted-foreground mt-3">Complementary wellbeing practice; not a replacement for medical care.</p><Button asChild className="mt-7"><a href={`${WHATSAPP}?text=${encodeURIComponent("I would like to enquire about a healing session with Parina.")}`}>Enquire about Healing</a></Button></div></div>
+      </section>
+
+      <GemExplorer />
 
       <section className="py-20 border-y bg-card/40">
         <div className="mx-auto max-w-6xl px-5">
