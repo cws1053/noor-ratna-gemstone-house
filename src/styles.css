@@ -40,23 +40,23 @@
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.085 0.025 295);
-  --foreground: oklch(0.96 0.015 90);
-  --card: oklch(0.135 0.03 305);
+  --background: oklch(0.09 0.023 295);
+  --foreground: oklch(0.96 0.016 92);
+  --card: oklch(0.15 0.035 308);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.80 0.165 82);
+  --primary: oklch(0.82 0.165 82);
   --primary-foreground: var(--background);
-  --secondary: oklch(0.17 0.045 310);
+  --secondary: oklch(0.19 0.052 310);
   --secondary-foreground: var(--foreground);
   --muted: var(--card);
-  --muted-foreground: oklch(0.70 0.025 85);
+  --muted-foreground: oklch(0.72 0.025 85);
   --accent: var(--primary);
   --accent-foreground: var(--background);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.31 0.055 83);
+  --border: oklch(0.33 0.06 83);
   --input: var(--border);
   --ring: var(--primary);
   --gold: var(--primary);
@@ -64,7 +64,7 @@
   --maroon: var(--card);
   --emerald: #83D5AD;
   --maroon-foreground: var(--foreground);
-  --gold-deep: oklch(0.67 0.15 70);
+  --gold-deep: oklch(0.70 0.165 70);
   --gradient-gold: linear-gradient(110deg, var(--gold-light), var(--gold) 58%, var(--gold-deep));
   --gradient-canvas: linear-gradient(180deg, var(--secondary), var(--background) 700px);
   --shadow-gem: 0 14px 40px -12px color-mix(in srgb, var(--secondary) 45%, transparent);
@@ -110,16 +110,27 @@
 }
 
 .parina-hero { background: var(--background); }
-.reference-hero { min-height: 660px; isolation: isolate; }
+.reference-hero { min-height: 640px; isolation: isolate; background: linear-gradient(180deg, color-mix(in oklab, var(--secondary) 65%, transparent), var(--background)); }
 .reference-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -1; }
-.reference-hero-content { padding-top: 9rem; padding-bottom: 8rem; }
+.reference-hero-content { padding-top: 7rem; padding-bottom: 6rem; }
 .reference-hero-copy { max-width: 46%; }
 .reference-hero-copy h1 { font-size: 3.5rem; line-height: 1.12; }
 .reference-hero-byline { display: flex; gap: 12px; align-items: center; margin-top: 24px; }
 .reference-hero-byline img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 85% 18%; border: 1px solid var(--gold); }
 .scene-background { opacity: 0.15; }
-.hero-brand-scene { position: absolute; right: 2%; top: 40px; width: 50%; height: 560px; display: grid; place-items: center; }
-.gem-orbit { position: relative; width: min(360px, 72%); aspect-ratio: 1; border-radius: 50%; }
+.hero-brand-scene { position: absolute; right: max(2%, calc((100% - 1200px) / 2)); top: 20px; width: 48%; height: 560px; display: grid; place-items: center; }
+.gem-orbit { position: relative; width: min(430px, 82%); aspect-ratio: 1; border-radius: 50%; }
+
+.gem-view-image { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--card); }
+.gem-view-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gem-view-image:not([data-view="Stone"]) img { position: absolute; inset: 0 auto auto 0; width: 300%; max-width: none; height: 100%; object-fit: fill; }
+.gem-view-image[data-view="Ring"] img { transform: translateX(-33.333333%); }
+.gem-view-image[data-view="Pendant"] img { transform: translateX(-66.666667%); }
+.gem-gallery-caption { color: var(--foreground); background: color-mix(in oklab, var(--background) 90%, transparent); border: 1px solid var(--border); }
+.gem-gallery-thumb[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.gem-gallery-thumb:hover { background: var(--secondary); color: var(--foreground); }
+.catalogue-design-strip { border-top: 1px solid var(--border); }
+.site-header { background: color-mix(in oklab, var(--background) 94%, transparent); }
 
 .gemstone-plate { isolation: isolate; }
 .gemstone-plate img { filter: drop-shadow(0 0 12px var(--aura-gold)); }
@@ -157,7 +168,7 @@
 @keyframes gemstone-counterturn { to { transform: rotate(-360deg); } }
 @keyframes slow-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @media (max-width: 767px) {
-  main > section.reference-hero { padding: 0; min-height: 760px; }
+  main > section.reference-hero { padding: 0; min-height: 0; }
   .reference-hero-image { height: 340px; object-position: right center; }
   .reference-hero-content { padding-top: 350px; padding-bottom: 36px; }
   .reference-hero-copy { max-width: 100%; }

@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { SiteLayout, GemCard } from "@/components/site/SiteLayout";
 import { GEM_PRICE_NOTE, REPORT_DISCLAIMER } from "@/lib/services";
 import { gems, gemGuides, formatINR, WHATSAPP } from "@/lib/gems";
+import { GemGallery } from "@/components/site/GemGallery";
 
 export const Route = createFileRoute("/navratna/$slug")({
   loader: ({ params }) => {
@@ -29,7 +30,7 @@ function GemPage() {
   return (
     <SiteLayout>
       <section className="mx-auto max-w-7xl px-5 py-14 grid md:grid-cols-2 gap-12">
-        <img src={g.image} alt={g.name} width={816} height={816} className="w-full shadow-gem" />
+        <GemGallery key={g.slug} gem={g} priority />
         <div>
           <p className="eyebrow">{g.planet}</p>
           <h1 className="mt-3 text-4xl md:text-5xl text-primary">{g.name}</h1>
