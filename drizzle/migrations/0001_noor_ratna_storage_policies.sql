@@ -1,0 +1,6 @@
+CREATE POLICY product_image_admin_insert ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'product-images' AND public.has_role(auth.uid(),'admin'));
+CREATE POLICY product_image_admin_select ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'product-images' AND public.has_role(auth.uid(),'admin'));
+CREATE POLICY product_image_admin_update ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'product-images' AND public.has_role(auth.uid(),'admin')) WITH CHECK (bucket_id = 'product-images' AND public.has_role(auth.uid(),'admin'));
+CREATE POLICY product_image_admin_delete ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'product-images' AND public.has_role(auth.uid(),'admin'));
+CREATE POLICY report_owner_storage_read ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'private-reports' AND EXISTS (SELECT 1 FROM public.reports r WHERE r.storage_path = name AND r.user_id = auth.uid()));
+CREATE POLICY report_admin_storage_read ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'private-reports' AND public.has_role(auth.uid(),'admin'));

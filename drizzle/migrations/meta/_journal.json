@@ -8,6 +8,13 @@
       "when": 1792987831146,
       "tag": "0000_noor_ratna_accounts_catalogue_orders",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792987877460,
+      "tag": "0001_noor_ratna_storage_policies",
+      "breakpoints": true
     }
   ]
 }
