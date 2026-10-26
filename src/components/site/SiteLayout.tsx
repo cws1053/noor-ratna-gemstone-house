@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { ParinaBrand } from "./ParinaBrand";
+import { gemViewImages } from "@/lib/gem-views";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -34,8 +35,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   async function signOut() { await query.cancelQueries(); query.clear(); await supabase.auth.signOut(); await navigate({ to: "/auth", replace: true }); }
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-gold/15">
-        <div className="mx-auto max-w-7xl grid grid-cols-[minmax(0,1fr)_auto] xl:flex items-center justify-between gap-4 px-5 h-20">
+      <header className="site-header sticky top-0 z-40 backdrop-blur border-b border-gold/15">
+        <div className="mx-auto max-w-7xl grid grid-cols-[minmax(0,1fr)_auto] xl:flex items-center justify-between gap-4 px-5 h-20 xl:h-18">
           <Link to="/" className="flex min-w-0 items-center" aria-label="Noor Ratna home" onClick={() => setOpen(false)}>
             <div className="flex flex-col items-center min-w-0"><img src={logo} alt="Noor Ratna" width={120} height={50} className="h-12 w-28 object-contain shrink-0" /><span className="block text-xs text-muted-foreground leading-4">by Parina Agravval</span></div>
           </Link>
@@ -115,6 +116,7 @@ export function GemCard({ g }: { g: import("@/lib/gems").Gem }) {
       <div className="overflow-hidden aspect-square">
         <img src={g.image} alt={g.name} loading="lazy" width={816} height={816} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
       </div>
+      {gemViewImages[g.slug] && <div className="catalogue-design-strip"><img src={gemViewImages[g.slug]} alt={`${g.name} side angle, ring and pendant design illustrations`} width={1536} height={512} loading="lazy" className="w-full aspect-[3/1] object-cover" /><p className="text-xs text-muted-foreground py-2 text-center">Stone · Ring · Pendant — illustrative designs</p></div>}
       <div className="p-5 text-center">
         <p className="eyebrow">{g.planet}</p>
         <h3 className="mt-2 text-xl text-primary">{g.name}</h3>
