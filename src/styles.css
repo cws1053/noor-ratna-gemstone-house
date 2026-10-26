@@ -107,7 +107,7 @@
 .scene-background { opacity: 0.15; }
 .hero-brand-scene { position: absolute; right: 2%; top: 40px; width: 50%; height: 560px; }
 .hero-parina { position: absolute; width: 61%; height: 100%; object-fit: contain; object-position: bottom; right: 0; bottom: 0; }
-.gem-orbit { position: absolute; width: 290px; height: 290px; left: 0; top: 155px; border-radius: 50%; border: 1px solid var(--border); }
+.gem-orbit { position: absolute; width: 310px; height: 310px; left: -15px; top: 135px; border-radius: 50%; }
 .orbit-position { position: absolute; left: calc(50% - 32px); top: calc(50% - 32px); width: 64px; height: 64px; }
 .orbit-gem { width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 2px solid var(--gold); }
 .orbit-position:nth-child(1) { transform: rotate(0deg) translateY(-120px); }
@@ -119,7 +119,7 @@
 .orbit-position:nth-child(7) { transform: rotate(240deg) translateY(-120px); }
 .orbit-position:nth-child(8) { transform: rotate(280deg) translateY(-120px); }
 .orbit-position:nth-child(9) { transform: rotate(320deg) translateY(-120px); }
-.orbit-control { position: absolute; left: 125px; top: 280px; border-radius: 50%; }
+.orbit-control { position: absolute; left: 120px; top: 470px; border-radius: 50%; }
 .personal-service-banner { isolation: isolate; margin-top: 32px; min-height: 480px; }
 .personal-service-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .personal-service-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--background), color-mix(in oklab, var(--background) 85%, transparent) 35%, transparent 75%); }
@@ -135,11 +135,11 @@
   .reference-hero-copy { max-width: 100%; }
   .reference-hero-copy h1 { font-size: 2.5rem; }
   .hero-brand-scene { top: 0; right: 2%; width: 96%; height: 330px; }
-  .gem-orbit { width: 220px; height: 220px; top: 60px; left: 2%; }
+  .gem-orbit { width: 200px; height: 200px; top: 68px; left: 0; }
   .orbit-position { left: calc(50% - 25px); top: calc(50% - 25px); width: 50px; height: 50px; }
   .orbit-gem { width: 50px; height: 50px; }
-  .gem-orbit { scale: 0.8; transform-origin: center; }
-  .orbit-control { left: calc(2% + 90px); top: 150px; }
+  .gem-orbit { scale: 1; transform-origin: center; }
+  .orbit-control { left: 80px; top: 275px; }
   .personal-service-image { position: relative; height: 300px; object-position: right center; }
   .personal-service-banner::after { display: none; }
   .personal-service-copy { padding-top: 24px; padding-bottom: 32px; }
