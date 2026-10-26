@@ -117,9 +117,9 @@
 .reference-hero-byline { display: flex; gap: 12px; align-items: center; margin-top: 24px; }
 .reference-hero-byline img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 85% 18%; border: 1px solid var(--gold); }
 .scene-background { opacity: 0.15; }
-.hero-brand-scene { position: absolute; right: 2%; top: 40px; width: 50%; height: 560px; }
-.hero-parina { position: absolute; width: 61%; height: 100%; object-fit: contain; object-position: bottom; right: 0; bottom: 0; }
- .gem-orbit { position: absolute; width: min(310px, 53%); aspect-ratio: 1; left: 0; top: 135px; border-radius: 50%; }
+.hero-brand-scene { position: absolute; right: 2%; top: 40px; width: 50%; height: 560px; display: grid; place-items: center; }
+.gem-orbit { position: relative; width: min(360px, 72%); aspect-ratio: 1; border-radius: 50%; }
+
 .gemstone-plate { isolation: isolate; }
 .gemstone-plate img { filter: drop-shadow(0 0 12px var(--aura-gold)); }
 .gem-illumination { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; pointer-events: none; }
@@ -136,9 +136,6 @@
 .gemstone-plate::before, .gemstone-plate::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; }
 .gemstone-plate::before { inset: 3%; border: 1px solid var(--aura-gold); box-shadow: var(--aura-shadow); }
 .gemstone-plate::after { inset: -3%; border: 1px solid var(--aura-gold); border-inline-color: transparent; opacity: 0.65; }
-.hero-parina { filter: drop-shadow(0 0 10px var(--aura-gold)) drop-shadow(0 0 18px var(--aura-violet)); }
-.hand-enchantment { position: absolute; right: 11%; bottom: 11%; width: 37%; height: 12%; pointer-events: none; border-radius: 50%; border: 1px solid var(--gold-light); border-inline-color: transparent; box-shadow: 0 0 12px var(--aura-gold); transform: rotate(-12deg); }
-.hand-enchantment::after { content: ""; position: absolute; inset: -25% 5%; border: 1px solid var(--aura-gold); border-radius: 50%; transform: rotate(24deg); }
 .orbit-position { position: absolute; left: calc(50% - 32px); top: calc(50% - 32px); width: 64px; height: 64px; }
 .orbit-gem { width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 2px solid var(--gold); }
 .orbit-position:nth-child(1) { transform: rotate(0deg) translateY(-120px); }
@@ -165,10 +162,10 @@
   .reference-hero-copy { max-width: 100%; }
   .reference-hero-copy h1 { font-size: 2.5rem; }
   .hero-brand-scene { top: 0; right: 2%; width: 96%; height: 330px; }
-  .gem-orbit { width: min(200px, 53%); top: 68px; left: 0; }
+  .gem-orbit { width: min(230px, 62%); }
   .orbit-position { left: calc(50% - 25px); top: calc(50% - 25px); width: 50px; height: 50px; }
   .orbit-gem { width: 50px; height: 50px; }
-  .gem-orbit { scale: 1; transform-origin: center; }
+
   .personal-service-image { position: relative; height: 300px; object-position: right center; }
   .personal-service-banner::after { display: none; }
   .personal-service-copy { padding-top: 24px; padding-bottom: 32px; }
@@ -239,9 +236,7 @@
   .gemstone-plate img { animation: wheel-breath 7s ease-in-out infinite; }
   .gemstone-plate::before, .gemstone-plate::after { animation: aura-breath 7s ease-in-out infinite; }
   .gemstone-plate::after { animation-delay: -3.5s; }
-  .hand-enchantment { animation: hand-magic 6s ease-in-out infinite; }
   .orbit-gem { animation: gemstone-counterturn 55s linear infinite; }
-  .hero-parina { animation: slow-float 10s ease-in-out infinite; }
   .personal-service-image { animation: portrait-breath 12s ease-in-out infinite; }
   .gem-explorer-detail { animation: gentle-entrance 500ms var(--motion-ease); }
   .gem-orbit:focus-within, .gem-orbit:focus-within .orbit-gem { animation-play-state: paused; }
