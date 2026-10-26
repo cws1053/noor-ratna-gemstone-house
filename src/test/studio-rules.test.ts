@@ -12,7 +12,7 @@ describe("private report calculations", () => {
   it("checks proposed name spellings using the existing Chaldean calculation", () => {
     const input = studioInputSchema.parse({ service: "name-change", clientName: "Parina", birthDate: "1990-01-01", candidates: ["Parinaa"], consent: true });
     const result = studioCalculations(input);
-    expect("candidates" in result && result.candidates[0]?.calculation.compound).toBe(18);
+    expect("candidates" in result && result.candidates[0]?.calculation.compound).toBe(19);
   });
   it("requires consent before using client details", () => {
     expect(studioInputSchema.safeParse({ service: "tarot", clientName: "Client", consent: false }).success).toBe(false);
