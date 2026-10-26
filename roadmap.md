@@ -1,5 +1,7 @@
 # Noor Ratna upgrade
 
+- [x] Keep the banner gemstone wheel stationary and round, with gently breathing illumination in each gemstone’s original color. Verified nine colored lights, no rotation, reduced motion and no overflow at 390/648/1280px.
+
 - [x] Use the reference’s main-banner gemstone image beside Parina with automatic rotation and breathing glow; remove the visible pause/play control and retain reduced-motion support.
 
 - [x] Strengthen Parina’s hand magic and aura; refine the gemstone wheel with breathing illumination. Image loading, breathing, pause/resume, reduced motion and no overflow verified at 390/649/1280px.

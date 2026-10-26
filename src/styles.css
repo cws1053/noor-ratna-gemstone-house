@@ -74,6 +74,15 @@
   --aura-gold: color-mix(in oklab, var(--gold-light) 42%, transparent);
   --aura-violet: oklch(0.65 0.18 305 / 0.38);
   --aura-shadow: 0 0 24px var(--aura-gold), 0 0 48px var(--aura-violet);
+  --gem-ruby: oklch(0.58 0.24 15);
+  --gem-emerald: oklch(0.74 0.21 150);
+  --gem-sapphire: oklch(0.58 0.24 265);
+  --gem-yellow-sapphire: oklch(0.88 0.18 95);
+  --gem-diamond: oklch(0.98 0.015 220);
+  --gem-pearl: oklch(0.94 0.025 85);
+  --gem-coral: oklch(0.67 0.23 28);
+  --gem-cats-eye: oklch(0.81 0.12 105);
+  --gem-hessonite: oklch(0.69 0.19 45);
 }
 
 @layer base {
@@ -113,6 +122,17 @@
 .gem-orbit { position: absolute; width: 310px; height: 310px; left: -15px; top: 135px; border-radius: 50%; }
 .gemstone-plate { isolation: isolate; }
 .gemstone-plate img { filter: drop-shadow(0 0 12px var(--aura-gold)); }
+.gem-illumination { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; pointer-events: none; }
+.gem-light { position: absolute; width: 23%; height: 19%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(ellipse, color-mix(in oklab, var(--gem-light-color) 42%, transparent), color-mix(in oklab, var(--gem-light-color) 18%, transparent) 45%, transparent 72%); mix-blend-mode: screen; opacity: 0.65; }
+.gem-light-ruby { left: 49%; top: 32%; --gem-light-color: var(--gem-ruby); }
+.gem-light-emerald { left: 30%; top: 39%; --gem-light-color: var(--gem-emerald); }
+.gem-light-sapphire { left: 67%; top: 40%; --gem-light-color: var(--gem-sapphire); }
+.gem-light-yellow-sapphire { left: 23%; top: 53%; --gem-light-color: var(--gem-yellow-sapphire); }
+.gem-light-diamond { left: 49%; top: 53%; --gem-light-color: var(--gem-diamond); }
+.gem-light-pearl { left: 75%; top: 54%; --gem-light-color: var(--gem-pearl); }
+.gem-light-coral { left: 30%; top: 68%; --gem-light-color: var(--gem-coral); }
+.gem-light-cats-eye { left: 68%; top: 69%; --gem-light-color: var(--gem-cats-eye); }
+.gem-light-hessonite { left: 49%; top: 76%; --gem-light-color: var(--gem-hessonite); }
 .gemstone-plate::before, .gemstone-plate::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; }
 .gemstone-plate::before { inset: 3%; border: 1px solid var(--aura-gold); box-shadow: var(--aura-shadow); }
 .gemstone-plate::after { inset: -3%; border: 1px solid var(--aura-gold); border-inline-color: transparent; opacity: 0.65; }
@@ -198,9 +218,10 @@
 }
 
 @keyframes wheel-breath {
-  0%, 100% { scale: 1; filter: brightness(1) drop-shadow(0 0 8px var(--aura-gold)); }
-  50% { scale: 1.035; filter: brightness(1.13) drop-shadow(0 0 20px var(--aura-gold)); }
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 8px var(--aura-gold)); }
+  50% { filter: brightness(1.06) drop-shadow(0 0 16px var(--aura-gold)); }
 }
+@keyframes gem-radiance { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
 @keyframes aura-breath {
   0%, 100% { scale: 0.98; opacity: 0.45; }
   50% { scale: 1.06; opacity: 0.95; }
@@ -212,7 +233,9 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .gem-orbit { animation: gemstone-revolution 55s linear infinite; }
+  .gem-light { animation: gem-radiance 6s ease-in-out infinite; }
+  .gem-light:nth-child(3n + 2) { animation-delay: -2s; }
+  .gem-light:nth-child(3n) { animation-delay: -4s; }
   .gemstone-plate img { animation: wheel-breath 7s ease-in-out infinite; }
   .gemstone-plate::before, .gemstone-plate::after { animation: aura-breath 7s ease-in-out infinite; }
   .gemstone-plate::after { animation-delay: -3.5s; }
