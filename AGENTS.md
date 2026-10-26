@@ -11,6 +11,7 @@
 
 - Gem catalogue and contact numbers live in src/lib/gems.ts; pages read from it so details change in one place.
 - Interactive gemstone selection and banner arrangements stay in small browser-safe site components using the shared catalogue; global CSS owns sequential illumination and reduced-motion behavior.
+- Referenced Lovable CDN image pointers must resolve against the verified published Lovable origin when used on external hosts; Vercel does not serve the /__l5e asset endpoint.
 - Shared phone tap targets and form sizing belong in the Button component and global styles; mobile navigation and safe-area contact controls stay in SiteLayout so every page receives the same improvements.
 - Shared entrance and interaction motion is CSS-only in global styles, gated by reduced-motion and fine-pointer media queries to avoid hiding content or adding touch hover effects.
 - ParinaBrand provides the shared personal-brand banner through SiteLayout; home and about use source-photo-derived banners without coupling presentation to paid-service processing.

@@ -1,5 +1,8 @@
 # Noor Ratna upgrade
 
+- [ ] Verify the Vercel gemstone image fix after repository sync and redeployment — the current deployment requests a Lovable-only relative image endpoint.
+- [ ] Diagnose the separate Vercel /services page failure — needs hosted server error details or deployment configuration access; public browser shows the generic page error.
+
 - [x] Add private Report Studio with deterministic numerology/Lo Shu, preferred-name comparisons, full tarot-card selection, supplied-chart interpretation, saved private reports and PDF preparation. Real AI call and sixteen tests passed; signed-out generation rejected. PDF pages inspected and short-paragraph/orphan-heading pagination corrected.
 - [ ] Activate Parina’s admin account and verify saved generation/download end to end — blocked by her account email or signed-in account; no account matched the requester.
 - [ ] Add direct report email sharing — blocked by an owned sender domain (setup offered).
