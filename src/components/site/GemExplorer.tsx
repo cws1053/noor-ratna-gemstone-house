@@ -4,8 +4,9 @@ import { Button } from "@/components/ui/button";
 import { gems, gemGuides, formatINR } from "@/lib/gems";
 
 export function GemExplorer() {
-  const [selected, setSelected] = useState(gems[0].slug);
+  const [selected, setSelected] = useState(gems[0]?.slug ?? "");
   const gem = gems.find((g) => g.slug === selected) ?? gems[0];
+  if (!gem) return null;
   const guide = gemGuides[gem.slug];
   return <section className="py-16 border-y bg-card/30" aria-label="Gemstone guide">
     <div className="max-w-6xl mx-auto px-5">
