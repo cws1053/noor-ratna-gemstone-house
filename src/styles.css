@@ -71,6 +71,9 @@
   --motion-fast: 220ms;
   --motion-slow: 650ms;
   --shadow-lift: 0 20px 48px -16px color-mix(in srgb, var(--secondary) 60%, transparent);
+  --aura-gold: color-mix(in oklab, var(--gold-light) 42%, transparent);
+  --aura-violet: oklch(0.65 0.18 305 / 0.38);
+  --aura-shadow: 0 0 24px var(--aura-gold), 0 0 48px var(--aura-violet);
 }
 
 @layer base {
@@ -108,6 +111,14 @@
 .hero-brand-scene { position: absolute; right: 2%; top: 40px; width: 50%; height: 560px; }
 .hero-parina { position: absolute; width: 61%; height: 100%; object-fit: contain; object-position: bottom; right: 0; bottom: 0; }
 .gem-orbit { position: absolute; width: 310px; height: 310px; left: -15px; top: 135px; border-radius: 50%; }
+.gemstone-plate { isolation: isolate; }
+.gemstone-plate img { filter: drop-shadow(0 0 12px var(--aura-gold)); }
+.gemstone-plate::before, .gemstone-plate::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; }
+.gemstone-plate::before { inset: 3%; border: 1px solid var(--aura-gold); box-shadow: var(--aura-shadow); }
+.gemstone-plate::after { inset: -3%; border: 1px solid var(--aura-gold); border-inline-color: transparent; opacity: 0.65; }
+.hero-parina { filter: drop-shadow(0 0 10px var(--aura-gold)) drop-shadow(0 0 18px var(--aura-violet)); }
+.hand-enchantment { position: absolute; right: 11%; bottom: 11%; width: 37%; height: 12%; pointer-events: none; border-radius: 50%; border: 1px solid var(--gold-light); border-inline-color: transparent; box-shadow: 0 0 12px var(--aura-gold); transform: rotate(-12deg); }
+.hand-enchantment::after { content: ""; position: absolute; inset: -25% 5%; border: 1px solid var(--aura-gold); border-radius: 50%; transform: rotate(24deg); }
 .orbit-position { position: absolute; left: calc(50% - 32px); top: calc(50% - 32px); width: 64px; height: 64px; }
 .orbit-gem { width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 2px solid var(--gold); }
 .orbit-position:nth-child(1) { transform: rotate(0deg) translateY(-120px); }
@@ -188,14 +199,32 @@
   50% { filter: brightness(1.08); }
 }
 
+@keyframes wheel-breath {
+  0%, 100% { scale: 1; filter: brightness(1) drop-shadow(0 0 8px var(--aura-gold)); }
+  50% { scale: 1.035; filter: brightness(1.13) drop-shadow(0 0 20px var(--aura-gold)); }
+}
+@keyframes aura-breath {
+  0%, 100% { scale: 0.98; opacity: 0.45; }
+  50% { scale: 1.06; opacity: 0.95; }
+}
+@keyframes hand-magic {
+  0%, 100% { transform: rotate(-12deg) scale(0.95); opacity: 0.4; }
+  50% { transform: rotate(8deg) scale(1.08); opacity: 0.9; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .gem-orbit { animation: gemstone-revolution 55s linear infinite; }
+  .gemstone-plate img { animation: wheel-breath 7s ease-in-out infinite; }
+  .gemstone-plate::before, .gemstone-plate::after { animation: aura-breath 7s ease-in-out infinite; }
+  .gemstone-plate::after { animation-delay: -3.5s; }
+  .hand-enchantment { animation: hand-magic 6s ease-in-out infinite; }
   .orbit-gem { animation: gemstone-counterturn 55s linear infinite; }
   .hero-parina { animation: slow-float 10s ease-in-out infinite; }
   .personal-service-image { animation: portrait-breath 12s ease-in-out infinite; }
   .gem-explorer-detail { animation: gentle-entrance 500ms var(--motion-ease); }
   .motion-paused .gem-orbit, .motion-paused .orbit-gem, .motion-paused .hero-parina { animation-play-state: paused; }
+  .motion-paused .gemstone-plate img, .motion-paused .gemstone-plate::before, .motion-paused .gemstone-plate::after, .motion-paused .hand-enchantment { animation-play-state: paused; }
   .gem-orbit:focus-within, .gem-orbit:focus-within .orbit-gem { animation-play-state: paused; }
   .parina-hero-image,
   section[aria-label="Personal guidance with Parina Agarwal"] img {
