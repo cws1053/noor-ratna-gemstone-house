@@ -148,8 +148,17 @@
   50% { background-position: 100% 50%; }
 }
 
+@keyframes portrait-breath {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.08); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .parina-hero-image,
+  section[aria-label="Personal guidance with Parina Agarwal"] img {
+    animation: portrait-breath 12s ease-in-out infinite;
+  }
   .reference-hero-image {
     transform-origin: 76% 50%;
     animation: banner-breath 12s ease-in-out infinite;
