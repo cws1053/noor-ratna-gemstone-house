@@ -1,5 +1,5 @@
-import portrait from "@/assets/parina-brand-banner.jpg";
-import healing from "@/assets/parina-healing-banner.jpg";
+import portrait from "@/assets/parina-aura-banner.jpg";
+import healing from "@/assets/parina-healing-aura.jpg";
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { WHATSAPP } from "@/lib/gems";

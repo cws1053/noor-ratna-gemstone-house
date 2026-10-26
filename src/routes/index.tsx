@@ -1,12 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Sparkles, Gem as GemIcon, ScrollText } from "lucide-react";
-import portrait from "@/assets/parina-brand-banner.jpg";
+import portrait from "@/assets/parina-aura-banner.jpg";
 import navratnaBanner from "@/assets/navratna-royal-banner.jpg";
-import healing from "@/assets/parina-healing-banner.jpg";
+import healing from "@/assets/parina-healing-aura.jpg";
 import { SiteLayout, SectionTitle, GemCard } from "@/components/site/SiteLayout";
 import { gems, WHATSAPP, PHONE } from "@/lib/gems";
 import { Button } from "@/components/ui/button";
-import tarot from "@/assets/parina-tarot-banner.jpg";
+import tarot from "@/assets/parina-tarot-aura.jpg";
 import { GemExplorer } from "@/components/site/GemExplorer";
 import { RotatingGems } from "@/components/site/RotatingGems";
 

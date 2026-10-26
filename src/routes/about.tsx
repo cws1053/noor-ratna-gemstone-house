@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import portrait from "@/assets/parina-brand-banner.jpg";
+import portrait from "@/assets/parina-aura-banner.jpg";
 import { SiteLayout, SectionTitle } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/about")({
