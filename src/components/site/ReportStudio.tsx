@@ -5,7 +5,7 @@ import { Download, FileText, Sparkles, Square, Mail, RefreshCw } from "lucide-re
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { getStudio, prepareStudioReport, studioPDF, resumeStudioAI } from "@/lib/studio.functions";
-import { studioInputSchema, studioServices, tarotDeck } from "@/lib/studio";
+import { studioInputSchema, studioServices, tarotDeck, loShuLayout } from "@/lib/studio";
 import { REPORT_DISCLAIMER } from "@/lib/services";
 
 export const studioOptions = queryOptions({ queryKey: ["report-studio"], queryFn: () => getStudio() });
@@ -16,6 +16,9 @@ export function ReportStudio() {
   const [activeId, setActiveId] = useState(""); const [file, setFile] = useState<{ url: string; filename: string } | null>(null);
   const controller = useRef<AbortController | null>(null);
   const selected = data.reports.find(report => report.id === activeId);
+  const calculations = selected?.calculations;
+  const grid = calculations && typeof calculations === "object" && !Array.isArray(calculations) ? calculations.grid : null;
+  const counts = grid && typeof grid === "object" && !Array.isArray(grid) ? grid.counts : null;
   async function generate(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setMessage(""); setText(""); setFile(null);
     const form = new FormData(event.currentTarget);
@@ -70,6 +73,7 @@ export function ReportStudio() {
       <div className="min-w-0"><div className="flex flex-wrap gap-3 items-center justify-between border-b pb-4"><h3 className="text-xl text-primary">Report preview</h3><div className="flex flex-wrap gap-2">{selected?.status === "ready" && <Button variant="outline" disabled={busy} onClick={preparePDF}><FileText/>Prepare PDF</Button>}{file && <Button asChild><a href={file.url} download={file.filename}><Download/>Download PDF</a></Button>}<Button variant="outline" disabled title="An owned sender domain is required"><Mail/>Email · setup needed</Button></div></div>
         {message && <p role="status" className="text-sm text-primary mt-4">{message}</p>}
         {text || selected?.report_text ? <div className="mt-6 whitespace-pre-wrap text-sm leading-7 break-words">{text || selected?.report_text}</div> : <div className="py-16 border-b text-muted-foreground text-sm">No report selected.</div>}
+        {counts && typeof counts === "object" && !Array.isArray(counts) && <div className="mt-7"><h4 className="text-primary mb-3">Lo Shu birth-date grid</h4><div className="grid grid-cols-3 w-60 max-w-full aspect-square border" aria-label="Lo Shu grid">{loShuLayout.flat().map(n => <div key={n} className="border flex flex-col justify-center items-center"><span className="text-xs text-muted-foreground">{n}</span><span className="text-xl text-primary">{String(n).repeat(typeof counts[String(n)] === "number" ? Number(counts[String(n)]) : 0) || "—"}</span></div>)}</div></div>}
         {selected?.calculations && <details className="mt-6 border-y py-4"><summary className="text-primary cursor-pointer">Calculation record</summary><pre className="text-xs whitespace-pre-wrap break-words mt-4">{JSON.stringify(selected.calculations, null, 2)}</pre></details>}
       </div>
     </div>

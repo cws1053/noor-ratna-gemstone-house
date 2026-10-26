@@ -23,11 +23,8 @@ export async function makeStudioPDF(report: { client_name: string; service: stri
   function paragraph(raw: string, size = 10.5) {
     const clean = raw.replace(/\*\*/g, "").replace(/^#+\s*/, "").replace(/[^\S\n]+/g, " ");
     let line = "";
-    const draw = () => {
-      if (y < 65) { page = doc.addPage([595.28, 841.89]); newPage(); }
-      page.drawText(line, { x: 42, y, size, font, color: reportPalette.blue });
-      y -= size * 1.6;
-    };
+    const lines: string[] = [];
+    const draw = () => { lines.push(line); };
     for (const word of clean.split(" ")) {
       if (font.widthOfTextAtSize(`${line} ${word}`, size) > 510 && line) { draw(); line = ""; }
       if (font.widthOfTextAtSize(word, size) > 510) {
@@ -35,13 +32,21 @@ export async function makeStudioPDF(report: { client_name: string; service: stri
       } else line += `${line ? " " : ""}${word}`;
     }
     if (line) draw();
+    const requiredHeight = lines.length * size * 1.6 + (size >= 13 ? 65 : 9);
+    if (requiredHeight < 650 && y - requiredHeight < 65) { page = doc.addPage([595.28, 841.89]); newPage(); }
+    for (const item of lines) {
+      if (y < 65) { page = doc.addPage([595.28, 841.89]); newPage(); }
+      page.drawText(item, { x: 42, y, size, font, color: reportPalette.blue });
+      y -= size * 1.6;
+    }
     y -= 9;
   }
   paragraph(`${report.client_name} · ${report.service.replace(/-/g, " ")}`, 18);
   paragraph(`Prepared ${report.created_at.slice(0, 10)} · Private consultation report`, 9);
   for (const line of report.report_text.split("\n")) paragraph(line, line.startsWith("#") ? 13 : 10.5);
   paragraph("Calculation record", 14);
-  for (const line of JSON.stringify(report.calculations, null, 2).split("\n")) paragraph(line, 9);
+  const record = report.calculations && typeof report.calculations === "object" ? report.calculations : { record: report.calculations };
+  for (const [key, value] of Object.entries(record)) paragraph(`${key}: ${typeof value === "string" ? value : JSON.stringify(value)}`, 9);
   paragraph(REPORT_DISCLAIMER, 9);
   doc.getPages().forEach((item, index) => {
     item.drawLine({ start: { x: 42, y: 45 }, end: { x: 553, y: 45 }, color: reportPalette.gold, thickness: 0.5 });
