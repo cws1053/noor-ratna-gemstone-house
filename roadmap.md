@@ -1,6 +1,6 @@
 # Noor Ratna upgrade
 
-- [ ] Replace thumbnail orbit with reference-style rotating gemstone plate beside Parina; add aura and magical hand effects to all her displayed photos.
+- [x] Replace thumbnail orbit with reference-style rotating gold gemstone plate beside Parina; update all displayed Parina photos with gold-violet aura and magical hand effects. Rotation/pause, banner loading, mobile widths and reduced motion verified at 390/649/1280px.
 
 - [x] Add Parina beside rotating gemstones with pause control, distinct tarot/healing banners, nine expanded care/buying guides and interactive gemstone browsing. Ten tests passed; selector-to-detail flow, rotation/pause, banner loading, no overflow and reduced motion verified at 390/649/1280px.
 
