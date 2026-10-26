@@ -25,9 +25,9 @@ export const Route = createFileRoute("/contact")({
             { icon: Mail, t: "Email", v: "hello@noorratna.com", href: "mailto:hello@noorratna.com" },
             { icon: MapPin, t: "Visit", v: "Showroom address coming soon", href: undefined },
           ].map((c) => (
-            <a key={c.t} href={c.href} className="flex items-center gap-5 border bg-card p-7 hover:shadow-gem transition-shadow">
-              <c.icon className="text-gold" size={30} strokeWidth={1.3} />
-              <div><p className="eyebrow">{c.t}</p><p className="mt-1 text-lg text-primary">{c.v}</p></div>
+            <a key={c.t} href={c.href} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border bg-card p-5 sm:p-7 hover:shadow-gem transition-shadow">
+              <c.icon className="text-gold shrink-0" size={30} strokeWidth={1.3} />
+              <div className="min-w-0"><p className="eyebrow">{c.t}</p><p className="mt-1 text-lg text-primary break-words">{c.v}</p></div>
             </a>
           ))}
         </div>
