@@ -1,6 +1,6 @@
 # Noor Ratna upgrade
 
-- [ ] Add Parina beside rotating gemstones, separate tarot/healing banners, expanded gemstone guides and interactive browsing; verify motion and mobile flows.
+- [x] Add Parina beside rotating gemstones with pause control, distinct tarot/healing banners, nine expanded care/buying guides and interactive gemstone browsing. Ten tests passed; selector-to-detail flow, rotation/pause, banner loading, no overflow and reduced motion verified at 390/649/1280px.
 
 - [x] Add slow breathing banner movement, Parina photo illumination and gold accent pulses. Verified changing animation frames, catalogue navigation, no overflow at 390/649/1280px and stopped animations with reduced motion.
 
