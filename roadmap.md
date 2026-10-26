@@ -1,5 +1,7 @@
 # Noor Ratna upgrade
 
+- [ ] Apply the UI colors from the user's uploaded screenshot.
+
 - [ ] Preserve existing pages and consultation flow; update brand presentation and gemstone pricing.
 - [ ] Enable Cloud; add customer profiles, secure accounts, roles, and private report access.
 - [ ] Add editable service/product catalogues and administrator management.
