@@ -133,8 +133,40 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes banner-breath {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.018); filter: brightness(1.07); }
+}
+
+@keyframes gold-breath {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 22px 2px color-mix(in oklab, var(--gold) 18%, transparent); }
+}
+
+@keyframes gold-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .reference-hero-image {
+    transform-origin: 76% 50%;
+    animation: banner-breath 12s ease-in-out infinite;
+  }
+  .reference-hero-byline img,
+  main .eyebrow.border,
+  main .h-px.bg-gold-gradient {
+    animation: gold-breath 7s ease-in-out infinite;
+  }
+  .text-gold-gradient, .bg-gold-gradient, .btn-gold {
+    background-size: 180% 100%;
+    animation: gold-flow 9s ease-in-out infinite;
+  }
+  .contact-actions a {
+    animation: gold-breath 6s ease-in-out infinite;
+  }
+  .contact-actions a + a { animation-delay: -3s; }
   main > section:first-child {
     animation: gentle-entrance var(--motion-slow) var(--motion-ease) both;
   }
