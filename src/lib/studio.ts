@@ -1,0 +1,57 @@
+import { z } from "zod";
+import { birthNumbers, mobileNumber, nameNumber } from "./numerology";
+
+export const studioServices = [
+  { slug: "complete-numerology", name: "Complete numerology", group: "Numerology" },
+  { slug: "name-numerology", name: "Name numerology", group: "Numerology" },
+  { slug: "mobile-numerology", name: "Mobile numerology", group: "Numerology" },
+  { slug: "lo-shu", name: "Lo Shu grid", group: "Numerology" },
+  { slug: "name-change", name: "Name correction", group: "Numerology" },
+  { slug: "tarot", name: "Tarot reading", group: "Tarot" },
+  { slug: "career", name: "Career guidance", group: "Guidance" },
+  { slug: "marriage", name: "Relationship guidance", group: "Guidance" },
+  { slug: "business", name: "Business guidance", group: "Guidance" },
+  { slug: "life", name: "Life guidance", group: "Guidance" },
+  { slug: "chart-interpretation", name: "Supplied chart interpretation", group: "Astrology" },
+] as const;
+
+export const majorArcana = ["The Fool", "The Magician", "The High Priestess", "The Empress", "The Emperor", "The Hierophant", "The Lovers", "The Chariot", "Strength", "The Hermit", "Wheel of Fortune", "Justice", "The Hanged Man", "Death", "Temperance", "The Devil", "The Tower", "The Star", "The Moon", "The Sun", "Judgement", "The World"];
+export const tarotDeck = [...majorArcana, ...["Wands", "Cups", "Swords", "Pentacles"].flatMap(suit => ["Ace", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Page", "Knight", "Queen", "King"].map(rank => `${rank} of ${suit}`))];
+export const loShuLayout = [[4, 9, 2], [3, 5, 7], [8, 1, 6]];
+export function loShuGrid(date: string) {
+  const birth = birthNumbers(date);
+  const digits = [...birth.birthDate.replace(/-/g, "")].map(Number).filter(digit => digit !== 0);
+  const counts = Object.fromEntries(Array.from({ length: 9 }, (_, index) => [index + 1, digits.filter(digit => digit === index + 1).length]));
+  return { layout: loShuLayout, counts, missing: Object.keys(counts).map(Number).filter(n => (counts[n] ?? 0) === 0), repeated: Object.keys(counts).map(Number).filter(n => (counts[n] ?? 0) > 1), convention: "DOB digits only; zeros excluded; no derived numbers added", version: "lo-shu-dob-v1" };
+}
+
+export const studioInputSchema = z.object({
+  service: z.string().refine(value => studioServices.some(service => service.slug === value), "Choose a supported service."),
+  clientName: z.string().trim().min(1).max(120),
+  birthDate: z.string().max(10).default(""),
+  mobile: z.string().max(10).default(""),
+  question: z.string().trim().max(3000).default(""),
+  candidates: z.array(z.string().trim().min(1).max(120)).max(12).default([]),
+  cards: z.array(z.object({ name: z.enum(tarotDeck as [string, ...string[]]), reversed: z.boolean() })).max(3).default([]),
+  chartText: z.string().trim().max(18000).default(""),
+  consent: z.literal(true, { errorMap: () => ({ message: "Client consent is required." }) }),
+});
+export type StudioInput = z.infer<typeof studioInputSchema>;
+export function studioCalculations(input: StudioInput) {
+  if (input.service === "tarot") {
+    if (input.cards.length !== 3 || new Set(input.cards.map(card => card.name)).size !== 3) throw new Error("Choose three different tarot cards.");
+    return { basis: "Selected cards, not a prediction", spread: ["Situation", "Consideration", "Next step"], cards: input.cards };
+  }
+  if (input.service === "chart-interpretation") {
+    if (input.chartText.length < 80) throw new Error("Provide a detailed existing chart and its calculation source.");
+    return { basis: "Practitioner-supplied chart; not independently verified", chart: input.chartText };
+  }
+  if (input.service === "mobile-numerology") return { mobile: mobileNumber(input.mobile), basis: "Deterministic digit totals" };
+  if (input.service === "name-numerology") return { name: nameNumber(input.clientName), basis: "Deterministic Chaldean English-letter totals" };
+  const birth = birthNumbers(input.birthDate);
+  const grid = loShuGrid(input.birthDate);
+  if (input.service === "lo-shu") return { birth, grid, basis: "Deterministic birth-date digits" };
+  const name = nameNumber(input.clientName);
+  const candidates = input.candidates.map(candidate => ({ name: candidate, calculation: nameNumber(candidate) }));
+  return { name, birth, grid, ...(input.mobile ? { mobile: mobileNumber(input.mobile) } : {}), candidates, basis: "Deterministic calculations; interpretations are belief-based" };
+}

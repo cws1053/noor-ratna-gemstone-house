@@ -1,6 +1,9 @@
 # Noor Ratna upgrade
 
-- [ ] Add Parina’s private admin report workspace: validated numerology/Lo Shu, name suggestions, tarot, verified Kundli/Lal Kitab, saved reports, PDF downloads and email sharing. Admin assignment awaits her account email; direct emails await an owned sender domain; astrology requires a validated calculation source.
+- [x] Add private Report Studio with deterministic numerology/Lo Shu, preferred-name comparisons, full tarot-card selection, supplied-chart interpretation, saved private reports and PDF preparation. Real AI call and sixteen tests passed; signed-out generation rejected. PDF pages inspected and short-paragraph/orphan-heading pagination corrected.
+- [ ] Activate Parina’s admin account and verify saved generation/download end to end — blocked by her account email or signed-in account; no account matched the requester.
+- [ ] Add direct report email sharing — blocked by an owned sender domain (setup offered).
+- [ ] Enable automatic Kundli/Lal Kitab and reviewed remedies — blocked by verified calculation-source access and benchmark/source validation.
 
 - [x] Restore stationary round banner, put the byline beneath the existing logo, and replace the surname with Agravval throughout. Verified 320/393/649/768/963/1280/1920px, image loading, round proportions, mobile menu, reduced motion and no runtime errors; ten tests passed.
 
@@ -50,7 +53,7 @@
 ## Blocked paid-service milestone
 - Razorpay credential form was declined; no checkout/payment integration is active.
 - No owned email domain is configured; email templates/sending cannot be activated.
-- AI interpretation, PDF generation and job recovery are not implemented or tested; paid reports remain disabled until the prerequisites and full workflow are available.
+- Private practitioner AI interpretations and PDFs are implemented separately; paid-order AI/PDF job recovery remains unavailable and checkout stays disabled until its prerequisites and full workflow are verified.
 - Admin retries/resends and lifetime analytics depend on the paid-report workflow; current overview shows latest 200 records only.
 - Numerology engine has deterministic tests; astrology/Lal Kitab need validated calculation and reviewed remedy sources.
 - To make the owner an admin, identify their signed-in account and grant the separate role securely; no first-signup promotion.

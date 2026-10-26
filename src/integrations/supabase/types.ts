@@ -332,6 +332,86 @@ export type Database = {
         }
         Relationships: []
       }
+      studio_ai_access: {
+        Row: {
+          id: string
+          paused: boolean
+          reason: string | null
+          requires: string | null
+          status_code: number | null
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          paused?: boolean
+          reason?: string | null
+          requires?: string | null
+          status_code?: number | null
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          paused?: boolean
+          reason?: string | null
+          requires?: string | null
+          status_code?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      studio_reports: {
+        Row: {
+          calculations: Json
+          client_name: string
+          created_at: string
+          id: string
+          input_data: Json
+          owner_id: string
+          report_text: string
+          safe_error: string | null
+          service: string
+          status: string
+          storage_path: string | null
+          updated_at: string
+        }
+        Insert: {
+          calculations?: Json
+          client_name: string
+          created_at?: string
+          id?: string
+          input_data?: Json
+          owner_id: string
+          report_text?: string
+          safe_error?: string | null
+          service: string
+          status?: string
+          storage_path?: string | null
+          updated_at?: string
+        }
+        Update: {
+          calculations?: Json
+          client_name?: string
+          created_at?: string
+          id?: string
+          input_data?: Json
+          owner_id?: string
+          report_text?: string
+          safe_error?: string | null
+          service?: string
+          status?: string
+          storage_path?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "studio_reports_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           role: string
