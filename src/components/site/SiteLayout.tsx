@@ -34,11 +34,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   async function signOut() { await query.cancelQueries(); query.clear(); await supabase.auth.signOut(); await navigate({ to: "/auth", replace: true }); }
   return (
     <div className="min-h-screen flex flex-col">
-      <div className="bg-maroon text-maroon-foreground text-center text-xs tracking-[0.2em] uppercase py-2 px-4">
-        Noor Ratna by Parina Agarwal · Gemstones & personal guidance
-      </div>
-      <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b">
-        <div className="mx-auto max-w-7xl grid grid-cols-[minmax(0,1fr)_auto] xl:flex items-center justify-between gap-4 px-5 h-24">
+      <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-gold/15">
+        <div className="mx-auto max-w-7xl grid grid-cols-[minmax(0,1fr)_auto] xl:flex items-center justify-between gap-4 px-5 h-20">
           <Link to="/" className="flex min-w-0 items-center" aria-label="Noor Ratna home" onClick={() => setOpen(false)}>
             <div className="flex items-center gap-3"><img src={logo} alt="Noor Ratna" className="h-14 w-24 object-contain shrink-0" /><div className="min-w-0"><p className="font-display text-primary text-sm sm:text-base">Noor Ratna</p><span className="block text-xs text-muted-foreground mt-1">by Parina Agarwal</span></div></div>
           </Link>
@@ -51,7 +48,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          <div className="hidden xl:flex gap-2 items-center"><Button asChild variant="outline"><Link to={user ? "/account" : "/auth"}>{loading ? "Account" : user ? "My account" : "Sign in"}</Link></Button>{user && <Button variant="ghost" onClick={signOut}>Sign out</Button>}</div>
+          <div className="hidden xl:flex gap-2 items-center"><Button asChild variant="outline" className="rounded-full"><Link to={user ? "/account" : "/auth"}>{loading ? "Account" : user ? "My account" : "Sign in"}</Link></Button><Button asChild variant="outline" className="rounded-full"><a href={WHATSAPP}>Chat</a></Button>{user && <Button variant="ghost" onClick={signOut}>Sign out</Button>}</div>
           <Button variant="ghost" size="icon" className="xl:hidden shrink-0" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Menu"} aria-controls="mobile-navigation" aria-expanded={open}>
             {open ? <X /> : <Menu />}
           </Button>

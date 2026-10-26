@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Sparkles, Gem as GemIcon, ScrollText } from "lucide-react";
 import portrait from "@/assets/parina-brand-banner.jpg";
+import navratnaBanner from "@/assets/navratna-royal-banner.jpg";
 import healing from "@/assets/parina-healing-banner.jpg";
 import { SiteLayout, SectionTitle, GemCard } from "@/components/site/SiteLayout";
 import { gems, WHATSAPP, PHONE } from "@/lib/gems";
@@ -21,10 +22,10 @@ export const Route = createFileRoute("/")({
 });
 
 const features = [
-  { icon: ScrollText, t: "Expert Astrology", d: "Every stone recommended after studying your birth chart." },
-  { icon: GemIcon, t: "Finest Origins", d: "Sourced from Ceylon, Burma, Colombia & Basra." },
-  { icon: ShieldCheck, t: "Lab Certified", d: "Ask for the certification details of the stone being offered." },
-  { icon: Sparkles, t: "Energised", d: "Pran-pratishtha performed with Vedic mantras." },
+  { icon: ScrollText, t: "Personal Guidance", d: "Discuss your birth details and questions with Parina Agarwal." },
+  { icon: GemIcon, t: "Your Choice of Gem", d: "Larger-carat and special gemstones are available on request." },
+  { icon: ShieldCheck, t: "Certification Details", d: "Ask for the certification details of the stone being offered." },
+  { icon: Sparkles, t: "Tarot & Healing", d: "Book personal tarot readings and traditional healing sessions." },
 ];
 
 const stats = [["9", "Sacred Navratna"], ["Personal", "Consultations"], ["Tarot", "Reflective guidance"]];
@@ -32,17 +33,18 @@ const stats = [["9", "Sacred Navratna"], ["Personal", "Consultations"], ["Tarot"
 function Home() {
   return (
     <SiteLayout>
-      <section className="parina-hero relative overflow-hidden">
-        <img src={portrait} alt="Parina Agarwal of Noor Ratna" width={1264} height={848} fetchPriority="high" className="parina-hero-image" />
-        <div className="parina-hero-content mx-auto max-w-7xl px-5">
-          <div className="min-w-0 max-w-xl">
+      <section className="reference-hero relative overflow-hidden">
+        <img src={navratnaBanner} alt="Navratna gemstones arranged on an ornate gold plate" width={1536} height={864} fetchPriority="high" className="reference-hero-image" />
+        <div className="reference-hero-content mx-auto max-w-6xl px-5">
+          <div className="reference-hero-copy min-w-0">
             <p className="eyebrow inline-flex border border-gold/40 rounded-full px-4 py-2">Gemstones · Tarot · Traditional healing</p>
-            <h1 className="mt-5 text-4xl sm:text-5xl md:text-6xl leading-tight text-foreground">Noor Ratna <span className="block mt-3 text-2xl sm:text-3xl md:text-4xl text-gold-gradient">by Parina Agarwal</span></h1>
-            <p className="mt-5 font-serif text-xl text-muted-foreground max-w-lg">A personal journey with Parina — through Navratna gemstones, reflective tarot readings and traditional healing.</p>
+            <h1 className="mt-5 text-foreground">Noor Ratna<br /><span className="font-serif italic text-gold-gradient">Gemstones</span> for a<br />brighter life.</h1>
+            <p className="mt-5 text-base text-muted-foreground max-w-lg">Explore the sacred nine gemstones and their traditional planetary associations. Personal guidance, tarot and healing with Parina Agarwal.</p>
             <div className="mt-6 grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex gap-3">
-              <Button asChild className="h-12"><Link to="/navratna">Explore Navratna</Link></Button>
-              <Button asChild variant="outline" className="h-12 text-primary"><a href={WHATSAPP}>Consult Now</a></Button>
+              <Button asChild className="h-12 rounded-full"><Link to="/navratna">Explore Navratna</Link></Button>
+              <Button asChild variant="outline" className="h-12 rounded-full text-primary"><a href={WHATSAPP}>Consult Now</a></Button>
             </div>
+            <Link to="/about" className="reference-hero-byline"><img src={portrait} alt="Parina Agarwal" width={48} height={48} /><span><span className="block text-primary text-sm">By Parina Agarwal</span><span className="text-muted-foreground text-xs">The face of Noor Ratna</span></span></Link>
           </div>
         </div>
       </section>
@@ -89,6 +91,18 @@ function Home() {
         </div>
       </section>
 
+      <section className="py-20 border-y bg-card/40">
+        <div className="mx-auto max-w-6xl px-5">
+          <SectionTitle eyebrow="The planetary guide" title="Every Planet Has Its Gem" sub="Discover the traditional Navratna associations. Consult Parina before choosing a gemstone for personal guidance." />
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-5">
+            {gems.map((g) => <Link to="/navratna/$slug" params={{ slug: g.slug }} key={g.slug} className="group text-center py-4">
+              <img src={g.image} alt={g.name} width={96} height={96} loading="lazy" className="w-20 h-20 mx-auto rounded-full border border-gold/30 object-cover" />
+              <p className="mt-4 text-primary font-display text-sm">{g.planet.split(" · ")[0]}</p><p className="mt-1 text-sm text-muted-foreground">{g.local}</p>
+            </Link>)}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-maroon text-maroon-foreground py-14">
         <div className="mx-auto max-w-5xl px-5 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
           {stats.map(([n, l]) => (
@@ -98,7 +112,7 @@ function Home() {
       </section>
 
       <section className="py-20 px-5 text-center">
-        <SectionTitle eyebrow="Personal Consultation" title="Find your perfect gemstone" sub="Share your birth details with our Jyotish consultants and receive a horoscope-matched, certified gem." />
+        <SectionTitle eyebrow="Personal Consultation" title="Find your perfect gemstone" sub="Share your birth details and explore gemstone options with Parina Agarwal. Quality, weight, certification and availability determine the final price." />
         <div className="flex justify-center gap-4 flex-wrap">
           <a href={`tel:+${PHONE}`} className="btn-outline text-primary">Call Now</a>
           <a href={WHATSAPP} className="btn-gold">WhatsApp</a>
