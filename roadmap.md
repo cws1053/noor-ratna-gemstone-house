@@ -1,6 +1,6 @@
 # Noor Ratna upgrade
 
-- [ ] Make Parina the face of the website with source-photo banners, a personal home/about presentation and shared branding on every existing page.
+- [x] Make Parina the face of the website with source-photo banners, a personal home/about presentation and shared branding on every existing page. Seven public pages checked at desktop and phone widths; banner loading and consultation links verified.
 
 - [x] Add smooth, restrained entrances and card/button/menu transitions; preserve reduced-motion accessibility. Browser confirmed card lift, menu interaction, reduced-motion opt-out and no runtime errors.
 
