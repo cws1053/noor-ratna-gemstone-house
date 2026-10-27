@@ -68,3 +68,4 @@
 - 10 tests passed (prices, numerology and existing routing).
 - Browser verified sign-in, profile save/readback, non-admin denial, authorized admin product save/public readback, sign-out and mobile menu.
 - Screenshot palette verified after refresh; no horizontal overflow at 390px.
+- [ ] Expand gemstone angle galleries and practical guidance, add separate Rudraksha and mantra/ritual pages, and show four gems before Explore more on phones; verify browsing and enquiry flows.
