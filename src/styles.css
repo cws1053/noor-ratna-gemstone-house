@@ -133,6 +133,9 @@
 .catalogue-design-strip { border-top: 1px solid var(--border); }
 .site-header { background: color-mix(in oklab, var(--banner-top) 94%, transparent); transition: transform 300ms var(--motion-ease); }
 .site-header[data-hidden="true"] { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition-duration: 1ms; }
+}
 
 .gemstone-plate { isolation: isolate; }
 .gemstone-plate img { filter: drop-shadow(0 0 12px var(--aura-gold)); }
