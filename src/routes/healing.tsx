@@ -87,7 +87,6 @@ function Healing() {
         </div>
       </section>
 
-      <p className="max-w-3xl mx-auto px-5 py-8 text-xs text-center text-muted-foreground">Reiki, tarot and meditation are complementary wellbeing and reflective practices. They do not replace medical, psychological, legal or financial advice, and no specific outcome is guaranteed.</p>
     </SiteLayout>
   );
 }
