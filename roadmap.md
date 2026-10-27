@@ -2,6 +2,7 @@
 
 - [x] Match the visually inspected reference’s dark plum/near-black canvas, ivory text and amber-gold actions; refine banner sizing and add alternate-angle, ring and pendant illustrations for all nine gemstones. Galleries and arrows verified for every stone, ten existing tests passed, no page errors or horizontal overflow at 320/390/648/768/1280/1920px. Images are labelled illustrative, not stock photos.
 
+- [ ] Hide the site header while scrolling down and reveal it when scrolling up, keeping the phone menu usable and the header colour matched to each banner.
 - [ ] Verify the Vercel gemstone image fix after repository sync and redeployment — the current deployment requests a Lovable-only relative image endpoint.
 - [ ] Diagnose the separate Vercel /services page failure — needs hosted server error details or deployment configuration access; public browser shows the generic page error.
 

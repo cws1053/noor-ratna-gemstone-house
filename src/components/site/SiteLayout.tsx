@@ -24,6 +24,7 @@ const nav = [
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const { user, loading } = useCustomerSession();
   const navigate = useNavigate();
   const query = useQueryClient();
@@ -33,10 +34,21 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     document.addEventListener("keydown", closeOnEscape);
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [open]);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (open) { setHidden(false); last = y; return; }
+      setHidden(y > 120 && y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [open]);
   async function signOut() { await query.cancelQueries(); query.clear(); await supabase.auth.signOut(); await navigate({ to: "/auth", replace: true }); }
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="site-header sticky top-0 z-40 backdrop-blur border-b border-gold/15">
+      <header className="site-header sticky top-0 z-40 backdrop-blur border-b border-gold/15" data-hidden={hidden}>
         <div className="mx-auto max-w-7xl grid grid-cols-[minmax(0,1fr)_auto] xl:flex items-center justify-between gap-4 px-5 h-20 xl:h-18">
           <Link to="/" className="flex min-w-0 items-center" aria-label="Noor Ratna home" onClick={() => setOpen(false)}>
             <div className="flex flex-col items-center min-w-0"><img src={logo} alt="Noor Ratna" width={120} height={50} className="h-12 w-28 object-contain shrink-0" /><span className="block text-xs text-muted-foreground leading-4">by Parina Agravval</span></div>

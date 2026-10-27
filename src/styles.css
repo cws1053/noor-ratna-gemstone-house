@@ -131,7 +131,8 @@
 .gem-gallery-thumb[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
 .gem-gallery-thumb:hover { background: var(--secondary); color: var(--foreground); }
 .catalogue-design-strip { border-top: 1px solid var(--border); }
-.site-header { background: color-mix(in oklab, var(--banner-top) 94%, transparent); }
+.site-header { background: color-mix(in oklab, var(--banner-top) 94%, transparent); transition: transform 300ms var(--motion-ease); }
+.site-header[data-hidden="true"] { transform: translateY(-100%); }
 
 .gemstone-plate { isolation: isolate; }
 .gemstone-plate img { filter: drop-shadow(0 0 12px var(--aura-gold)); }
