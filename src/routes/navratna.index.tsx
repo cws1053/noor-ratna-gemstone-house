@@ -4,7 +4,7 @@ import { SiteLayout, SectionTitle } from "@/components/site/SiteLayout";
 import { GemCollection } from "@/components/site/GemCollection";
 import { Button } from "@/components/ui/button";
 
-export const Route = createFileRoute("/navratna/")({
+export const Route = createFileRoute("/navratna/")({ staticData: { sitemap: true },
   head: () => ({
     meta: [
       { property: "og:type", content: "website" },

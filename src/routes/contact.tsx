@@ -3,7 +3,7 @@ import { Phone, MessageCircle, Mail, MapPin } from "lucide-react";
 import { SiteLayout, SectionTitle } from "@/components/site/SiteLayout";
 import { PHONE, PHONE_DISPLAY, WHATSAPP } from "@/lib/gems";
 
-export const Route = createFileRoute("/contact")({
+export const Route = createFileRoute("/contact")({ staticData: { sitemap: true },
   head: () => ({
     meta: [
       { property: "og:type", content: "website" },

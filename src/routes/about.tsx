@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import portrait from "@/assets/parina-aura-banner.jpg";
 import { SiteLayout, SectionTitle } from "@/components/site/SiteLayout";
 
-export const Route = createFileRoute("/about")({
+export const Route = createFileRoute("/about")({ staticData: { sitemap: true },
   head: () => ({
     meta: [
       { property: "og:type", content: "website" },

@@ -5,7 +5,7 @@ import { WHATSAPP } from "@/lib/gems";
 import { siteMeta } from "@/lib/site-meta";
 import image from "@/assets/rudraksha-guide.jpg";
 
-export const Route = createFileRoute("/rudraksha")({
+export const Route = createFileRoute("/rudraksha")({ staticData: { sitemap: true },
   head: () => siteMeta("Rudraksha beads & devotional guidance", "Explore Rudraksha mukhi lines, five-mukhi beads, prayer practice, care and choosing questions with Noor Ratna by Parina Agravval."),
   component: Rudraksha,
 });

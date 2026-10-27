@@ -12,7 +12,7 @@ import { siteMeta } from "@/lib/site-meta";
 import { ReportStudio } from "@/components/site/ReportStudio";
 import { Suspense } from "react";
 const options = queryOptions({ queryKey: ["admin"], queryFn: () => getAdmin() });
-export const Route = createFileRoute("/_authenticated/admin")({ head: () => siteMeta("Administration", "Manage Noor Ratna service prices, products, templates and customer orders."), loader: ({ context }) => context.queryClient.ensureQueryData(options), errorComponent: ({ error }) => <SiteLayout><section className="max-w-3xl mx-auto px-5 py-16"><h1 className="text-3xl text-primary">Administration</h1><p className="mt-6">{error instanceof Error ? error.message : "Administrator access is required."}</p></section></SiteLayout>, component: Admin });
+export const Route = createFileRoute("/_authenticated/admin")({ staticData: { sitemap: false }, head: () => siteMeta("Administration", "Manage Noor Ratna service prices, products, templates and customer orders."), loader: ({ context }) => context.queryClient.ensureQueryData(options), errorComponent: ({ error }) => <SiteLayout><section className="max-w-3xl mx-auto px-5 py-16"><h1 className="text-3xl text-primary">Administration</h1><p className="mt-6">{error instanceof Error ? error.message : "Administrator access is required."}</p></section></SiteLayout>, component: Admin });
 type Product = Awaited<ReturnType<typeof getAdmin>>["products"][number];
 const emptyProduct = { slug: "", name: "", category: "gemstone" as "gemstone" | "crystal", description: "", certification_details: "", image_path: "", published: false };
 function Admin() {
