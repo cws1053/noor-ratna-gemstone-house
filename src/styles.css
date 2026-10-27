@@ -66,7 +66,8 @@
   --maroon-foreground: var(--foreground);
   --gold-deep: oklch(0.70 0.165 70);
   --gradient-gold: linear-gradient(110deg, var(--gold-light), var(--gold) 58%, var(--gold-deep));
-  --gradient-canvas: linear-gradient(180deg, var(--secondary), var(--background) 700px);
+  --banner-top: color-mix(in oklab, var(--secondary) 92%, var(--background));
+  --gradient-canvas: linear-gradient(180deg, var(--banner-top), var(--background) 700px);
   --shadow-gem: 0 14px 40px -12px color-mix(in srgb, var(--secondary) 45%, transparent);
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-fast: 220ms;
@@ -109,8 +110,8 @@
   bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
-.parina-hero { background: var(--background); }
-.reference-hero { min-height: 640px; isolation: isolate; background: linear-gradient(180deg, color-mix(in oklab, var(--secondary) 65%, transparent), var(--background)); }
+.parina-hero { background: transparent; }
+.reference-hero { min-height: 640px; isolation: isolate; background: linear-gradient(180deg, var(--banner-top), var(--background)); }
 .reference-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -1; }
 .reference-hero-content { padding-top: 7rem; padding-bottom: 6rem; }
 .reference-hero-copy { max-width: 46%; }
@@ -130,7 +131,11 @@
 .gem-gallery-thumb[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
 .gem-gallery-thumb:hover { background: var(--secondary); color: var(--foreground); }
 .catalogue-design-strip { border-top: 1px solid var(--border); }
-.site-header { background: color-mix(in oklab, var(--background) 94%, transparent); }
+.site-header { background: color-mix(in oklab, var(--banner-top) 94%, transparent); transition: transform 300ms var(--motion-ease); }
+.site-header[data-hidden="true"] { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition-duration: 1ms; }
+}
 
 .gemstone-plate { isolation: isolate; }
 .gemstone-plate img { filter: drop-shadow(0 0 12px var(--aura-gold)); }
