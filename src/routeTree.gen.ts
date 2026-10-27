@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminLoginRouteImport } from './routes/admin-login'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ConsultationRouteImport } from './routes/consultation'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -32,7 +33,6 @@ import { Route as ApiStudioGenerateRouteImport } from './routes/api/studio-gener
 import { Route as NavratnaIndexRouteImport } from './routes/navratna.index'
 import { Route as NavratnaSlugRouteImport } from './routes/navratna.$slug'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
-import { Route as ApiPublicAdminSetupRouteImport } from './routes/api/public/admin-setup'
 import { Route as ApiPublicProductImageRouteImport } from './routes/api/public/product-image'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +47,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin-login',
+  path: '/admin-login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -149,11 +154,6 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ServicesRoute,
 } as any)
-const ApiPublicAdminSetupRoute = ApiPublicAdminSetupRouteImport.update({
-  id: '/api/public/admin-setup',
-  path: '/api/public/admin-setup',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicProductImageRoute = ApiPublicProductImageRouteImport.update({
   id: '/api/public/product-image',
   path: '/api/public/product-image',
@@ -163,6 +163,7 @@ const ApiPublicProductImageRoute = ApiPublicProductImageRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin-login': typeof AdminLoginRoute
   '/auth': typeof AuthRoute
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
@@ -183,12 +184,12 @@ export interface FileRoutesByFullPath {
   '/navratna/$slug': typeof NavratnaSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/navratna/': typeof NavratnaIndexRoute
-  '/api/public/admin-setup': typeof ApiPublicAdminSetupRoute
   '/api/public/product-image': typeof ApiPublicProductImageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin-login': typeof AdminLoginRoute
   '/auth': typeof AuthRoute
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
@@ -209,7 +210,6 @@ export interface FileRoutesByTo {
   '/navratna/$slug': typeof NavratnaSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/navratna': typeof NavratnaIndexRoute
-  '/api/public/admin-setup': typeof ApiPublicAdminSetupRoute
   '/api/public/product-image': typeof ApiPublicProductImageRoute
 }
 export interface FileRoutesById {
@@ -217,6 +217,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/admin-login': typeof AdminLoginRoute
   '/auth': typeof AuthRoute
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
@@ -237,7 +238,6 @@ export interface FileRoutesById {
   '/navratna/$slug': typeof NavratnaSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/navratna/': typeof NavratnaIndexRoute
-  '/api/public/admin-setup': typeof ApiPublicAdminSetupRoute
   '/api/public/product-image': typeof ApiPublicProductImageRoute
 }
 export interface FileRouteTypes {
@@ -245,6 +245,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/admin-login'
     | '/auth'
     | '/consultation'
     | '/contact'
@@ -265,12 +266,12 @@ export interface FileRouteTypes {
     | '/navratna/$slug'
     | '/services/$slug'
     | '/navratna/'
-    | '/api/public/admin-setup'
     | '/api/public/product-image'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/admin-login'
     | '/auth'
     | '/consultation'
     | '/contact'
@@ -291,13 +292,13 @@ export interface FileRouteTypes {
     | '/navratna/$slug'
     | '/services/$slug'
     | '/navratna'
-    | '/api/public/admin-setup'
     | '/api/public/product-image'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/admin-login'
     | '/auth'
     | '/consultation'
     | '/contact'
@@ -318,7 +319,6 @@ export interface FileRouteTypes {
     | '/navratna/$slug'
     | '/services/$slug'
     | '/navratna/'
-    | '/api/public/admin-setup'
     | '/api/public/product-image'
   fileRoutesById: FileRoutesById
 }
@@ -326,6 +326,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AdminLoginRoute: typeof AdminLoginRoute
   AuthRoute: typeof AuthRoute
   ConsultationRoute: typeof ConsultationRoute
   ContactRoute: typeof ContactRoute
@@ -343,7 +344,6 @@ export interface RootRouteChildren {
   ApiStudioGenerateRoute: typeof ApiStudioGenerateRoute
   NavratnaSlugRoute: typeof NavratnaSlugRoute
   NavratnaIndexRoute: typeof NavratnaIndexRoute
-  ApiPublicAdminSetupRoute: typeof ApiPublicAdminSetupRoute
   ApiPublicProductImageRoute: typeof ApiPublicProductImageRoute
 }
 
@@ -368,6 +368,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-login': {
+      id: '/admin-login'
+      path: '/admin-login'
+      fullPath: '/admin-login'
+      preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -510,13 +517,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof ServicesRoute
     }
-    '/api/public/admin-setup': {
-      id: '/api/public/admin-setup'
-      path: '/api/public/admin-setup'
-      fullPath: '/api/public/admin-setup'
-      preLoaderRoute: typeof ApiPublicAdminSetupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/product-image': {
       id: '/api/public/product-image'
       path: '/api/public/product-image'
@@ -556,6 +556,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AdminLoginRoute: AdminLoginRoute,
   AuthRoute: AuthRoute,
   ConsultationRoute: ConsultationRoute,
   ContactRoute: ContactRoute,
@@ -573,7 +574,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiStudioGenerateRoute: ApiStudioGenerateRoute,
   NavratnaSlugRoute: NavratnaSlugRoute,
   NavratnaIndexRoute: NavratnaIndexRoute,
-  ApiPublicAdminSetupRoute: ApiPublicAdminSetupRoute,
   ApiPublicProductImageRoute: ApiPublicProductImageRoute,
 }
 export const routeTree = rootRouteImport
