@@ -56,7 +56,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </Button>
         </div>
         {open && (
-          <nav id="mobile-navigation" className="xl:hidden border-t bg-background px-5 py-3 flex flex-col max-h-[calc(100dvh-9rem)] overflow-y-auto">
+          <nav id="mobile-navigation" className="xl:hidden border-t bg-transparent px-5 py-3 flex flex-col max-h-[calc(100dvh-9rem)] overflow-y-auto">
             {nav.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="min-h-11 flex items-center border-b tracking-[0.15em] uppercase text-sm" activeOptions={{ exact: n.to === "/" }} activeProps={{ className: "text-primary font-medium" }}>
                 {n.label}
