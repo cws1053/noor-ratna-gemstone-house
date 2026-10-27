@@ -5,7 +5,6 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { useCustomerSession } from "@/components/site/CustomerSession";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
-import "@lovable.dev/cloud-auth-js/styles.css";
 import { siteMeta } from "@/lib/site-meta";
 
 export const Route = createFileRoute("/auth")({ head: () => siteMeta("Your account", "Sign in to your Noor Ratna account to access personal reports and purchases."), component: AuthPage });
@@ -32,7 +31,7 @@ function AuthPage() {
     } catch (error) { setMessage(error instanceof Error ? error.message : "Sign-in could not be completed."); }
     finally { setBusy(false); }
   }
-  async function social(provider: "google" | "lovable") {
+  async function social(provider: "google") {
     setBusy(true); setMessage("");
     try { const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: `${window.location.origin}/auth` }); if (result.error) setMessage(result.error.message); }
     catch { setMessage("Sign-in could not be completed. Please try again."); } finally { setBusy(false); }
@@ -45,7 +44,7 @@ function AuthPage() {
       <Button className="w-full" type="submit" disabled={busy}>{busy ? "Please wait…" : mode === "signup" ? "Create account" : mode === "forgot" ? "Send reset link" : "Sign in"}</Button>
     </form>
     {message && <p role="status" className="mt-4 text-sm text-primary">{message}</p>}
-    {mode !== "forgot" && <div className="space-y-3 mt-6"><Button variant="outline" className="w-full" disabled={busy} onClick={() => social("google")}>Continue with Google</Button><Button className="lovable-auth-button w-full" disabled={busy} onClick={() => social("lovable")}>Continue with Lovable</Button></div>}
+    {mode !== "forgot" && <div className="mt-6"><Button variant="outline" className="w-full" disabled={busy} onClick={() => social("google")}>Continue with Google</Button></div>}
     <div className="flex flex-wrap gap-2 mt-5"><Button variant="link" onClick={() => { setMode(mode === "signup" ? "signin" : "signup"); setMessage(""); }}>{mode === "signup" ? "Already have an account?" : "Create an account"}</Button><Button variant="link" onClick={() => { setMode(mode === "forgot" ? "signin" : "forgot"); setMessage(""); }}>{mode === "forgot" ? "Back to sign in" : "Forgot password?"}</Button></div>
   </section></SiteLayout>;
 }
