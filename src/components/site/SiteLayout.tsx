@@ -16,6 +16,7 @@ const nav = [
   { to: "/navratna", label: "Navratna" },
   { to: "/services", label: "Reports" },
   { to: "/store", label: "Store" },
+  { to: "/healing", label: "Healing" },
   { to: "/consultation", label: "Consultation" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
