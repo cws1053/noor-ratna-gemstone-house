@@ -14,6 +14,8 @@ import { gemViewImages } from "@/lib/gem-views";
 const nav = [
   { to: "/", label: "Home" },
   { to: "/navratna", label: "Navratna" },
+  { to: "/rudraksha", label: "Rudraksha" },
+  { to: "/guidance", label: "Guidance" },
   { to: "/services", label: "Reports" },
   { to: "/store", label: "Store" },
   { to: "/healing", label: "Healing" },
@@ -53,10 +55,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <Link to="/" className="flex min-w-0 items-center" aria-label="Noor Ratna home" onClick={() => setOpen(false)}>
             <div className="flex flex-col items-center min-w-0"><img src={logo} alt="Noor Ratna" width={120} height={50} className="h-12 w-28 object-contain shrink-0" /><span className="block text-xs text-muted-foreground leading-4">by Parina Agravval</span></div>
           </Link>
-          <nav className="hidden xl:flex gap-5">
+          <nav className="hidden xl:flex gap-3">
             {nav.map((n) => (
               <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
-                className="text-sm tracking-[0.15em] uppercase text-foreground/80 hover:text-primary"
+                className="text-xs tracking-[0.15em] uppercase text-foreground/80 hover:text-primary"
                 activeProps={{ className: "text-primary font-medium" }}>
                 {n.label}
               </Link>
@@ -130,12 +132,12 @@ export function GemCard({ g }: { g: import("@/lib/gems").Gem }) {
         <img src={g.image} alt={g.name} loading="lazy" width={816} height={816} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
       </div>
       {gemViewImages[g.slug] && <div className="catalogue-design-strip"><img src={gemViewImages[g.slug]} alt={`${g.name} side angle, ring and pendant design illustrations`} width={1536} height={512} loading="lazy" className="w-full aspect-[3/1] object-cover" /><p className="text-xs text-muted-foreground py-2 text-center">Stone · Ring · Pendant — illustrative designs</p></div>}
-      <div className="p-5 text-center">
+      <div className="gem-card-copy p-5 text-center">
         <p className="eyebrow">{g.planet}</p>
         <h3 className="mt-2 text-xl text-primary">{g.name}</h3>
         <p className="font-serif text-muted-foreground">{g.hindi} · {g.local}</p>
-        <p className="mt-3 text-sm text-muted-foreground">{g.tagline}</p>
-        <p className="mt-4 text-sm">Starting <span className="font-semibold text-primary">₹{g.price.toLocaleString("en-IN")}</span></p>
+        <p className="gem-card-description mt-3 text-sm text-muted-foreground">{g.tagline}</p>
+        <p className="gem-card-price mt-4 text-sm">From <span className="font-semibold text-primary">₹{g.price.toLocaleString("en-IN")}</span></p>
       </div>
     </Link>
   );

@@ -126,11 +126,21 @@
 .gem-view-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .gem-view-image:not([data-view="Stone"]) img { position: absolute; inset: 0 auto auto 0; width: 300%; max-width: none; height: 100%; object-fit: fill; }
 .gem-view-image[data-view="Ring"] img { transform: translateX(-33.333333%); }
+.gem-view-image[data-view="Side angle"] img { transform: translateX(-33.333333%); }
+.gem-view-image[data-view="Reverse view"] img { transform: translateX(-66.666667%); }
 .gem-view-image[data-view="Pendant"] img { transform: translateX(-66.666667%); }
 .gem-gallery-caption { color: var(--foreground); background: color-mix(in oklab, var(--background) 90%, transparent); border: 1px solid var(--border); }
 .gem-gallery-thumb[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
 .gem-gallery-thumb:hover { background: var(--secondary); color: var(--foreground); }
 .catalogue-design-strip { border-top: 1px solid var(--border); }
+@media (max-width: 639px) {
+  .contact-actions { position: static; flex-direction: row; justify-content: center; padding: 1rem; background: var(--card); }
+  .gem-collection .gem-card-copy { padding: 1rem 0.65rem; text-align: left; }
+  .gem-collection .gem-card-copy h3 { font-size: 1rem; line-height: 1.4; }
+  .gem-collection .gem-card-copy .eyebrow { font-size: 0.65rem; }
+  .gem-collection .gem-card-description, .gem-collection .catalogue-design-strip { display: none; }
+  .gem-collection .gem-card-price { margin-top: 0.65rem; font-size: 0.8rem; }
+}
 .site-header { background: color-mix(in oklab, var(--banner-top) 94%, transparent); transition: transform 300ms var(--motion-ease); }
 .site-header[data-hidden="true"] { transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) {

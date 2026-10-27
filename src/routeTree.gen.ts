@@ -16,10 +16,12 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ConsultationRouteImport } from './routes/consultation'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as GuidanceRouteImport } from './routes/guidance'
 import { Route as HealingRouteImport } from './routes/healing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundsRouteImport } from './routes/refunds'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RudrakshaRouteImport } from './routes/rudraksha'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as StoreRouteImport } from './routes/store'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -65,6 +67,11 @@ const DisclaimerRoute = DisclaimerRouteImport.update({
   path: '/disclaimer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidanceRoute = GuidanceRouteImport.update({
+  id: '/guidance',
+  path: '/guidance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HealingRoute = HealingRouteImport.update({
   id: '/healing',
   path: '/healing',
@@ -83,6 +90,11 @@ const RefundsRoute = RefundsRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RudrakshaRoute = RudrakshaRouteImport.update({
+  id: '/rudraksha',
+  path: '/rudraksha',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -143,10 +155,12 @@ export interface FileRoutesByFullPath {
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/guidance': typeof GuidanceRoute
   '/healing': typeof HealingRoute
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/rudraksha': typeof RudrakshaRoute
   '/services': typeof ServicesRouteWithChildren
   '/store': typeof StoreRoute
   '/terms': typeof TermsRoute
@@ -165,10 +179,12 @@ export interface FileRoutesByTo {
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/guidance': typeof GuidanceRoute
   '/healing': typeof HealingRoute
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/rudraksha': typeof RudrakshaRoute
   '/services': typeof ServicesRouteWithChildren
   '/store': typeof StoreRoute
   '/terms': typeof TermsRoute
@@ -189,10 +205,12 @@ export interface FileRoutesById {
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/guidance': typeof GuidanceRoute
   '/healing': typeof HealingRoute
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/rudraksha': typeof RudrakshaRoute
   '/services': typeof ServicesRouteWithChildren
   '/store': typeof StoreRoute
   '/terms': typeof TermsRoute
@@ -213,10 +231,12 @@ export interface FileRouteTypes {
     | '/consultation'
     | '/contact'
     | '/disclaimer'
+    | '/guidance'
     | '/healing'
     | '/privacy'
     | '/refunds'
     | '/reset-password'
+    | '/rudraksha'
     | '/services'
     | '/store'
     | '/terms'
@@ -235,10 +255,12 @@ export interface FileRouteTypes {
     | '/consultation'
     | '/contact'
     | '/disclaimer'
+    | '/guidance'
     | '/healing'
     | '/privacy'
     | '/refunds'
     | '/reset-password'
+    | '/rudraksha'
     | '/services'
     | '/store'
     | '/terms'
@@ -258,10 +280,12 @@ export interface FileRouteTypes {
     | '/consultation'
     | '/contact'
     | '/disclaimer'
+    | '/guidance'
     | '/healing'
     | '/privacy'
     | '/refunds'
     | '/reset-password'
+    | '/rudraksha'
     | '/services'
     | '/store'
     | '/terms'
@@ -282,10 +306,12 @@ export interface RootRouteChildren {
   ConsultationRoute: typeof ConsultationRoute
   ContactRoute: typeof ContactRoute
   DisclaimerRoute: typeof DisclaimerRoute
+  GuidanceRoute: typeof GuidanceRoute
   HealingRoute: typeof HealingRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundsRoute: typeof RefundsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  RudrakshaRoute: typeof RudrakshaRoute
   ServicesRoute: typeof ServicesRouteWithChildren
   StoreRoute: typeof StoreRoute
   TermsRoute: typeof TermsRoute
@@ -346,6 +372,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DisclaimerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guidance': {
+      id: '/guidance'
+      path: '/guidance'
+      fullPath: '/guidance'
+      preLoaderRoute: typeof GuidanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/healing': {
       id: '/healing'
       path: '/healing'
@@ -372,6 +405,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rudraksha': {
+      id: '/rudraksha'
+      path: '/rudraksha'
+      fullPath: '/rudraksha'
+      preLoaderRoute: typeof RudrakshaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -480,10 +520,12 @@ const rootRouteChildren: RootRouteChildren = {
   ConsultationRoute: ConsultationRoute,
   ContactRoute: ContactRoute,
   DisclaimerRoute: DisclaimerRoute,
+  GuidanceRoute: GuidanceRoute,
   HealingRoute: HealingRoute,
   PrivacyRoute: PrivacyRoute,
   RefundsRoute: RefundsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  RudrakshaRoute: RudrakshaRoute,
   ServicesRoute: ServicesRouteWithChildren,
   StoreRoute: StoreRoute,
   TermsRoute: TermsRoute,

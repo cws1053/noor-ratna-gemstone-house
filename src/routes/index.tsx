@@ -2,7 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Sparkles, Gem as GemIcon, ScrollText } from "lucide-react";
 import portrait from "@/assets/parina-aura-banner.jpg";
 import healing from "@/assets/parina-healing-aura.jpg";
-import { SiteLayout, SectionTitle, GemCard } from "@/components/site/SiteLayout";
+import { SiteLayout, SectionTitle } from "@/components/site/SiteLayout";
+import { GemCollection } from "@/components/site/GemCollection";
+import { RudrakshaSection } from "@/components/site/RudrakshaSection";
 import { gems, WHATSAPP, PHONE } from "@/lib/gems";
 import { Button } from "@/components/ui/button";
 import tarot from "@/assets/parina-tarot-aura.jpg";
@@ -63,10 +65,11 @@ function Home() {
 
       <section className="py-16 mx-auto max-w-7xl px-5">
         <SectionTitle eyebrow="नवरत्न · The Sacred Nine" title="The Navratna Collection" sub="Nine celestial gemstones — explore their traditional planetary associations with Noor Ratna by Parina Agravval." />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {gems.map((g) => <GemCard key={g.slug} g={g} />)}
-        </div>
+        <GemCollection />
+        <div className="mt-7 flex flex-wrap justify-center gap-3"><Button asChild variant="outline"><Link to="/guidance">Mantras & wearing guidance</Link></Button><Button asChild variant="ghost"><Link to="/consultation">Help me choose a gemstone</Link></Button></div>
       </section>
+
+      <RudrakshaSection />
 
       <section className="bg-secondary py-20">
         <div className="mx-auto max-w-7xl px-5">
