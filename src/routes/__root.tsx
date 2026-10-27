@@ -119,6 +119,11 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  // admin.* subdomain opens straight into the admin area.
+  useEffect(() => {
+    if (window.location.hostname.startsWith("admin.") && window.location.pathname === "/") void router.navigate({ to: "/admin", replace: true });
+  }, [router]);
 
   return (
     <QueryClientProvider client={queryClient}>
