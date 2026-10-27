@@ -68,4 +68,4 @@
 - 10 tests passed (prices, numerology and existing routing).
 - Browser verified sign-in, profile save/readback, non-admin denial, authorized admin product save/public readback, sign-out and mobile menu.
 - Screenshot palette verified after refresh; no horizontal overflow at 390px.
-- [ ] Expand gemstone angle galleries and practical guidance, add separate Rudraksha and mantra/ritual pages, and show four gems before Explore more on phones; verify browsing and enquiry flows.
+- [x] Expand all nine gemstone galleries to six illustrative views; add practical gem details, separate Rudraksha and sourced mantra/ritual guidance. Four-gem phone previews expand to all nine; verified at 320/390/768/1280px, gallery-to-guidance flow, actual image loads and WhatsApp contact. Eleven tests passed. Phone contact icons moved below content so they do not cover gallery controls or text.

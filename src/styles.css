@@ -134,6 +134,7 @@
 .gem-gallery-thumb:hover { background: var(--secondary); color: var(--foreground); }
 .catalogue-design-strip { border-top: 1px solid var(--border); }
 @media (max-width: 639px) {
+  .contact-actions { position: static; flex-direction: row; justify-content: center; padding: 1rem; background: var(--card); }
   .gem-collection .gem-card-copy { padding: 1rem 0.65rem; text-align: left; }
   .gem-collection .gem-card-copy h3 { font-size: 1rem; line-height: 1.4; }
   .gem-collection .gem-card-copy .eyebrow { font-size: 0.65rem; }
