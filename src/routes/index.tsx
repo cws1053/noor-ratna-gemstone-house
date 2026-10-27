@@ -89,7 +89,7 @@ function Home() {
       </section>
       <section className="personal-service-banner relative overflow-hidden" aria-label="Healing with Parina">
         <img src={healing} alt="Parina Agravval during a traditional healing session" loading="lazy" width={1264} height={848} className="personal-service-image" />
-        <div className="personal-service-copy max-w-6xl mx-auto px-5"><div><p className="eyebrow">Pause · Reconnect · Restore</p><h2 className="mt-4 text-3xl md:text-4xl text-primary">Healing with Parina</h2><p className="mt-5 text-muted-foreground">A quieter space for personal wellbeing. Enquire about Reiki and traditional healing rituals with Parina, and discuss the session that feels right for you.</p><p className="text-xs text-muted-foreground mt-3">Complementary wellbeing practice; not a replacement for medical care.</p><Button asChild className="mt-7"><a href={`${WHATSAPP}?text=${encodeURIComponent("I would like to enquire about a healing session with Parina.")}`}>Enquire about Healing</a></Button></div></div>
+        <div className="personal-service-copy max-w-6xl mx-auto px-5"><div><p className="eyebrow">Pause · Reconnect · Restore</p><h2 className="mt-4 text-3xl md:text-4xl text-primary">Healing with Parina</h2><p className="mt-5 text-muted-foreground">A quieter space for personal wellbeing. Enquire about Reiki and traditional healing rituals with Parina, and discuss the session that feels right for you.</p><p className="text-xs text-muted-foreground mt-3">Complementary wellbeing practice; not a replacement for medical care.</p><div className="mt-7 flex flex-wrap gap-3"><Button asChild><Link to="/healing">Explore Reiki, Tarot & Meditation</Link></Button></div></div></div>
       </section>
 
       <GemExplorer />
