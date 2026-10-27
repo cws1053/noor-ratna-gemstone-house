@@ -1,6 +1,6 @@
 # Noor Ratna upgrade
 
-- [ ] Remove the Lovable sign-in button while retaining Google and email sign-in; verify account screen modes.
+- [x] Remove the Lovable sign-in button; verified email/Google controls and signup/reset screens, no page errors, routing test and build passed.
 - [ ] Present completed SEO foundations review for approval; no SEO fixes approved yet.
 
 - [x] Match the visually inspected reference’s dark plum/near-black canvas, ivory text and amber-gold actions; refine banner sizing and add alternate-angle, ring and pendant illustrations for all nine gemstones. Galleries and arrows verified for every stone, ten existing tests passed, no page errors or horizontal overflow at 320/390/648/768/1280/1920px. Images are labelled illustrative, not stock photos.
