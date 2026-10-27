@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { BRAND, REPORT_DISCLAIMER } from "@/lib/services";
 
-export const Route = createFileRoute("/api/studio-generate")({ server: { handlers: { POST: async ({ request }) => {
+export const Route = createFileRoute("/api/studio-generate")({ staticData: { sitemap: false }, server: { handlers: { POST: async ({ request }) => {
   const url = process.env["SUPABASE_URL"];
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
   const aiKey = process.env["LOVABLE_API_KEY"];

@@ -10,7 +10,7 @@ import tarotAura from "@/assets/parina-tarot-aura.jpg";
 import brand from "@/assets/parina-brand-banner.jpg";
 import portrait from "@/assets/parina-aura-banner.jpg";
 
-export const Route = createFileRoute("/healing")({
+export const Route = createFileRoute("/healing")({ staticData: { sitemap: true },
   head: () => siteMeta("Reiki, Tarot & Meditation with Parina", "Personal Reiki healing, tarot card readings and guided meditation sessions with Parina Agravval of Noor Ratna."),
   component: Healing,
 });

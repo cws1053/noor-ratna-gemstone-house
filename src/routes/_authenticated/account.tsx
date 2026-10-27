@@ -8,7 +8,7 @@ import { getAccount, saveProfile, downloadReport } from "@/lib/shop.functions";
 import { siteMeta } from "@/lib/site-meta";
 import { services } from "@/lib/services";
 const accountOptions = queryOptions({ queryKey: ["account"], queryFn: () => getAccount() });
-export const Route = createFileRoute("/_authenticated/account")({ head: () => siteMeta("My account & reports", "Access your personal Noor Ratna reports, order status and profile."), loader: ({ context }) => context.queryClient.ensureQueryData(accountOptions), component: Account });
+export const Route = createFileRoute("/_authenticated/account")({ staticData: { sitemap: false }, head: () => siteMeta("My account & reports", "Access your personal Noor Ratna reports, order status and profile."), loader: ({ context }) => context.queryClient.ensureQueryData(accountOptions), component: Account });
 function Account() {
   const { data } = useSuspenseQuery(accountOptions); const [name, setName] = useState(data.profile?.display_name ?? ""); const [message, setMessage] = useState(""); const [busy, setBusy] = useState(false); const save = useServerFn(saveProfile); const download = useServerFn(downloadReport); const query = useQueryClient();
   return <SiteLayout><section className="max-w-6xl mx-auto px-5 py-14"><div className="flex flex-wrap justify-between gap-4"><div><p className="eyebrow">Your private space</p><h1 className="mt-3 text-3xl text-primary">My account & reports</h1></div>{data.isAdmin && <Button asChild variant="outline"><Link to="/admin">Administration</Link></Button>}</div>

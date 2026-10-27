@@ -9,7 +9,7 @@ import { GEM_PRICE_NOTE } from "@/lib/services";
 import { getCatalogue } from "@/lib/shop.functions";
 import { siteMeta } from "@/lib/site-meta";
 const options = queryOptions({ queryKey: ["catalogue"], queryFn: () => getCatalogue() });
-export const Route = createFileRoute("/store")({ head: () => siteMeta("Gemstone & crystal store", "Explore Noor Ratna gemstones and crystals. Larger-carat and special gemstones are available on request."), loader: ({ context }) => context.queryClient.ensureQueryData(options), component: Store });
+export const Route = createFileRoute("/store")({ staticData: { sitemap: true }, head: () => siteMeta("Gemstone & crystal store", "Explore Noor Ratna gemstones and crystals. Larger-carat and special gemstones are available on request."), loader: ({ context }) => context.queryClient.ensureQueryData(options), component: Store });
 function Store() {
   const { data } = useSuspenseQuery(options); const [category, setCategory] = useState("gemstone"); const products = data.products.filter((p) => p.category === category);
   return <SiteLayout><section className="max-w-7xl mx-auto px-5 py-14"><p className="eyebrow">Noor Ratna by Parina Agravval</p><h1 className="text-3xl md:text-4xl text-primary mt-4">Gemstones & crystals</h1><div className="flex gap-2 border-b pb-5 mt-8" role="tablist" aria-label="Product categories">{["gemstone", "crystal"].map((c) => <Button role="tab" aria-selected={category === c} key={c} variant={category === c ? "default" : "ghost"} onClick={() => setCategory(c)}>{c === "gemstone" ? "Gemstones" : "Crystals"}</Button>)}</div>

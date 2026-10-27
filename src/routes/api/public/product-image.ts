@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
-export const Route = createFileRoute("/api/public/product-image")({ server: { handlers: { GET: async ({ request }) => {
+export const Route = createFileRoute("/api/public/product-image")({ staticData: { sitemap: false }, server: { handlers: { GET: async ({ request }) => {
   const id = z.string().uuid().safeParse(new URL(request.url).searchParams.get("id"));
   if (!id.success) return new Response("Invalid product", { status: 400 });
   const url = process.env["SUPABASE_URL"]; const key = process.env["SUPABASE_PUBLISHABLE_KEY"];

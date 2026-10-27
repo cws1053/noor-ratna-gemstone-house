@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { siteMeta } from "@/lib/site-meta";
 
-export const Route = createFileRoute("/auth")({ head: () => siteMeta("Your account", "Sign in to your Noor Ratna account to access personal reports and purchases."), component: AuthPage });
+export const Route = createFileRoute("/auth")({ staticData: { sitemap: false }, head: () => siteMeta("Your account", "Sign in to your Noor Ratna account to access personal reports and purchases."), component: AuthPage });
 function AuthPage() {
   const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
   const [email, setEmail] = useState(""); const [password, setPassword] = useState(""); const [name, setName] = useState("");

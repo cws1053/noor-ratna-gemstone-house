@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { planetMantras } from "@/lib/gem-guidance";
 import { gemProperties } from "@/lib/gem-properties";
 
-export const Route = createFileRoute("/navratna/$slug")({
+export const Route = createFileRoute("/navratna/$slug")({ staticData: { sitemap: true },
   loader: ({ params }) => {
     const gem = gems.find((g) => g.slug === params.slug);
     if (!gem) throw notFound();

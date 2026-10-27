@@ -4,7 +4,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { siteMeta } from "@/lib/site-meta";
-export const Route = createFileRoute("/reset-password")({ head: () => siteMeta("Reset password", "Set a new password using your secure account recovery link."), component: ResetPassword });
+export const Route = createFileRoute("/reset-password")({ staticData: { sitemap: false }, head: () => { const metadata = siteMeta("Reset password", "Set a new password using your secure account recovery link."); return { ...metadata, meta: [...metadata.meta, { name: "robots", content: "noindex" }] }; }, component: ResetPassword });
 function ResetPassword() {
   const [recovery, setRecovery] = useState(false); const [password, setPassword] = useState(""); const [confirm, setConfirm] = useState(""); const [message, setMessage] = useState(""); const [busy, setBusy] = useState(false);
   useEffect(() => { setRecovery(new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery"); }, []);

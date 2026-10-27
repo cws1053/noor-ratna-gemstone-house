@@ -9,7 +9,7 @@ import { siteMeta } from "@/lib/site-meta";
 import { getCatalogue } from "@/lib/shop.functions";
 import tarot from "@/assets/tarot.jpg";
 export const catalogueOptions = queryOptions({ queryKey: ["catalogue"], queryFn: () => getCatalogue() });
-export const Route = createFileRoute("/services")({ head: () => siteMeta("Personal reports", "Explore gemstone, astrology, Lal Kitab, numerology and tarot reports by Noor Ratna."), loader: ({ context }) => context.queryClient.ensureQueryData(catalogueOptions), component: Services });
+export const Route = createFileRoute("/services")({ staticData: { sitemap: true }, head: () => siteMeta("Personal reports", "Explore gemstone, astrology, Lal Kitab, numerology and tarot reports by Noor Ratna."), loader: ({ context }) => context.queryClient.ensureQueryData(catalogueOptions), component: Services });
 function Services() {
   const { data } = useSuspenseQuery(catalogueOptions); const [category, setCategory] = useState("All");
   return <SiteLayout><section className="bg-secondary text-foreground border-b"><div className="max-w-7xl mx-auto px-5 py-14"><p className="eyebrow">Noor Ratna by Parina Agravval</p><h1 className="text-3xl md:text-5xl mt-4 text-primary">Personal reports</h1><p className="mt-5 font-serif text-xl max-w-xl text-muted-foreground">Traditional wisdom. Personal reflection. Guidance for your next chapter.</p></div></section>

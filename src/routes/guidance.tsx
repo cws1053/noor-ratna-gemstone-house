@@ -5,7 +5,7 @@ import { gems } from "@/lib/gems";
 import { planetMantras, ritualSteps } from "@/lib/gem-guidance";
 import { siteMeta } from "@/lib/site-meta";
 
-export const Route = createFileRoute("/guidance")({
+export const Route = createFileRoute("/guidance")({ staticData: { sitemap: true },
   head: () => siteMeta("Gemstone guidance, bija mantras & rituals", "Understand gemstone selection, traditional Navagraha bija mantras, wearing customs and a gentle devotional ritual with Noor Ratna."),
   component: Guidance,
 });

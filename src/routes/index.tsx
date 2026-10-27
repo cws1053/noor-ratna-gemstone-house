@@ -11,7 +11,7 @@ import tarot from "@/assets/parina-tarot-aura.jpg";
 import { GemExplorer } from "@/components/site/GemExplorer";
 import { RotatingGems } from "@/components/site/RotatingGems";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/")({ staticData: { sitemap: true },
   head: () => ({
     meta: [
       { property: "og:type", content: "website" },
