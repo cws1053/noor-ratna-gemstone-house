@@ -25,3 +25,4 @@
 - Order, report, and email outcomes are separate persisted states; payment and report processing must remain disabled until their real external prerequisites have been verified.
 - Private practitioner reports use studio_reports, separate from paid orders; every operation checks the authenticated admin role and owner so manual consultations never bypass checkout activation rules.
 - Report Studio uses request-local streamed AI calls, durable denial pause state, deterministic calculation records and private server-generated PDFs; email sharing stays unavailable until owned-domain setup is complete.
+- Practitioner PDF layout stays in the server-only PDF helper; local email drafts include no report contents or private storage links and require manual attachment until managed sender setup is complete.
