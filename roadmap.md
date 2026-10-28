@@ -1,6 +1,6 @@
 # Noor Ratna upgrade
 
-- [ ] Improve practitioner PDFs with professional layout and Noor Ratna by Parina Agravval watermark; verify every generated page and provide an email-sharing option. Direct sending awaits owned-domain setup.
+- [x] Improve practitioner PDFs with professional layout, Noor Ratna by Parina Agravval watermarks, client details, readable calculations and Lo Shu diagram. Seven tests passed; signed-in administrator saved-report download and email-draft controls verified. Direct sending awaits owned-domain setup.
 
 - [x] Remove the Lovable sign-in button; verified email/Google controls and signup/reset screens, no page errors, routing test and build passed.
 - [x] Reviewed SEO foundations; eight checks passed and approved missing-sitemap correction implemented. Preview sitemap returns valid XML with 35 public URLs and robots reference; three tests passed. Live update awaits publishing.

@@ -50,7 +50,7 @@ export async function makeStudioPDF(report: StudioPDFReport) {
     const lines = wrap(raw.replace(/^#+\s*/, ""), size, contentWidth - indent);
     if (!lines.length) { y -= 5; return; }
     const leading = size * 1.55;
-    ensure(Math.min(lines.length * leading, 150) + (heading ? 44 : 9));
+    ensure(Math.min(lines.length * leading, 150) + (heading ? 85 : 9));
     if (heading) y -= 8;
     for (const line of lines) {
       ensure(leading);
