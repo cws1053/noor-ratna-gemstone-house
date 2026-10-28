@@ -75,7 +75,7 @@ export async function makeStudioPDF(report: StudioPDFReport) {
   }
   paragraph("Your calculation record", 15, true);
   const record = report.calculations && typeof report.calculations === "object" ? report.calculations as Record<string, unknown> : { record: report.calculations };
-  const grid = record.grid;
+  const grid = record["grid"];
   if (grid && typeof grid === "object" && "counts" in grid && grid.counts && typeof grid.counts === "object") {
     paragraph("Lo Shu birth-date grid", 12, true);
     ensure(185);
