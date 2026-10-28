@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { getStudio, prepareStudioReport, studioPDF, resumeStudioAI } from "@/lib/studio.functions";
 import { studioInputSchema, studioServices, tarotDeck, loShuLayout } from "@/lib/studio";
 import { REPORT_DISCLAIMER } from "@/lib/services";
+import { studioEmailDraft } from "@/lib/studio-email";
 
 export const studioOptions = queryOptions({ queryKey: ["report-studio"], queryFn: () => getStudio() });
 export function ReportStudio() {
@@ -14,6 +15,8 @@ export function ReportStudio() {
   const prepare = useServerFn(prepareStudioReport); const pdf = useServerFn(studioPDF); const resume = useServerFn(resumeStudioAI); const query = useQueryClient();
   const [service, setService] = useState("complete-numerology"); const [busy, setBusy] = useState(false); const [message, setMessage] = useState(""); const [text, setText] = useState("");
   const [activeId, setActiveId] = useState(""); const [file, setFile] = useState<{ url: string; filename: string } | null>(null);
+  const [emailOpen, setEmailOpen] = useState(false);
+  const [recipient, setRecipient] = useState("");
   const controller = useRef<AbortController | null>(null);
   const selected = data.reports.find(report => report.id === activeId);
   const calculations = selected?.calculations;
@@ -70,14 +73,27 @@ export function ReportStudio() {
         <p className="text-xs text-muted-foreground">AI generation uses workspace credits.</p>
         <div className="border-y py-4 text-sm text-muted-foreground"><p className="text-primary">Kundli & Lal Kitab · Awaiting verified calculation access</p><p className="mt-2">Automatic chart calculation, divisional charts, dashas and reviewed remedies are not active.</p></div>
       </form>
-      <div className="min-w-0"><div className="flex flex-wrap gap-3 items-center justify-between border-b pb-4"><h3 className="text-xl text-primary">Report preview</h3><div className="flex flex-wrap gap-2">{selected?.status === "ready" && <Button variant="outline" disabled={busy} onClick={preparePDF}><FileText/>Prepare PDF</Button>}{file && <Button asChild><a href={file.url} download={file.filename}><Download/>Download PDF</a></Button>}<Button variant="outline" disabled title="An owned sender domain is required"><Mail/>Email · setup needed</Button></div></div>
+      <div className="min-w-0"><div className="flex flex-wrap gap-3 items-center justify-between border-b pb-4"><h3 className="text-xl text-primary">Report preview</h3><div className="flex flex-wrap gap-2">{selected?.status === "ready" && <Button variant="outline" disabled={busy} onClick={preparePDF}><FileText/>Prepare PDF</Button>}{file && <Button asChild><a href={file.url} download={file.filename}><Download/>Download PDF</a></Button>}<Button variant="outline" disabled={busy || selected?.status !== "ready"} aria-expanded={emailOpen} onClick={() => setEmailOpen(open => !open)}><Mail/>Share by email</Button></div></div>
+        {emailOpen && selected?.status === "ready" && <form className="border-b py-5 space-y-3" onSubmit={event => {
+          event.preventDefault();
+          if (!file) { setMessage("Prepare and download the PDF before opening your email draft."); return; }
+          try {
+            const title = studioServices.find(item => item.slug === selected.service)?.name ?? selected.service;
+            window.location.href = studioEmailDraft(recipient, selected.client_name, title);
+            setMessage("Email draft opened. Attach the downloaded PDF before sending; no email has been sent automatically.");
+          } catch { setMessage("Please enter a valid client email address."); }
+        }}>
+          <label className="block text-sm">Client email<input type="email" required maxLength={254} className="form-field" value={recipient} onChange={event => setRecipient(event.target.value)} /></label>
+          <p className="text-sm text-muted-foreground">Download the PDF, then attach it to your email draft. Direct sending awaits sender-domain setup.</p>
+          <Button variant="outline" type="submit" disabled={!file || busy}><Mail/>Open email draft</Button>
+        </form>}
         {message && <p role="status" className="text-sm text-primary mt-4">{message}</p>}
         {text || selected?.report_text ? <div className="mt-6 whitespace-pre-wrap text-sm leading-7 break-words">{text || selected?.report_text}</div> : <div className="py-16 border-b text-muted-foreground text-sm">No report selected.</div>}
         {counts && typeof counts === "object" && !Array.isArray(counts) && <div className="mt-7"><h4 className="text-primary mb-3">Lo Shu birth-date grid</h4><div className="grid grid-cols-3 w-60 max-w-full aspect-square border" aria-label="Lo Shu grid">{loShuLayout.flat().map(n => <div key={n} className="border flex flex-col justify-center items-center"><span className="text-xs text-muted-foreground">{n}</span><span className="text-xl text-primary">{String(n).repeat(typeof counts[String(n)] === "number" ? Number(counts[String(n)]) : 0) || "—"}</span></div>)}</div></div>}
         {selected?.calculations && <details className="mt-6 border-y py-4"><summary className="text-primary cursor-pointer">Calculation record</summary><pre className="text-xs whitespace-pre-wrap break-words mt-4">{JSON.stringify(selected.calculations, null, 2)}</pre></details>}
       </div>
     </div>
-    <div className="mt-12 border-t pt-7"><h3 className="text-xl text-primary">Private report history</h3><div className="mt-4 divide-y">{data.reports.length === 0 && <p className="text-sm text-muted-foreground py-5">No saved reports yet.</p>}{data.reports.map(report => <Button key={report.id} variant="ghost" className="w-full h-auto py-4 justify-between whitespace-normal gap-4" onClick={() => { setActiveId(report.id); setText(""); setFile(null); setMessage(report.safe_error ?? ""); }}><span className="text-left">{report.client_name}<span className="block text-xs text-muted-foreground mt-1">{studioServices.find(item => item.slug === report.service)?.name} · {new Date(report.created_at).toLocaleDateString("en-IN")}</span></span><span className="text-xs">{report.status}</span></Button>)}</div></div>
+    <div className="mt-12 border-t pt-7"><h3 className="text-xl text-primary">Private report history</h3><div className="mt-4 divide-y">{data.reports.length === 0 && <p className="text-sm text-muted-foreground py-5">No saved reports yet.</p>}{data.reports.map(report => <Button key={report.id} variant="ghost" className="w-full h-auto py-4 justify-between whitespace-normal gap-4" onClick={() => { setActiveId(report.id); setText(""); if (file) URL.revokeObjectURL(file.url); setFile(null); setEmailOpen(false); setRecipient(""); setMessage(report.safe_error ?? ""); }}><span className="text-left">{report.client_name}<span className="block text-xs text-muted-foreground mt-1">{studioServices.find(item => item.slug === report.service)?.name} · {new Date(report.created_at).toLocaleDateString("en-IN")}</span></span><span className="text-xs">{report.status}</span></Button>)}</div></div>
     <p className="text-xs text-muted-foreground mt-8 border-t pt-5">{REPORT_DISCLAIMER}</p>
   </div>;
 }
