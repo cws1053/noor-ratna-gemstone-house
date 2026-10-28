@@ -1,56 +1,115 @@
-import { PDFDocument, rgb } from "pdf-lib";
+import { PDFDocument, rgb, degrees } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import fontBase64 from "@/assets/fonts/report-sans.base64.txt?raw";
 import { BRAND, REPORT_DISCLAIMER } from "./services";
+import { studioServices, loShuLayout } from "./studio";
 
-const reportPalette = { blue: rgb(0.06, 0.16, 0.3), emerald: rgb(0.06, 0.36, 0.27), gold: rgb(0.73, 0.56, 0.16), ivory: rgb(0.99, 0.98, 0.94) };
-export async function makeStudioPDF(report: { client_name: string; service: string; report_text: string; calculations: unknown; created_at: string }) {
+const palette = { blue: rgb(0.06, 0.16, 0.3), emerald: rgb(0.06, 0.36, 0.27), gold: rgb(0.73, 0.56, 0.16), ivory: rgb(0.99, 0.98, 0.94) };
+type StudioPDFReport = { id?: string; client_name: string; service: string; report_text: string; calculations: unknown; created_at: string };
+export async function makeStudioPDF(report: StudioPDFReport) {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const font = await doc.embedFont(Uint8Array.from(atob(fontBase64.trim()), c => c.charCodeAt(0)), { subset: true });
-  doc.setTitle(`${report.client_name} · ${report.service}`);
+  const title = studioServices.find(item => item.slug === report.service)?.name ?? report.service.replace(/-/g, " ");
+  doc.setTitle(`${title} · ${report.client_name} · ${BRAND}`);
   doc.setAuthor(BRAND);
-  let page = doc.addPage([595.28, 841.89]);
+  doc.setSubject("Personal consultation report");
+  const width = 595.28, height = 841.89, margin = 44, contentWidth = width - margin * 2;
+  let page = doc.addPage([width, height]);
   let y = 735;
-  const newPage = () => {
-    page.drawRectangle({ x: 0, y: 0, width: 595.28, height: 841.89, color: reportPalette.ivory });
-    page.drawRectangle({ x: 0, y: 771, width: 595.28, height: 71, color: reportPalette.blue });
-    page.drawText(BRAND, { x: 42, y: 799, size: 14, font, color: reportPalette.ivory });
-    page.drawLine({ start: { x: 42, y: 765 }, end: { x: 553, y: 765 }, color: reportPalette.gold, thickness: 2 });
-    y = 735;
-  };
-  newPage();
-  function paragraph(raw: string, size = 10.5) {
-    const clean = raw.replace(/\*\*/g, "").replace(/^#+\s*/, "").replace(/[^\S\n]+/g, " ");
-    let line = "";
-    const lines: string[] = [];
-    const draw = () => { lines.push(line); };
-    for (const word of clean.split(" ")) {
-      if (font.widthOfTextAtSize(`${line} ${word}`, size) > 510 && line) { draw(); line = ""; }
-      if (font.widthOfTextAtSize(word, size) > 510) {
-        for (const char of word) { if (font.widthOfTextAtSize(line + char, size) > 510) { draw(); line = ""; } line += char; }
-      } else line += `${line ? " " : ""}${word}`;
+  function decorate() {
+    page.drawRectangle({ x: 0, y: 0, width, height, color: palette.ivory });
+    // Draw below the report text: subtle, repeated branding never obscures the reading.
+    for (const baseline of [250, 460]) {
+      page.drawText(BRAND, { x: 95, y: baseline, size: 21, font, color: palette.gold, opacity: 0.10, rotate: degrees(26) });
     }
-    if (line) draw();
-    const requiredHeight = lines.length * size * 1.6 + (size >= 13 ? 65 : 9);
-    if (requiredHeight < 650 && y - requiredHeight < 65) { page = doc.addPage([595.28, 841.89]); newPage(); }
-    for (const item of lines) {
-      if (y < 65) { page = doc.addPage([595.28, 841.89]); newPage(); }
-      page.drawText(item, { x: 42, y, size, font, color: reportPalette.blue });
-      y -= size * 1.6;
-    }
-    y -= 9;
+    page.drawRectangle({ x: 0, y: 774, width, height: 68, color: palette.blue });
+    page.drawText("NOOR RATNA", { x: margin, y: 807, size: 19, font, color: palette.gold });
+    page.drawText("by Parina Agravval", { x: margin, y: 788, size: 10, font, color: palette.ivory });
+    page.drawLine({ start: { x: margin, y: 763 }, end: { x: width - margin, y: 763 }, color: palette.gold, thickness: 1.5 });
+    y = 738;
   }
-  paragraph(`${report.client_name} · ${report.service.replace(/-/g, " ")}`, 18);
-  paragraph(`Prepared ${report.created_at.slice(0, 10)} · Private consultation report`, 9);
-  for (const line of report.report_text.split("\n")) paragraph(line, line.startsWith("#") ? 13 : 10.5);
-  paragraph("Calculation record", 14);
-  const record = report.calculations && typeof report.calculations === "object" ? report.calculations : { record: report.calculations };
-  for (const [key, value] of Object.entries(record)) paragraph(`${key}: ${typeof value === "string" ? value : JSON.stringify(value)}`, 9);
+  decorate();
+  function ensure(space: number) {
+    if (y - space < 72) { page = doc.addPage([width, height]); decorate(); }
+  }
+  function wrap(raw: string, size: number, maxWidth = contentWidth) {
+    const words = raw.replace(/\*\*|`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[^\S\n]+/g, " ").trim().split(/\s+/);
+    const lines: string[] = []; let line = "";
+    for (const word of words) {
+      if (line && font.widthOfTextAtSize(`${line} ${word}`, size) > maxWidth) { lines.push(line); line = ""; }
+      for (const char of `${line ? " " : ""}${word}`) {
+        if (font.widthOfTextAtSize(line + char, size) > maxWidth) { lines.push(line); line = ""; }
+        line += char;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+  function paragraph(raw: string, size = 10.5, heading = false, indent = 0) {
+    const lines = wrap(raw.replace(/^#+\s*/, ""), size, contentWidth - indent);
+    if (!lines.length) { y -= 5; return; }
+    const leading = size * 1.55;
+    ensure(Math.min(lines.length * leading, 150) + (heading ? 44 : 9));
+    if (heading) y -= 8;
+    for (const line of lines) {
+      ensure(leading);
+      page.drawText(line, { x: margin + indent, y, size, font, color: heading ? palette.emerald : palette.blue });
+      y -= leading;
+    }
+    if (heading) {
+      page.drawLine({ start: { x: margin, y: y + 2 }, end: { x: margin + 55, y: y + 2 }, color: palette.gold, thickness: 1 });
+    }
+    y -= heading ? 10 : 7;
+  }
+  paragraph(title, 23, true);
+  paragraph(`Prepared for ${report.client_name}`, 14);
+  paragraph(`Date: ${report.created_at.slice(0, 10)}  ·  Private consultation`, 9);
+  if (report.id) paragraph(`Report reference: ${report.id}`, 8);
+  y -= 6;
+  for (const raw of report.report_text.split("\n")) {
+    const line = raw.trim();
+    if (/^[-*_]{3,}$/.test(line)) continue;
+    const heading = /^#{1,6}\s/.test(line) || /^\*\*[^*]+\*\*:?$/.test(line);
+    paragraph(line.replace(/^[-*]\s+/, "• "), heading ? 13 : 10.5, heading, /^[-*]\s+/.test(line) ? 8 : 0);
+  }
+  paragraph("Your calculation record", 15, true);
+  const record = report.calculations && typeof report.calculations === "object" ? report.calculations as Record<string, unknown> : { record: report.calculations };
+  const grid = record.grid;
+  if (grid && typeof grid === "object" && "counts" in grid && grid.counts && typeof grid.counts === "object") {
+    paragraph("Lo Shu birth-date grid", 12, true);
+    ensure(185);
+    const counts = grid.counts as Record<string, unknown>;
+    const cell = 49, startY = y - 145;
+    loShuLayout.forEach((row, r) => row.forEach((n, c) => {
+      const x = margin + c * cell, boxY = startY + (2 - r) * cell;
+      page.drawRectangle({ x, y: boxY, width: cell, height: cell, borderColor: palette.gold, borderWidth: 0.7 });
+      page.drawText(String(n), { x: x + 5, y: boxY + 36, size: 7, font, color: palette.emerald });
+      const digits = String(n).repeat(typeof counts[String(n)] === "number" ? Math.min(8, Math.max(0, Number(counts[String(n)]))) : 0) || "—";
+      const size = Math.min(16, 35 / Math.max(1, font.widthOfTextAtSize(digits, 1)));
+      page.drawText(digits, { x: x + (cell - font.widthOfTextAtSize(digits, size)) / 2, y: boxY + 16, size, font, color: palette.blue });
+    }));
+    y = startY - 20;
+  }
+  const label = (key: string) => key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]/g, " ").replace(/^./, char => char.toUpperCase());
+  function calculation(key: string, value: unknown, depth = 0) {
+    if (value === null || value === undefined) return;
+    if (Array.isArray(value)) {
+      if (value.every(item => typeof item !== "object")) paragraph(`${label(key)}: ${value.length ? value.join(", ") : "None"}`, 9.5, false, depth * 10);
+      else { paragraph(label(key), 11, true, depth * 10); value.forEach((item, index) => calculation(`Item ${index + 1}`, item, Math.min(depth + 1, 3))); }
+    } else if (typeof value === "object") {
+      paragraph(label(key), 11, true, depth * 10);
+      Object.entries(value).forEach(([nested, item]) => calculation(nested, item, Math.min(depth + 1, 3)));
+    } else paragraph(`${label(key)}: ${String(value)}`, 9.5, false, depth * 10);
+  }
+  Object.entries(record).forEach(([key, value]) => calculation(key, value));
+  paragraph("A note from Noor Ratna", 12, true);
   paragraph(REPORT_DISCLAIMER, 9);
   doc.getPages().forEach((item, index) => {
-    item.drawLine({ start: { x: 42, y: 45 }, end: { x: 553, y: 45 }, color: reportPalette.gold, thickness: 0.5 });
-    item.drawText(`Noor Ratna · Private · ${index + 1} / ${doc.getPageCount()}`, { x: 42, y: 29, size: 8, font, color: reportPalette.emerald });
+    item.drawLine({ start: { x: margin, y: 48 }, end: { x: width - margin, y: 48 }, color: palette.gold, thickness: 0.5 });
+    item.drawText(BRAND, { x: margin, y: 32, size: 8, font, color: palette.emerald });
+    const footer = `Private · ${index + 1} / ${doc.getPageCount()}`;
+    item.drawText(footer, { x: width - margin - font.widthOfTextAtSize(footer, 8), y: 32, size: 8, font, color: palette.emerald });
   });
   return doc.save();
 }
