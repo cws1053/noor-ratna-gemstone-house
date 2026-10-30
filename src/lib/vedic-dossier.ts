@@ -79,9 +79,9 @@ export function buildDossier(input: DossierInput, now = new Date()) {
       driver: `Driver (Mulank ${mulank}): ${N[mulank]!.title} — ${N[mulank]!.strengths}.`, conductor: `Conductor (Bhagyank ${bhagyank}): ${CONDUCTOR[bhagyank]}`, name: `Name Number ${name.number}: ${N[name.number]!.title} — your name projects ${N[name.number]!.strengths.split(",").slice(0, 2).join(" and")}.` },
     grid: { counts: grid.counts, missing: grid.missing, present: Object.keys(grid.counts).map(Number).filter(n => grid.counts[n]! > 0) },
     planes: PLANES.map(([plane, nums, meaning]) => ({ plane, numbers: nums.join("-"), status: nums.every(n => grid.counts[n]! > 0) ? "Complete" : `${nums.filter(n => grid.counts[n]! > 0).length} of 3`, meaning })),
-    gemstone: { planet: primaryPlanet, name: `${g.name} (${g.local})`, weight: WEIGHT[primaryPlanet], metal: g.metal, finger: g.finger, day: g.day, time: "Sunrise", japa: JAPA[primaryPlanet], mantra: mantra(primaryPlanet).roman, devanagari: mantra(primaryPlanet).devanagari,
+    gemstone: { planet: primaryPlanet, name: `${g.name} (${g.local})`, weight: WEIGHT[primaryPlanet] ?? "", metal: g.metal, finger: g.finger, day: g.day, time: "Sunrise", japa: JAPA[primaryPlanet], mantra: mantra(primaryPlanet).roman, devanagari: mantra(primaryPlanet).devanagari,
       why: `${primaryPlanet} rules your ${short(chart.lagna)} ascendant, making ${g.name} your life-stone. It ${g.why}, and strengthens vitality, confidence and the significations of your 1st house.` },
-    support: { planet: support, name: `${sg.name} (${sg.local})`, weight: WEIGHT[support], metal: sg.metal, finger: sg.finger, day: sg.day, mantra: mantra(support).roman,
+    support: { planet: support, name: `${sg.name} (${sg.local})`, weight: WEIGHT[support] ?? "", metal: sg.metal, finger: sg.finger, day: sg.day, mantra: mantra(support).roman,
       why: `${support} rules a trikona (fortune) house — the ${support === chart.ninthLord ? "9th" : "5th"} — in your chart. ${sg.name} acts as a supporting stone for luck, learning and dharma.` },
     avoid: avoid.map(a => `${a.stone} — ${a.planet} rules the ${a.houses.map(h => `${h}th`).join(" & ")} house (a dusthana) for your lagna.`),
     remedies: {
