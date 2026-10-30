@@ -1,7 +1,7 @@
 import { PDFDocument, rgb, degrees } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import fontBase64 from "@/assets/fonts/report-sans.base64.txt?raw";
-import auraBase64 from "@/assets/parina-report-aura.base64.txt?raw";
+import consultBase64 from "@/assets/parina-consult-aura.base64.txt?raw";
 import logoBase64 from "@/assets/report-logo.base64.txt?raw";
 import { BRAND, REPORT_DISCLAIMER } from "./services";
 import { studioServices, loShuLayout } from "./studio";
@@ -19,7 +19,7 @@ export async function makeStudioPDF(report: StudioPDFReport) {
   doc.setAuthor(BRAND);
   doc.setSubject("Personal consultation report");
   const width = 595.28, height = 841.89, margin = 44, contentWidth = width - margin * 2;
-  const aura = await doc.embedJpg(bytes(auraBase64));
+  const consult = await doc.embedJpg(bytes(consultBase64));
   const logo = await doc.embedPng(bytes(logoBase64));
   let page = doc.addPage([width, height]);
   let y = 735;
@@ -35,8 +35,10 @@ export async function makeStudioPDF(report: StudioPDFReport) {
     page.drawCircle({ x: width - margin - 8, y: 808, size: 5, color: palette.gold });
     page.drawCircle({ x: width - margin - 24, y: 808, size: 3, color: palette.gold, opacity: 0.7 });
     page.drawText("Gemstones · Numerology · Tarot · Healing", { x: width - margin - 220, y: 790, size: 8, font, color: palette.gold });
-    page.drawText("NOOR RATNA", { x: margin, y: 807, size: 19, font, color: palette.gold });
-    page.drawText("by Parina Agravval", { x: margin, y: 788, size: 10, font, color: palette.ivory });
+    // Brand logo in the page header, on the deep-blue band where its gold reads clearly.
+    const headerLogoH = 36, headerLogoW = headerLogoH * logo.width / logo.height;
+    page.drawImage(logo, { x: margin, y: 789, width: headerLogoW, height: headerLogoH });
+    page.drawText("by Parina Agravval", { x: margin + headerLogoW + 12, y: 800, size: 11, font, color: palette.ivory });
     page.drawLine({ start: { x: margin, y: 763 }, end: { x: width - margin, y: 763 }, color: palette.gold, thickness: 1.5 });
     y = 738;
   }
