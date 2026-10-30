@@ -191,14 +191,14 @@ export async function makeStudioPDF(report: StudioPDFReport) {
   });
   section("A note from Noor Ratna", 12);
   paragraph(REPORT_DISCLAIMER, 9);
-  // Closing invitation: Parina's healing-aura photo for private consultations.
+  // Closing invitation: Parina's consultation photo for private sessions.
   page = doc.addPage([width, height]); decorate();
   const lastContentPage = page;
   paragraph("PRIVATE CONSULTATION", 9);
   paragraph("Continue your journey with Parina", 22, true);
-  const iw = contentWidth, ih = iw * aura.height / aura.width;
+  const iw = contentWidth, ih = iw * consult.height / consult.width;
   page.drawRectangle({ x: margin - 6, y: y - ih - 6, width: iw + 12, height: ih + 12, color: palette.blue });
-  page.drawImage(aura, { x: margin, y: y - ih, width: iw, height: ih });
+  page.drawImage(consult, { x: margin, y: y - ih, width: iw, height: ih });
   page.drawRectangle({ x: margin - 6, y: y - ih - 6, width: iw + 12, height: ih + 12, borderColor: palette.gold, borderWidth: 2 });
   y -= ih + 28;
   paragraph("Parina Agravval · Gemstones, numerology, tarot and healing", 13, true);
