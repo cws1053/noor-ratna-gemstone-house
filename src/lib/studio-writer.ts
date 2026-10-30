@@ -98,6 +98,7 @@ function blocks(service: string, input: Rec, c: Rec) {
 }
 
 export function writeStudioReport(service: string, input: Rec, calculations: Rec) {
+  if (service === "vedic-dossier") return `## Report Summary\n${calculations.summary}\n\n## Gemstone\n${calculations.gemstone.name} — ${calculations.gemstone.weight} in ${calculations.gemstone.metal}.\n${calculations.gemstone.why}\n`;
   const parts = blocks(service, input, calculations ?? {});
   const order = service === "all-in-one" ? [...completeReportSections] : Object.keys(parts);
   const body = order.map(title => parts[title] ?? section(title, "This section will be covered in your personal consultation.")).join("\n");
