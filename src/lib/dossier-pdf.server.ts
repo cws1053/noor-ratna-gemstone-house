@@ -143,7 +143,7 @@ export async function makeDossierPDF(report: Row) {
   page.drawRectangle({ x: M, y: y - 44, width: CW, height: 44, color: C.blue });
   page.drawText("PRIMARY LUCKY NAVRATNA", { x: M + 14, y: y - 16, size: 8, font, color: C.gold });
   page.drawText(g.name, { x: M + 14, y: y - 35, size: 17, font, color: C.ivory }); y -= 54;
-  cards([["Planet", g.planet], ["Weight", g.weight], ["Metal", g.metal], ["Finger", g.finger], ["Day", g.day], ["Time", g.time]], 3);
+  cards([["Planet", g.planet], ["Weight", g.weight], ["Metal", g.metal[0]!.toUpperCase() + g.metal.slice(1)], ["Finger", g.finger[0]!.toUpperCase() + g.finger.slice(1)], ["Day", g.day], ["Time", g.time]], 3);
   text(`Why this stone: ${g.why} Your Mulank ${n.mulank} (${n.rulingPlanet}) adds its own support to this energy.`);
   text(`Activation Beej Mantra: ${g.mantra} — recite ${g.japa} times before first wear, then 108 times daily.`, 11, C.emerald);
   text("Shop certified gemstones: noorratna.com/store", 9.5);

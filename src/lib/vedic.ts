@@ -99,7 +99,7 @@ export function vedicChart(input: BirthInput, now = new Date()) {
     dusthanaLords: [6, 8, 12].map(lordOf),
     dasha: vimshottari(moon.longitude, when, now), yogas,
     doshas: [
-      { name: "Manglik Dosha (Mangal Dosha)", present: manglik, note: manglik ? `Mars occupies house ${marsH} from the lagna (house ${marsFromMoon} from the Moon), a classical Manglik placement.` : "Mars is outside the Manglik houses from both the lagna and the Moon." },
+      { name: "Manglik Dosha (Mangal Dosha)", present: manglik, note: manglik ? `Mars occupies house ${marsH} from the lagna (house ${marsFromMoon} from the Moon), a classical Manglik placement.` : `Mars sits in house ${marsH} from the lagna, outside the Manglik houses (1, 2, 4, 7, 8, 12).` },
       { name: "Kaal Sarp Dosha", present: kaalSarp, note: kaalSarp ? "All seven planets fall on one side of the Rahu-Ketu axis." : "Planets fall on both sides of the Rahu-Ketu axis; Kaal Sarp yoga is not formed." },
       { name: "Shani Sade Sati / Dhaiya", present: sadeSati || dhaiya, note: `Saturn currently transits ${SIGNS[saturnNow.sign]}, house ${satFromMoon} from your Moon — ${sadeSati ? "within the Sade Sati window" : dhaiya ? "a Dhaiya (small panoti) period" : "outside the Sade Sati and Dhaiya windows"}.` },
     ],
