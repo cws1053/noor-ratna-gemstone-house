@@ -66,9 +66,9 @@ export async function makeStudioPDF(report: StudioPDFReport) {
   const record = report.calculations && typeof report.calculations === "object" ? report.calculations as Record<string, unknown> : { record: report.calculations };
   const input = report.input_data && typeof report.input_data === "object" ? report.input_data as Record<string, unknown> : {};
   let contentsPage: typeof page | undefined;
-  function section(title: string, size = 14) {
-    ensure(115);
-    contents.push({ title: title.replace(/^#+\s*/, "").replace(/\*\*/g, ""), page: doc.getPageCount() });
+  function section(title: string, size = 14, includeInContents = true) {
+    ensure(100);
+    if (includeInContents) contents.push({ title: title.replace(/^#+\s*/, "").replace(/\*\*/g, ""), page: doc.getPageCount() });
     paragraph(title, size, true);
   }
   if (report.service === "all-in-one") {
@@ -100,7 +100,7 @@ export async function makeStudioPDF(report: StudioPDFReport) {
     const line = raw.trim();
     if (/^[-*_]{3,}$/.test(line)) continue;
     const heading = /^#{1,6}\s/.test(line) || /^\*\*[^*]+\*\*:?$/.test(line);
-    if (heading) section(line, 13);
+    if (heading) section(line, 13, /^##\s/.test(line));
     else paragraph(line.replace(/^[-*]\s+/, "• "), 10.5, false, /^[-*]\s+/.test(line) ? 8 : 0);
   }
   page = doc.addPage([width, height]); decorate();
