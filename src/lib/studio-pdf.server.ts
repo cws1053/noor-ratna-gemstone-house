@@ -5,6 +5,7 @@ import auraBase64 from "@/assets/parina-report-aura.base64.txt?raw";
 import logoBase64 from "@/assets/report-logo.base64.txt?raw";
 import { BRAND, REPORT_DISCLAIMER } from "./services";
 import { studioServices, loShuLayout } from "./studio";
+import { PHONE_DISPLAY } from "./gems";
 
 const palette = { blue: rgb(0.06, 0.16, 0.3), emerald: rgb(0.06, 0.36, 0.27), gold: rgb(0.73, 0.56, 0.16), ivory: rgb(0.99, 0.98, 0.94), cream: rgb(0.97, 0.94, 0.86), mist: rgb(0.92, 0.95, 0.93) };
 type StudioPDFReport = { id?: string; client_name: string; service: string; report_text: string; calculations: unknown; created_at: string; input_data?: unknown };
@@ -199,7 +200,7 @@ export async function makeStudioPDF(report: StudioPDFReport) {
   y -= ih + 28;
   paragraph("Parina Agravval · Gemstones, numerology, tarot and healing", 13, true);
   paragraph("Book a one-to-one private session to talk through this report, choose a gemstone with care, or receive a Reiki and aura healing session.", 10.5);
-  paragraph(`WhatsApp: ${CONTACT}`, 11);
+  paragraph(`WhatsApp: ${PHONE_DISPLAY}`, 11);
   page = lastContentPage;
   if (contentsPage) {
     const lastPage = page;
