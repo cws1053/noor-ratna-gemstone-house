@@ -26,7 +26,7 @@ export function ReportStudio() {
     event.preventDefault(); setBusy(true); setMessage(""); setText(""); setFile(null);
     const form = new FormData(event.currentTarget);
     try {
-      const input = studioInputSchema.parse({ service, clientName: form.get("clientName"), birthDate: form.get("birthDate") || "", mobile: form.get("mobile") || "", question: form.get("question") || "", candidates: String(form.get("candidates") || "").split("\n").map(name => name.trim()).filter(Boolean), chartText: form.get("chartText") || "", cards: service === "tarot" || (service === "all-in-one" && includeTarot) ? [0, 1, 2].map(i => ({ name: String(form.get(`card${i}`)), reversed: form.get(`reversed${i}`) === "on" })) : [], consent: form.get("consent") === "on" });
+      const input = studioInputSchema.parse({ service, clientName: form.get("clientName"), birthDate: form.get("birthDate") || "", mobile: form.get("mobile") || "", question: form.get("question") || "", candidates: String(form.get("candidates") || "").split("\n").map(name => name.trim()).filter(Boolean), chartText: form.get("chartText") || "", gender: form.get("gender") || "male", birthTime: form.get("birthTime") || "", birthPlace: form.get("birthPlace") || "", lat: form.get("lat") ? Number(form.get("lat")) : undefined, lon: form.get("lon") ? Number(form.get("lon")) : undefined, tz: form.get("tz") ? Number(form.get("tz")) : 5.5, cards: service === "tarot" || (service === "all-in-one" && includeTarot) ? [0, 1, 2].map(i => ({ name: String(form.get(`card${i}`)), reversed: form.get(`reversed${i}`) === "on" })) : [], consent: form.get("consent") === "on" });
       const draft = await prepare({ data: input }); setActiveId(draft.id);
       const session = await supabase.auth.getSession();
       if (!session.data.session) throw new Error("Please sign in again.");
@@ -63,6 +63,14 @@ export function ReportStudio() {
         <label className="block text-sm">Report type<select className="form-field" value={service} onChange={e => setService(e.target.value)} disabled={busy}>{studioServices.map(item => <option key={item.slug} value={item.slug}>{item.name}</option>)}</select></label>
         <label className="block text-sm">Client name<input name="clientName" className="form-field" required maxLength={120}/></label>
         {!["tarot", "chart-interpretation", "name-numerology", "mobile-numerology"].includes(service) && <label className="block text-sm">Birth date<input type="date" name="birthDate" className="form-field" required/></label>}
+        {service === "vedic-dossier" && <div className="grid gap-3 sm:grid-cols-2">
+          <label className="block text-sm">Birth time<input type="time" name="birthTime" className="form-field" required/></label>
+          <label className="block text-sm">Gender<select name="gender" className="form-field"><option value="male">Male</option><option value="female">Female</option></select></label>
+          <label className="block text-sm sm:col-span-2">Birth place (city)<input name="birthPlace" placeholder="Surat, Gujarat" className="form-field" required/></label>
+          <label className="block text-sm">Latitude (optional)<input name="lat" inputMode="decimal" placeholder="21.1702" className="form-field"/></label>
+          <label className="block text-sm">Longitude (optional)<input name="lon" inputMode="decimal" placeholder="72.8311" className="form-field"/></label>
+          <label className="block text-sm">Time zone (hours from GMT)<input name="tz" inputMode="decimal" defaultValue="5.5" className="form-field"/></label>
+        </div>}
         {!["tarot", "chart-interpretation", "name-numerology", "lo-shu"].includes(service) && <label className="block text-sm">Mobile number · 10 digits<input name="mobile" type="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength={10} required={service === "mobile-numerology"} className="form-field"/></label>}
         {["name-change", "all-in-one"].includes(service) && <label className="block text-sm">Preferred name spellings · one per line{service === "all-in-one" ? " · optional" : ""}<textarea name="candidates" className="form-field" rows={4} required={service === "name-change"} maxLength={1500}/></label>}
         {["chart-interpretation", "all-in-one"].includes(service) && <label className="block text-sm">Existing chart details and calculation source{service === "all-in-one" ? " · optional" : ""}<textarea name="chartText" className="form-field" rows={6} required={service === "chart-interpretation"} minLength={80} maxLength={18000}/><span className="text-xs text-muted-foreground">Practitioner supplied; not independently verified.</span></label>}

@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { birthNumbers, mobileNumber, nameNumber } from "./numerology";
+import { buildDossier } from "./vedic-dossier";
 
 export const studioServices = [
+  { slug: "vedic-dossier", name: "Vedic Astrology & Gemstone Dossier", group: "Complete consultation" },
   { slug: "all-in-one", name: "All-in-one consultation report", group: "Complete consultation" },
   { slug: "complete-numerology", name: "Complete numerology", group: "Numerology" },
   { slug: "name-numerology", name: "Name numerology", group: "Numerology" },
@@ -35,6 +37,12 @@ export const studioInputSchema = z.object({
   candidates: z.array(z.string().trim().min(1).max(120)).max(12).default([]),
   cards: z.array(z.object({ name: z.enum(tarotDeck as [string, ...string[]]), reversed: z.boolean() })).max(3).default([]),
   chartText: z.string().trim().max(18000).default(""),
+  gender: z.enum(["male", "female"]).default("male"),
+  birthTime: z.string().regex(/^(\d{2}:\d{2})?$/, "Use HH:MM birth time.").default(""),
+  birthPlace: z.string().trim().max(160).default(""),
+  lat: z.number().min(-90).max(90).optional(),
+  lon: z.number().min(-180).max(180).optional(),
+  tz: z.number().min(-12).max(14).default(5.5),
   consent: z.literal(true, { errorMap: () => ({ message: "Client consent is required." }) }),
 });
 export type StudioInput = z.infer<typeof studioInputSchema>;
@@ -43,6 +51,11 @@ function selectedTarot(cards: StudioInput["cards"]) {
   return { basis: "Selected cards, not a prediction", spread: ["Situation", "Consideration", "Next step"], cards };
 }
 export function studioCalculations(input: StudioInput) {
+  if (input.service === "vedic-dossier") {
+    if (!input.birthDate || !input.birthTime) throw new Error("Birth date and birth time are required for the Kundli dossier.");
+    if (input.lat === undefined || input.lon === undefined) throw new Error("Birth place could not be located. Enter latitude and longitude.");
+    return buildDossier({ clientName: input.clientName, gender: input.gender, birthDate: input.birthDate, birthTime: input.birthTime, birthPlace: input.birthPlace, lat: input.lat, lon: input.lon, tz: input.tz });
+  }
   if (input.service === "tarot") {
     return selectedTarot(input.cards);
   }

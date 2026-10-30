@@ -17,7 +17,7 @@
 - [x] Add private Report Studio with deterministic numerology/Lo Shu, preferred-name comparisons, full tarot-card selection, supplied-chart interpretation, saved private reports and PDF preparation. Real AI call and sixteen tests passed; signed-out generation rejected. PDF pages inspected and short-paragraph/orphan-heading pagination corrected.
 - [ ] Activate Parina’s admin account and verify saved generation/download end to end — blocked by her account email or signed-in account; no account matched the requester.
 - [ ] Add direct report email sharing — blocked by an owned sender domain (setup offered).
-- [ ] Enable automatic Kundli/Lal Kitab and reviewed remedies — blocked by verified calculation-source access and benchmark/source validation.
+- [x] Add Vedic Astrology & Gemstone Dossier (computed Kundli, dasha, doshas, numerology, gemstone, Lal Kitab and fixed remedies) in Noor Ratna PDF style; matches the reference sample chart, tests pass. Not yet generated through the signed-in admin page.
 
 - [x] Restore stationary round banner, put the byline beneath the existing logo, and replace the surname with Agravval throughout. Verified 320/393/649/768/963/1280/1920px, image loading, round proportions, mobile menu, reduced motion and no runtime errors; ten tests passed.
 

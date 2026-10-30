@@ -27,3 +27,4 @@
 - Report Studio writes reports with the built-in deterministic writer (studio-writer) so no AI credits are consumed; PDFs are private and server-generated; email sharing stays unavailable until owned-domain setup is complete.
 - Practitioner PDF layout stays in the server-only PDF helper; local email drafts include no report contents or private storage links and require manual attachment until managed sender setup is complete.
 - Integrated practitioner reports use a shared section contract and deterministic optional-input scope; incomplete AI section coverage cannot become ready, and missing chart/card inputs never produce invented readings.
+- The Vedic dossier computes sidereal (Lahiri) charts with astronomy-engine in src/lib/vedic.ts and fixed per-planet remedy lists in vedic-dossier.ts; its PDF has its own server-only renderer, so chart numbers are reproducible and never invented.
