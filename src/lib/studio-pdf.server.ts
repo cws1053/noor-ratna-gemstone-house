@@ -91,7 +91,7 @@ export async function makeStudioPDF(report: StudioPDFReport) {
     paragraph("Numerology · reflection · practical guidance", 11, false, 0, 300);
     y -= 22;
     paragraph(`Prepared for ${report.client_name}`, 17, false, 0, 300);
-    paragraph(`Prepared on ${report.created_at.slice(0, 10, false, 0, 300)}`, 10, false, 0, 300);
+    paragraph(`Prepared on ${report.created_at.slice(0, 10)}`, 10, false, 0, 300);
     if (input["birthDate"]) paragraph(`Birth date: ${String(input["birthDate"])}`, 10, false, 0, 300);
     if (report.id) paragraph(`Reference: ${report.id}`, 8, false, 0, 300);
     y = Math.min(y, 330);
