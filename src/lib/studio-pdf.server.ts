@@ -111,7 +111,7 @@ export async function makeStudioPDF(report: StudioPDFReport) {
       paragraph("Key insights", 13, true);
       const boxTop = y + 6;
       const startPage = page;
-      for (const h of highlights) paragraph(`✦  ${h}`, 10, false, 12, contentWidth - 12);
+      for (const h of highlights) paragraph(`•  ${h}`, 10, false, 12, contentWidth - 12);
       if (page === startPage) {
         page.drawRectangle({ x: margin - 4, y: y + 2, width: 3, height: boxTop - y - 4, color: palette.gold });
       }
@@ -170,7 +170,6 @@ export async function makeStudioPDF(report: StudioPDFReport) {
     }));
     y = startY - 20;
   }
-  const label = (key: string) => key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]/g, " ").replace(/^./, char => char.toUpperCase());
   function calculation(key: string, value: unknown, depth = 0) {
     if (value === null || value === undefined) return;
     if (Array.isArray(value)) {
@@ -188,6 +187,20 @@ export async function makeStudioPDF(report: StudioPDFReport) {
   });
   section("A note from Noor Ratna", 12);
   paragraph(REPORT_DISCLAIMER, 9);
+  // Closing invitation: Parina's healing-aura photo for private consultations.
+  page = doc.addPage([width, height]); decorate();
+  const lastContentPage = page;
+  paragraph("PRIVATE CONSULTATION", 9);
+  paragraph("Continue your journey with Parina", 22, true);
+  const iw = contentWidth, ih = iw * aura.height / aura.width;
+  page.drawRectangle({ x: margin - 6, y: y - ih - 6, width: iw + 12, height: ih + 12, color: palette.blue });
+  page.drawImage(aura, { x: margin, y: y - ih, width: iw, height: ih });
+  page.drawRectangle({ x: margin - 6, y: y - ih - 6, width: iw + 12, height: ih + 12, borderColor: palette.gold, borderWidth: 2 });
+  y -= ih + 28;
+  paragraph("Parina Agravval · Gemstones, numerology, tarot and healing", 13, true);
+  paragraph("Book a one-to-one private session to talk through this report, choose a gemstone with care, or receive a Reiki and aura healing session.", 10.5);
+  paragraph(`WhatsApp: ${CONTACT}`, 11);
+  page = lastContentPage;
   if (contentsPage) {
     const lastPage = page;
     page = contentsPage; decorate();
@@ -208,8 +221,10 @@ export async function makeStudioPDF(report: StudioPDFReport) {
     page = lastPage;
   }
   doc.getPages().forEach((item, index) => {
-    item.drawLine({ start: { x: margin, y: 48 }, end: { x: width - margin, y: 48 }, color: palette.gold, thickness: 0.5 });
-    item.drawText(BRAND, { x: margin, y: 32, size: 8, font, color: palette.emerald });
+    item.drawLine({ start: { x: margin + 62, y: 48 }, end: { x: width - margin, y: 48 }, color: palette.gold, thickness: 0.5 });
+    const lw = 54, lh = lw * logo.height / logo.width;
+    item.drawImage(logo, { x: margin, y: 54 - lh / 2 - 22, width: lw, height: lh });
+    item.drawText(BRAND, { x: margin + lw + 8, y: 32, size: 8, font, color: palette.emerald });
     const footer = `Private · ${index + 1} / ${doc.getPageCount()}`;
     item.drawText(footer, { x: width - margin - font.widthOfTextAtSize(footer, 8), y: 32, size: 8, font, color: palette.emerald });
   });
