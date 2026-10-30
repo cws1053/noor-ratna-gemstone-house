@@ -5,7 +5,7 @@ import { BRAND, REPORT_DISCLAIMER } from "./services";
 import { studioServices, loShuLayout } from "./studio";
 
 const palette = { blue: rgb(0.06, 0.16, 0.3), emerald: rgb(0.06, 0.36, 0.27), gold: rgb(0.73, 0.56, 0.16), ivory: rgb(0.99, 0.98, 0.94) };
-type StudioPDFReport = { id?: string; client_name: string; service: string; report_text: string; calculations: unknown; created_at: string };
+type StudioPDFReport = { id?: string; client_name: string; service: string; report_text: string; calculations: unknown; created_at: string; input_data?: unknown };
 export async function makeStudioPDF(report: StudioPDFReport) {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
@@ -62,6 +62,35 @@ export async function makeStudioPDF(report: StudioPDFReport) {
     }
     y -= heading ? 10 : 7;
   }
+  const contents: { title: string; page: number }[] = [];
+  const record = report.calculations && typeof report.calculations === "object" ? report.calculations as Record<string, unknown> : { record: report.calculations };
+  const input = report.input_data && typeof report.input_data === "object" ? report.input_data as Record<string, unknown> : {};
+  let contentsPage: typeof page | undefined;
+  function section(title: string, size = 14) {
+    ensure(115);
+    contents.push({ title: title.replace(/^#+\s*/, "").replace(/\*\*/g, ""), page: doc.getPageCount() });
+    paragraph(title, size, true);
+  }
+  if (report.service === "all-in-one") {
+    y = 705;
+    paragraph("PRIVATE CONSULTATION SERIES", 10);
+    paragraph("Your complete consultation", 27, true);
+    paragraph("Numerology · reflection · practical guidance", 12);
+    y -= 22;
+    paragraph(`Prepared for ${report.client_name}`, 19);
+    paragraph(`Prepared on ${report.created_at.slice(0, 10)}`, 10);
+    if (input["birthDate"]) paragraph(`Birth date: ${String(input["birthDate"])}`, 10);
+    if (report.id) paragraph(`Reference: ${report.id}`, 8);
+    y -= 18;
+    paragraph("Your consultation focus", 14, true);
+    paragraph(typeof input["question"] === "string" && input["question"].trim() ? input["question"].slice(0, 550) : "An integrated review of personal strengths, everyday choices and next steps.", 11);
+    paragraph("Included in this report", 14, true);
+    paragraph("Birth-date and name numerology, Lo Shu grid, career, relationships, business habits, wellbeing, gemstone consultation guidance and a four-week practice plan.", 10.5);
+    paragraph("Additional readings use only the mobile number, preferred name spellings, existing chart and tarot cards actually supplied. Source-dependent sections identify the next inputs needed.", 10);
+    paragraph("AI-assisted consultation draft · practitioner review recommended before personalised prescriptions.", 9);
+    contentsPage = doc.addPage([width, height]);
+    page = doc.addPage([width, height]); decorate();
+  }
   paragraph(title, 23, true);
   paragraph(`Prepared for ${report.client_name}`, 14);
   paragraph(`Date: ${report.created_at.slice(0, 10)}  ·  Private consultation`, 9);
@@ -71,10 +100,12 @@ export async function makeStudioPDF(report: StudioPDFReport) {
     const line = raw.trim();
     if (/^[-*_]{3,}$/.test(line)) continue;
     const heading = /^#{1,6}\s/.test(line) || /^\*\*[^*]+\*\*:?$/.test(line);
-    paragraph(line.replace(/^[-*]\s+/, "• "), heading ? 13 : 10.5, heading, /^[-*]\s+/.test(line) ? 8 : 0);
+    if (heading) section(line, 13);
+    else paragraph(line.replace(/^[-*]\s+/, "• "), 10.5, false, /^[-*]\s+/.test(line) ? 8 : 0);
   }
-  paragraph("Your calculation record", 15, true);
-  const record = report.calculations && typeof report.calculations === "object" ? report.calculations as Record<string, unknown> : { record: report.calculations };
+  page = doc.addPage([width, height]); decorate();
+  section("Your calculation record", 15);
+  paragraph("Arithmetic and supplied-source records are kept separate from the interpretive guidance. Reduced totals do not retain master numbers; names use English-letter Chaldean values.", 9.5);
   const grid = record["grid"];
   if (grid && typeof grid === "object" && "counts" in grid && grid.counts && typeof grid.counts === "object") {
     paragraph("Lo Shu birth-date grid", 12, true);
@@ -102,9 +133,32 @@ export async function makeStudioPDF(report: StudioPDFReport) {
       Object.entries(value).forEach(([nested, item]) => calculation(nested, item, Math.min(depth + 1, 3)));
     } else paragraph(`${label(key)}: ${String(value)}`, 9.5, false, depth * 10);
   }
-  Object.entries(record).forEach(([key, value]) => calculation(key, value));
-  paragraph("A note from Noor Ratna", 12, true);
+  Object.entries(record).forEach(([key, value]) => {
+    if (key === "grid" && value && typeof value === "object") {
+      Object.entries(value).filter(([nested]) => !["layout", "counts"].includes(nested)).forEach(([nested, item]) => calculation(nested, item));
+    } else calculation(key, value);
+  });
+  section("A note from Noor Ratna", 12);
   paragraph(REPORT_DISCLAIMER, 9);
+  if (contentsPage) {
+    const lastPage = page;
+    page = contentsPage; decorate();
+    paragraph("Report contents", 23, true);
+    paragraph("Your personalised consultation and calculation appendix", 10);
+    for (const entry of contents) {
+      const lines = wrap(entry.title, 10, contentWidth - 42);
+      const rowHeight = Math.max(29, lines.length * 15 + 10);
+      // The fixed integrated section contract fits one A4 contents page.
+      if (y - rowHeight < 100) break;
+      lines.forEach((line, index) => page.drawText(line, { x: margin, y: y - index * 15, size: 10, font, color: palette.blue }));
+      const pageLabel = String(entry.page);
+      page.drawText(pageLabel, { x: width - margin - font.widthOfTextAtSize(pageLabel, 10), y, size: 10, font, color: palette.emerald });
+      y -= rowHeight;
+      page.drawLine({ start: { x: margin, y: y + 9 }, end: { x: width - margin, y: y + 9 }, color: palette.gold, opacity: 0.3, thickness: 0.5 });
+    }
+    paragraph("Keep this report private. Bring your questions and source documents to your follow-up consultation.", 9);
+    page = lastPage;
+  }
   doc.getPages().forEach((item, index) => {
     item.drawLine({ start: { x: margin, y: 48 }, end: { x: width - margin, y: 48 }, color: palette.gold, thickness: 0.5 });
     item.drawText(BRAND, { x: margin, y: 32, size: 8, font, color: palette.emerald });
