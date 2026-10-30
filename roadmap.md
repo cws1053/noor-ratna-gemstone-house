@@ -1,5 +1,7 @@
 # Noor Ratna upgrade
 
+- [x] Add an all-in-one private consultation report with 15 integrated sections, deterministic numerology and optional source/card inputs, four-week guidance, branded cover/contents/watermarks and calculation appendix. Real administrator generation, saved readback and private PDF download verified; 14 tests passed. Visual QA found overcrowded contents from subheadings; limited contents to major sections and rechecked pages. Automatic astrology/remedies and direct email remain blocked by their existing prerequisites.
+
 - [x] Improve practitioner PDFs with professional layout, Noor Ratna by Parina Agravval watermarks, client details, readable calculations and Lo Shu diagram. Seven tests passed; signed-in administrator saved-report download and email-draft controls verified. Direct sending awaits owned-domain setup.
 
 - [x] Remove the Lovable sign-in button; verified email/Google controls and signup/reset screens, no page errors, routing test and build passed.
