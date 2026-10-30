@@ -3,7 +3,7 @@
 import { completeReportSections } from "./studio-report";
 import { planetMantras } from "./gem-guidance";
 
-const GEM: Record<string, { slug: string; name: string; local: string; graha: string; day: string; finger: string; metal: string; why: string }> = {
+export const GEM: Record<string, { slug: string; name: string; local: string; graha: string; day: string; finger: string; metal: string; why: string }> = {
   Sun: { slug: "ruby-manik", name: "Ruby", local: "Manik", graha: "Surya", day: "Sunday", finger: "ring finger", metal: "gold or copper", why: "strengthens the Sun's qualities of confidence, self-respect and leadership, helping you step forward with purpose" },
   Moon: { slug: "pearl-moti", name: "Pearl", local: "Moti", graha: "Chandra", day: "Monday", finger: "little finger", metal: "silver", why: "supports the Moon's calm, emotional balance and gentle intuition, helping you respond rather than react" },
   Mars: { slug: "red-coral-moonga", name: "Red Coral", local: "Moonga", graha: "Mangal", day: "Tuesday", finger: "ring finger", metal: "gold or copper", why: "supports Mars' courage, energy and steady action, helping you turn determination into results" },
@@ -26,7 +26,7 @@ function gemSection(title: string, planet: string, lifePath: number, strengths: 
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Rec = any;
-const N: Record<number, { title: string; planet: string; strengths: string; watch: string; career: string; love: string; practice: string; colour: string; day: string }> = {
+export const N: Record<number, { title: string; planet: string; strengths: string; watch: string; career: string; love: string; practice: string; colour: string; day: string }> = {
   1: { title: "The Leader", planet: "Sun", strengths: "initiative, confidence, originality and the courage to begin", watch: "impatience and a habit of carrying everything alone", career: "leadership roles, entrepreneurship, administration and independent projects", love: "loyal and protective; benefits from sharing decisions openly", practice: "a short morning gratitude to the rising Sun and one clear daily intention", colour: "gold, orange", day: "Sunday" },
   2: { title: "The Peacemaker", planet: "Moon", strengths: "sensitivity, diplomacy, intuition and caring cooperation", watch: "mood swings and difficulty saying no", career: "counselling, hospitality, design, healing and partnership work", love: "deeply caring; needs reassurance and calm communication", practice: "evening journaling and quiet time near water or moonlight", colour: "white, silver", day: "Monday" },
   3: { title: "The Guide", planet: "Jupiter", strengths: "wisdom, optimism, teaching ability and generosity", watch: "scattering energy across too many plans", career: "teaching, advisory work, finance, law, writing and spiritual guidance", love: "warm and expressive; thrives on shared growth", practice: "reading or learning for 15 minutes and respecting teachers and elders", colour: "yellow", day: "Thursday" },
