@@ -1,6 +1,7 @@
 import { PDFDocument, rgb, degrees } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import fontBase64 from "@/assets/fonts/report-sans.base64.txt?raw";
+import portraitBase64 from "@/assets/parina-report-portrait.base64.txt?raw";
 import { BRAND, REPORT_DISCLAIMER } from "./services";
 import { studioServices, loShuLayout } from "./studio";
 
@@ -15,6 +16,7 @@ export async function makeStudioPDF(report: StudioPDFReport) {
   doc.setAuthor(BRAND);
   doc.setSubject("Personal consultation report");
   const width = 595.28, height = 841.89, margin = 44, contentWidth = width - margin * 2;
+  const portrait = await doc.embedJpg(Uint8Array.from(atob(portraitBase64.trim()), c => c.charCodeAt(0)));
   let page = doc.addPage([width, height]);
   let y = 735;
   function decorate() {
@@ -24,6 +26,11 @@ export async function makeStudioPDF(report: StudioPDFReport) {
       page.drawText(BRAND, { x: 95, y: baseline, size: 21, font, color: palette.gold, opacity: 0.10, rotate: degrees(26) });
     }
     page.drawRectangle({ x: 0, y: 774, width, height: 68, color: palette.blue });
+    page.drawRectangle({ x: 0, y: 770, width, height: 4, color: palette.gold });
+    page.drawRectangle({ x: 0, y: 0, width: 6, height: 770, color: palette.emerald });
+    page.drawImage(portrait, { x: width - margin - 42, y: 780, width: 42, height: 56 });
+    page.drawRectangle({ x: width - margin - 42, y: 780, width: 42, height: 56, borderColor: palette.gold, borderWidth: 1 });
+    page.drawText("Gemstones · Numerology · Tarot · Healing", { x: width - margin - 260, y: 798, size: 8, font, color: palette.gold });
     page.drawText("NOOR RATNA", { x: margin, y: 807, size: 19, font, color: palette.gold });
     page.drawText("by Parina Agravval", { x: margin, y: 788, size: 10, font, color: palette.ivory });
     page.drawLine({ start: { x: margin, y: 763 }, end: { x: width - margin, y: 763 }, color: palette.gold, thickness: 1.5 });
@@ -46,8 +53,8 @@ export async function makeStudioPDF(report: StudioPDFReport) {
     if (line) lines.push(line);
     return lines;
   }
-  function paragraph(raw: string, size = 10.5, heading = false, indent = 0) {
-    const lines = wrap(raw.replace(/^#+\s*/, ""), size, contentWidth - indent);
+  function paragraph(raw: string, size = 10.5, heading = false, indent = 0, maxW = contentWidth) {
+    const lines = wrap(raw.replace(/^#+\s*/, ""), size, maxW - indent);
     if (!lines.length) { y -= 5; return; }
     const leading = size * 1.55;
     ensure(Math.min(lines.length * leading, 150) + (heading ? 85 : 9));
@@ -73,21 +80,27 @@ export async function makeStudioPDF(report: StudioPDFReport) {
   }
   if (report.service === "all-in-one") {
     y = 705;
-    paragraph("PRIVATE CONSULTATION SERIES", 10);
-    paragraph("Your complete consultation", 27, true);
-    paragraph("Numerology · reflection · practical guidance", 12);
+    const pw = 190, ph = pw * portrait.height / portrait.width, px = width - margin - pw, py = 700 - ph;
+    page.drawRectangle({ x: px - 6, y: py - 6, width: pw + 12, height: ph + 12, color: palette.blue });
+    page.drawImage(portrait, { x: px, y: py, width: pw, height: ph });
+    page.drawRectangle({ x: px - 6, y: py - 6, width: pw + 12, height: ph + 12, borderColor: palette.gold, borderWidth: 2 });
+    page.drawText("Parina Agravval", { x: px, y: py - 24, size: 12, font, color: palette.emerald });
+    page.drawText("Gemstone & numerology consultant", { x: px, y: py - 38, size: 8.5, font, color: palette.blue });
+    paragraph("PRIVATE CONSULTATION SERIES", 10, false, 0, 300);
+    paragraph("Your complete consultation", 26, true, 0, 300);
+    paragraph("Numerology · reflection · practical guidance", 11, false, 0, 300);
     y -= 22;
-    paragraph(`Prepared for ${report.client_name}`, 19);
-    paragraph(`Prepared on ${report.created_at.slice(0, 10)}`, 10);
-    if (input["birthDate"]) paragraph(`Birth date: ${String(input["birthDate"])}`, 10);
-    if (report.id) paragraph(`Reference: ${report.id}`, 8);
-    y -= 18;
+    paragraph(`Prepared for ${report.client_name}`, 17, false, 0, 300);
+    paragraph(`Prepared on ${report.created_at.slice(0, 10)}`, 10, false, 0, 300);
+    if (input["birthDate"]) paragraph(`Birth date: ${String(input["birthDate"])}`, 10, false, 0, 300);
+    if (report.id) paragraph(`Reference: ${report.id}`, 8, false, 0, 300);
+    y = Math.min(y, 330);
     paragraph("Your consultation focus", 14, true);
     paragraph(typeof input["question"] === "string" && input["question"].trim() ? input["question"].slice(0, 550) : "An integrated review of personal strengths, everyday choices and next steps.", 11);
     paragraph("Included in this report", 14, true);
     paragraph("Birth-date and name numerology, Lo Shu grid, career, relationships, business habits, wellbeing, gemstone consultation guidance and a four-week practice plan.", 10.5);
     paragraph("Additional readings use only the mobile number, preferred name spellings, existing chart and tarot cards actually supplied. Source-dependent sections identify the next inputs needed.", 10);
-    paragraph("AI-assisted consultation draft · practitioner review recommended before personalised prescriptions.", 9);
+    paragraph("Prepared by Noor Ratna by Parina Agravval · for personal guidance and reflection.", 9);
     contentsPage = doc.addPage([width, height]);
     page = doc.addPage([width, height]); decorate();
   }
