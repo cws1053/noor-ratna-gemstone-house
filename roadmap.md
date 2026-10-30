@@ -1,5 +1,7 @@
 # Noor Ratna upgrade
 
+- [ ] Add an all-in-one private consultation report with comprehensive sections, calculation-backed guidance, professional PDF navigation and missing-source handling; verify generation and PDF layout.
+
 - [x] Improve practitioner PDFs with professional layout, Noor Ratna by Parina Agravval watermarks, client details, readable calculations and Lo Shu diagram. Seven tests passed; signed-in administrator saved-report download and email-draft controls verified. Direct sending awaits owned-domain setup.
 
 - [x] Remove the Lovable sign-in button; verified email/Google controls and signup/reset screens, no page errors, routing test and build passed.
