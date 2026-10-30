@@ -84,7 +84,7 @@ export function vedicChart(input: BirthInput, now = new Date()) {
   // Doshas
   const marsH = house("Mars"), marsFromMoon = ((planets.find(p => p.name === "Mars")!.sign - moon.sign + 12) % 12) + 1;
   const manglikHouses = [1, 2, 4, 7, 8, 12];
-  const manglik = manglikHouses.includes(marsH) || manglikHouses.includes(marsFromMoon);
+  const manglik = manglikHouses.includes(marsH);
   const rahu = planets.find(p => p.name === "Rahu")!.longitude;
   const sides = planets.filter(p => p.name !== "Rahu" && p.name !== "Ketu").map(p => norm(p.longitude - rahu) < 180);
   const kaalSarp = sides.every(Boolean) || sides.every(s => !s);
