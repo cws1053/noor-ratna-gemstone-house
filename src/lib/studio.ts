@@ -2,6 +2,7 @@ import { z } from "zod";
 import { birthNumbers, mobileNumber, nameNumber } from "./numerology";
 
 export const studioServices = [
+  { slug: "all-in-one", name: "All-in-one consultation report", group: "Complete consultation" },
   { slug: "complete-numerology", name: "Complete numerology", group: "Numerology" },
   { slug: "name-numerology", name: "Name numerology", group: "Numerology" },
   { slug: "mobile-numerology", name: "Mobile numerology", group: "Numerology" },
@@ -37,10 +38,13 @@ export const studioInputSchema = z.object({
   consent: z.literal(true, { errorMap: () => ({ message: "Client consent is required." }) }),
 });
 export type StudioInput = z.infer<typeof studioInputSchema>;
+function selectedTarot(cards: StudioInput["cards"]) {
+  if (cards.length !== 3 || new Set(cards.map(card => card.name)).size !== 3) throw new Error("Choose three different tarot cards.");
+  return { basis: "Selected cards, not a prediction", spread: ["Situation", "Consideration", "Next step"], cards };
+}
 export function studioCalculations(input: StudioInput) {
   if (input.service === "tarot") {
-    if (input.cards.length !== 3 || new Set(input.cards.map(card => card.name)).size !== 3) throw new Error("Choose three different tarot cards.");
-    return { basis: "Selected cards, not a prediction", spread: ["Situation", "Consideration", "Next step"], cards: input.cards };
+    return selectedTarot(input.cards);
   }
   if (input.service === "chart-interpretation") {
     if (input.chartText.length < 80) throw new Error("Provide a detailed existing chart and its calculation source.");
@@ -53,5 +57,13 @@ export function studioCalculations(input: StudioInput) {
   if (input.service === "lo-shu") return { birth, grid, basis: "Deterministic birth-date digits" };
   const name = nameNumber(input.clientName);
   const candidates = input.candidates.map(candidate => ({ name: candidate, calculation: nameNumber(candidate) }));
+  if (input.service === "all-in-one") {
+    if (input.chartText && input.chartText.length < 80) throw new Error("Provide a detailed existing chart and its calculation source, or leave it empty.");
+    return { name, birth, grid, candidates, ...(input.mobile ? { mobile: mobileNumber(input.mobile) } : {}),
+      ...(input.cards.length ? { tarot: selectedTarot(input.cards) } : {}),
+      ...(input.chartText ? { chart: { basis: "Practitioner-supplied; not independently verified", facts: input.chartText } } : {}),
+      scope: { mobile: input.mobile ? "Calculated" : "Not supplied", nameCorrection: candidates.length ? "Candidate totals calculated" : "Candidate spellings needed", tarot: input.cards.length ? "Selected cards supplied" : "Cards not supplied", kundli: input.chartText ? "Supplied chart interpretation only" : "Verified chart source needed", lalKitab: "Reviewed chart and remedy source needed; automatic remedies inactive" },
+      basis: "Deterministic numerology; optional supplied chart and cards; no automatic astrology calculation", version: "integrated-consultation-v1" };
+  }
   return { name, birth, grid, ...(input.mobile ? { mobile: mobileNumber(input.mobile) } : {}), candidates, basis: "Deterministic calculations; interpretations are belief-based" };
 }
