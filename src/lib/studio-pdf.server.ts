@@ -7,7 +7,7 @@ import { BRAND, REPORT_DISCLAIMER } from "./services";
 import { studioServices, loShuLayout } from "./studio";
 import { PHONE_DISPLAY } from "./gems";
 
-const palette = { blue: rgb(0.06, 0.16, 0.3), emerald: rgb(0.06, 0.36, 0.27), gold: rgb(0.73, 0.56, 0.16), ivory: rgb(0.99, 0.98, 0.94), cream: rgb(0.97, 0.94, 0.86), mist: rgb(0.92, 0.95, 0.93) };
+const palette = { blue: rgb(0.06, 0.16, 0.3), emerald: rgb(0.06, 0.36, 0.27), gold: rgb(0.73, 0.56, 0.16), ivory: rgb(0.99, 0.98, 0.94), cream: rgb(0.97, 0.94, 0.86), mist: rgb(0.92, 0.95, 0.93), violet: rgb(0.1, 0.05, 0.15), lilac: rgb(0.85, 0.78, 0.93) };
 type StudioPDFReport = { id?: string; client_name: string; service: string; report_text: string; calculations: unknown; created_at: string; input_data?: unknown };
 const bytes = (b64: string) => Uint8Array.from(atob(b64.trim()), c => c.charCodeAt(0));
 export async function makeStudioPDF(report: StudioPDFReport) {
@@ -29,18 +29,20 @@ export async function makeStudioPDF(report: StudioPDFReport) {
     for (const baseline of [250, 460]) {
       page.drawText(BRAND, { x: 95, y: baseline, size: 21, font, color: palette.gold, opacity: 0.08, rotate: degrees(26) });
     }
-    page.drawRectangle({ x: 0, y: 774, width, height: 68, color: palette.blue });
-    page.drawRectangle({ x: 0, y: 770, width, height: 4, color: palette.gold });
-    page.drawRectangle({ x: 0, y: 0, width: 6, height: 770, color: palette.emerald });
-    page.drawCircle({ x: width - margin - 8, y: 808, size: 5, color: palette.gold });
-    page.drawCircle({ x: width - margin - 24, y: 808, size: 3, color: palette.gold, opacity: 0.7 });
-    page.drawText("Gemstones · Numerology · Tarot · Healing", { x: width - margin - 220, y: 790, size: 8, font, color: palette.gold });
-    // Brand logo in the page header, on the deep-blue band where its gold reads clearly.
-    const headerLogoH = 36, headerLogoW = headerLogoH * logo.width / logo.height;
-    page.drawImage(logo, { x: margin, y: 789, width: headerLogoW, height: headerLogoH });
-    page.drawText("by Parina Agravval", { x: margin + headerLogoW + 12, y: 800, size: 11, font, color: palette.ivory });
-    page.drawLine({ start: { x: margin, y: 763 }, end: { x: width - margin, y: 763 }, color: palette.gold, thickness: 1.5 });
-    y = 738;
+    // Header mirrors the website: deep violet bar, logo with "by Parina Agravval" beneath, uppercase menu-style labels.
+    page.drawRectangle({ x: 0, y: 762, width, height: 80, color: palette.violet });
+    page.drawRectangle({ x: 0, y: 760, width, height: 2, color: palette.gold });
+    page.drawRectangle({ x: 0, y: 0, width: 6, height: 760, color: palette.emerald });
+    const headerLogoH = 40, headerLogoW = headerLogoH * logo.width / logo.height;
+    page.drawImage(logo, { x: margin, y: 790, width: headerLogoW, height: headerLogoH });
+    const by = "by Parina Agravval", byW = font.widthOfTextAtSize(by, 9);
+    page.drawText(by, { x: margin + (headerLogoW - byW) / 2, y: 776, size: 9, font, color: palette.lilac });
+    const menu = ["GEMSTONES", "NUMEROLOGY", "TAROT", "HEALING"];
+    let mx = width - margin;
+    for (const item of [...menu].reverse()) { const w = font.widthOfTextAtSize(item, 8.5); mx -= w; page.drawText(item, { x: mx, y: 798, size: 8.5, font, color: palette.ivory }); mx -= 16; }
+    const tag = "Private consultation report", tw = font.widthOfTextAtSize(tag, 8.5);
+    page.drawText(tag, { x: width - margin - tw, y: 780, size: 8.5, font, color: palette.gold });
+    y = 728;
   }
   decorate();
   function ensure(space: number) {
@@ -59,7 +61,7 @@ export async function makeStudioPDF(report: StudioPDFReport) {
     if (line) lines.push(line);
     return lines;
   }
-  function paragraph(raw: string, size = 10.5, heading = false, indent = 0, maxW = contentWidth) {
+  function paragraph(raw: string, size = 12, heading = false, indent = 0, maxW = contentWidth) {
     const lines = wrap(raw.replace(/^#+\s*/, ""), size, maxW - indent);
     if (!lines.length) { y -= 5; return; }
     const leading = size * 1.55;
@@ -79,7 +81,7 @@ export async function makeStudioPDF(report: StudioPDFReport) {
   const record = report.calculations && typeof report.calculations === "object" ? report.calculations as Record<string, unknown> : { record: report.calculations };
   const input = report.input_data && typeof report.input_data === "object" ? report.input_data as Record<string, unknown> : {};
   let contentsPage: typeof page | undefined;
-  function section(title: string, size = 14, includeInContents = true) {
+  function section(title: string, size = 16, includeInContents = true) {
     ensure(100);
     if (includeInContents) contents.push({ title: title.replace(/^#+\s*/, "").replace(/\*\*/g, ""), page: doc.getPageCount() });
     paragraph(title, size, true);
@@ -111,11 +113,21 @@ export async function makeStudioPDF(report: StudioPDFReport) {
       });
       y -= Math.ceil(keyFacts.length / cols) * (ch + gap) + 12;
     }
+    const gemLine = report.report_text.split("\n").find(l => l.startsWith("Suggested gemstone:"));
+    if (gemLine) {
+      ensure(70);
+      const lines = wrap(gemLine.replace("Suggested gemstone: ", ""), 12, contentWidth - 28);
+      const bh = 34 + lines.length * 17;
+      page.drawRectangle({ x: margin, y: y - bh, width: contentWidth, height: bh, color: palette.mist, borderColor: palette.emerald, borderWidth: 1 });
+      page.drawText("YOUR SUGGESTED GEMSTONE", { x: margin + 14, y: y - 20, size: 9, font, color: palette.emerald });
+      lines.forEach((l, i) => page.drawText(l, { x: margin + 14, y: y - 38 - i * 17, size: 12, font, color: palette.blue }));
+      y -= bh + 16;
+    }
     if (highlights.length) {
       paragraph("Key insights", 13, true);
       const boxTop = y + 6;
       const startPage = page;
-      for (const h of highlights) paragraph(`•  ${h}`, 10, false, 12, contentWidth - 12);
+      for (const h of highlights) paragraph(`•  ${h}`, 11.5, false, 12, contentWidth - 12);
       if (page === startPage) {
         page.drawRectangle({ x: margin - 4, y: y + 2, width: 3, height: boxTop - y - 4, color: palette.gold });
       }
@@ -152,8 +164,8 @@ export async function makeStudioPDF(report: StudioPDFReport) {
     const line = raw.trim();
     if (/^[-*_]{3,}$/.test(line)) continue;
     const heading = /^#{1,6}\s/.test(line) || /^\*\*[^*]+\*\*:?$/.test(line);
-    if (heading) section(line, 13, /^##\s/.test(line));
-    else paragraph(line.replace(/^[-*]\s+/, "• "), 10.5, false, /^[-*]\s+/.test(line) ? 8 : 0);
+    if (heading) section(line, 15, /^##\s/.test(line));
+    else paragraph(line.replace(/^[-*]\s+/, "• "), 12, false, /^[-*]\s+/.test(line) ? 8 : 0);
   }
   page = doc.addPage([width, height]); decorate();
   section("Your calculation record", 15);
@@ -177,12 +189,12 @@ export async function makeStudioPDF(report: StudioPDFReport) {
   function calculation(key: string, value: unknown, depth = 0) {
     if (value === null || value === undefined) return;
     if (Array.isArray(value)) {
-      if (value.every(item => typeof item !== "object")) paragraph(`${label(key)}: ${value.length ? value.join(", ") : "None"}`, 9.5, false, depth * 10);
-      else { paragraph(label(key), 11, true, depth * 10); value.forEach((item, index) => calculation(`Item ${index + 1}`, item, Math.min(depth + 1, 3))); }
+      if (value.every(item => typeof item !== "object")) paragraph(`${label(key)}: ${value.length ? value.join(", ") : "None"}`, 11, false, depth * 10);
+      else { paragraph(label(key), 12.5, true, depth * 10); value.forEach((item, index) => calculation(`Item ${index + 1}`, item, Math.min(depth + 1, 3))); }
     } else if (typeof value === "object") {
-      paragraph(label(key), 11, true, depth * 10);
+      paragraph(label(key), 12.5, true, depth * 10);
       Object.entries(value).forEach(([nested, item]) => calculation(nested, item, Math.min(depth + 1, 3)));
-    } else paragraph(`${label(key)}: ${String(value)}`, 9.5, false, depth * 10);
+    } else paragraph(`${label(key)}: ${String(value)}`, 11, false, depth * 10);
   }
   Object.entries(record).forEach(([key, value]) => {
     if (key === "grid" && value && typeof value === "object") {
@@ -190,7 +202,7 @@ export async function makeStudioPDF(report: StudioPDFReport) {
     } else calculation(key, value);
   });
   section("A note from Noor Ratna", 12);
-  paragraph(REPORT_DISCLAIMER, 9);
+  paragraph(REPORT_DISCLAIMER, 10);
   // Closing invitation: Parina's consultation photo for private sessions.
   page = doc.addPage([width, height]); decorate();
   const lastContentPage = page;
