@@ -84,7 +84,8 @@ export async function makeStudioPDF(report: StudioPDFReport) {
   }
   // Brief summary: key number values and the opening guidance lines, shown before the deep report.
   const label = (key: string) => key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]/g, " ").replace(/^./, char => char.toUpperCase());
-  const keyFacts = Object.entries(record).filter(([, v]) => typeof v === "number" || (typeof v === "string" && v.length <= 40)).slice(0, 6).map(([k, v]) => [label(k), String(v)] as const);
+  const keyFacts = Object.entries(record).flatMap(([k, v]) => typeof v === "number" ? [[label(k), String(v)] as const]
+    : v && typeof v === "object" && !Array.isArray(v) ? Object.entries(v).filter(([, n]) => typeof n === "number").slice(0, 2).map(([n, val]) => [`${label(k)} · ${label(n)}`, String(val)] as const) : []).slice(0, 6);
   const highlights = report.report_text.split("\n").map(l => l.trim()).filter(l => l && !/^#/.test(l) && !/^[-*_]{3,}$/.test(l) && !/^\*\*[^*]+\*\*:?$/.test(l))
     .map(l => l.replace(/^[-*]\s+/, "").replace(/\*\*/g, "")).filter(l => l.length > 30).slice(0, 5)
     .map(l => { const s = l.split(/(?<=[.!?])\s/)[0] ?? l; return s.length > 190 ? `${s.slice(0, 187)}…` : s; });
