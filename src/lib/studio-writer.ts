@@ -1,6 +1,5 @@
 // Built-in report writer: composes professional guidance from deterministic records only.
 // Runs without any external AI service, so reports cost nothing to generate.
-import { REPORT_DISCLAIMER } from "./services";
 import { completeReportSections } from "./studio-report";
 
 type Rec = Record<string, any>;
@@ -78,5 +77,5 @@ export function writeStudioReport(service: string, input: Rec, calculations: Rec
   const parts = blocks(service, input, calculations ?? {});
   const order = service === "all-in-one" ? [...completeReportSections] : Object.keys(parts);
   const body = order.map(title => parts[title] ?? section(title, "This section will be covered in your personal consultation.")).join("\n");
-  return `${body}\n${REPORT_DISCLAIMER}\n`;
+  return `${body}\n`;
 }
