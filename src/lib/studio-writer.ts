@@ -1,6 +1,28 @@
 // Built-in report writer: composes professional guidance from deterministic records only.
 // Runs without any external AI service, so reports cost nothing to generate.
 import { completeReportSections } from "./studio-report";
+import { planetMantras } from "./gem-guidance";
+
+const GEM: Record<string, { slug: string; name: string; local: string; graha: string; day: string; finger: string; metal: string; why: string }> = {
+  Sun: { slug: "ruby-manik", name: "Ruby", local: "Manik", graha: "Surya", day: "Sunday", finger: "ring finger", metal: "gold or copper", why: "strengthens the Sun's qualities of confidence, self-respect and leadership, helping you step forward with purpose" },
+  Moon: { slug: "pearl-moti", name: "Pearl", local: "Moti", graha: "Chandra", day: "Monday", finger: "little finger", metal: "silver", why: "supports the Moon's calm, emotional balance and gentle intuition, helping you respond rather than react" },
+  Mars: { slug: "red-coral-moonga", name: "Red Coral", local: "Moonga", graha: "Mangal", day: "Tuesday", finger: "ring finger", metal: "gold or copper", why: "supports Mars' courage, energy and steady action, helping you turn determination into results" },
+  Mercury: { slug: "emerald-panna", name: "Emerald", local: "Panna", graha: "Budh", day: "Wednesday", finger: "little finger", metal: "gold", why: "supports Mercury's clear thinking, communication and business sense" },
+  Jupiter: { slug: "yellow-sapphire-pukhraj", name: "Yellow Sapphire", local: "Pukhraj", graha: "Guru", day: "Thursday", finger: "index finger", metal: "gold", why: "supports Jupiter's wisdom, growth, generosity and good guidance in life decisions" },
+  Venus: { slug: "diamond-heera", name: "Diamond", local: "Heera", graha: "Shukra", day: "Friday", finger: "middle finger", metal: "platinum or white gold", why: "supports Venus' harmony, beauty, creativity and warmth in relationships" },
+  Saturn: { slug: "blue-sapphire-neelam", name: "Blue Sapphire", local: "Neelam", graha: "Shani", day: "Saturday", finger: "middle finger", metal: "silver or panchdhatu", why: "supports Saturn's patience, discipline and long-term stability; traditionally worn only after a careful trial period" },
+  Rahu: { slug: "hessonite-gomed", name: "Hessonite", local: "Gomed", graha: "Rahu", day: "Saturday", finger: "middle finger", metal: "silver or panchdhatu", why: "supports clarity and grounded ambition under Rahu, helping steady sudden changes" },
+  Ketu: { slug: "cats-eye-lahsuniya", name: "Cat's Eye", local: "Lahsuniya", graha: "Ketu", day: "Tuesday", finger: "middle finger", metal: "silver or panchdhatu", why: "supports Ketu's intuition, focus and spiritual insight" },
+};
+function gemSection(title: string, planet: string, lifePath: number, strengths: string) {
+  const g = GEM[planet]!; const m = planetMantras[g.slug];
+  return section(title,
+    `Suggested gemstone: ${g.name} (${g.local}) for ${g.graha} graha, your Life Path ${lifePath} ruler.`,
+    `Why this gemstone is good for you: your Life Path is ruled by ${planet}, and ${g.name} ${g.why}. It complements your natural ${strengths.split(",").slice(0, 2).join(" and")}.`,
+    `Wearing details:\n${list([`Day: ${g.day}, in the morning (Shukla Paksha is traditionally preferred)`, `Finger: ${g.finger} of the working hand`, `Metal: ${g.metal}`])}`,
+    `Graha ritual for wearing (dharan vidhi):\n${list([`On ${g.day} morning, bathe and sit facing east in a clean, quiet space.`, "Place the ring on a clean cloth and rinse it with raw milk mixed with Ganga jal or clean water.", `Light a diya and incense, offer a flower, and set your intention for ${m?.intention.toLowerCase() ?? "growth"}.`, m ? `Chant the ${g.graha} bija mantra 108 times: ${m.devanagari} (${m.roman}).` : "Chant the graha mantra 108 times.", "Wear the ring with gratitude, and offer a small donation linked to the graha the same day."])}`,
+    `Before buying, Parina confirms suitability with your chart, plus quality, weight, treatment and lab certification.`);
+}
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Rec = any;
@@ -68,7 +90,8 @@ function blocks(service: string, input: Rec, c: Rec) {
   const tarot = c.tarot ?? (c.cards ? c : undefined);
   if (tarot?.cards?.length) out["Tarot reflection"] = section("Tarot reflection", ...tarot.cards.map((card: Rec, i: number) => `**${tarot.spread[i]} — ${card.name}${card.reversed ? " (reversed)" : ""}**: this card speaks of ${tarotMeaning(card.name, card.reversed)}.`), "Together, the cards invite you to act with awareness and trust your next step.");
   else if (service === "all-in-one") out["Tarot reflection"] = section("Tarot reflection", "No tarot cards were drawn for this report. A personal reading can be arranged with Parina.");
-  if (service === "all-in-one") out["Gemstone and devotional guidance"] = section("Gemstone and devotional guidance", lp ? `Your Life Path planet is ${lp.planet}. Its traditional gemstone is discussed in consultation once your chart is reviewed.` : "", `Before choosing any gemstone, confirm:\n${list(["Suitability with your chart", "Quality, weight and treatment", "Lab certification", "Budget and availability"])}`);
+  if (service === "all-in-one") out["Gemstone and devotional guidance"] = lp ? gemSection("Gemstone and devotional guidance", lp.planet, birth.lifePath, lp.strengths) : section("Gemstone and devotional guidance", "Add a birth date to receive a personal gemstone suggestion.");
+  else if (lp) out["Gemstone suggestion"] = gemSection("Gemstone suggestion", lp.planet, birth.lifePath, lp.strengths);
   if (service === "all-in-one") out["Your 30-day action plan"] = section("Your 30-day action plan", list([`Week 1: ${core?.practice ?? "daily intention"} — every morning. Review: did I start the day with clarity?`, "Week 2: one focused hour on your main goal — five days. Review: what progress did I see?", "Week 3: one meaningful conversation — twice. Review: what did I learn about others?", "Week 4: reflect and plan next month — once. Review: what will I continue?"]));
   out["Follow-up with Parina"] = section(service === "all-in-one" ? "Follow-up with Parina" : "Next steps", "For a personal consultation, gemstone selection, Kundli or healing session, connect with Parina Agravval on WhatsApp at +91 99678 35669.");
   return out;
