@@ -2,7 +2,8 @@
 // Runs without any external AI service, so reports cost nothing to generate.
 import { completeReportSections } from "./studio-report";
 
-type Rec = Record<string, any>;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Rec = any;
 const N: Record<number, { title: string; planet: string; strengths: string; watch: string; career: string; love: string; practice: string; colour: string; day: string }> = {
   1: { title: "The Leader", planet: "Sun", strengths: "initiative, confidence, originality and the courage to begin", watch: "impatience and a habit of carrying everything alone", career: "leadership roles, entrepreneurship, administration and independent projects", love: "loyal and protective; benefits from sharing decisions openly", practice: "a short morning gratitude to the rising Sun and one clear daily intention", colour: "gold, orange", day: "Sunday" },
   2: { title: "The Peacemaker", planet: "Moon", strengths: "sensitivity, diplomacy, intuition and caring cooperation", watch: "mood swings and difficulty saying no", career: "counselling, hospitality, design, healing and partnership work", love: "deeply caring; needs reassurance and calm communication", practice: "evening journaling and quiet time near water or moonlight", colour: "white, silver", day: "Monday" },
