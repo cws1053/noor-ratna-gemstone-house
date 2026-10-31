@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { studioCalculations, studioInputSchema } from "@/lib/studio";
 import { makeDossierPDF } from "@/lib/dossier-pdf.server";
 
@@ -18,6 +18,7 @@ describe("vedic dossier", () => {
   });
   it("renders a PDF", async () => {
     const pdf = await makeDossierPDF({ id: "abcdef12-0000-0000-0000-000000000000", client_name: "Saurabh Agarwal", calculations: studioCalculations(input), created_at: "2026-10-30T10:00:00Z" });
+    mkdirSync("/tmp/dossier", { recursive: true });
     writeFileSync("/tmp/dossier/out.pdf", pdf);
     expect(pdf.length).toBeGreaterThan(10000);
   });
