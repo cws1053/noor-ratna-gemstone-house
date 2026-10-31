@@ -1,5 +1,7 @@
 # Noor Ratna upgrade
 
+- [ ] Add a Buy Now option on report detail pages with saved service prices; keep payment disabled until customer report fulfillment is verified.
+
 - [x] Add an all-in-one private consultation report with 15 integrated sections, deterministic numerology and optional source/card inputs, four-week guidance, branded cover/contents/watermarks and calculation appendix. Real administrator generation, saved readback and private PDF download verified; 14 tests passed. Visual QA found overcrowded contents from subheadings; limited contents to major sections and rechecked pages. Automatic astrology/remedies and direct email remain blocked by their existing prerequisites.
 
 - [x] Improve practitioner PDFs with professional layout, Noor Ratna by Parina Agravval watermarks, client details, readable calculations and Lo Shu diagram. Seven tests passed; signed-in administrator saved-report download and email-draft controls verified. Direct sending awaits owned-domain setup.
@@ -61,12 +63,12 @@
 
 ## Pending inputs
 - Service prices: user will configure later; keep unpriced services unavailable for checkout.
-- Razorpay credentials and owned sender domain.
+- Service prices and owned sender domain; Razorpay credentials are securely saved and the account connection is verified.
 - Verified astrology calculation access and validation benchmarks.
 - Legal business/refund details and first administrator account.
 
 ## Blocked paid-service milestone
-- Razorpay credential form was declined; no checkout/payment integration is active.
+- Razorpay account connection is verified; customer checkout, captured-payment verification and signed webhooks are not implemented yet.
 - No owned email domain is configured; email templates/sending cannot be activated.
 - Private practitioner AI interpretations and PDFs are implemented separately; paid-order AI/PDF job recovery remains unavailable and checkout stays disabled until its prerequisites and full workflow are verified.
 - Admin retries/resends and lifetime analytics depend on the paid-report workflow; current overview shows latest 200 records only.
