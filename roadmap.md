@@ -18,6 +18,7 @@
 - [ ] Activate Parina’s admin account and verify saved generation/download end to end — blocked by her account email or signed-in account; no account matched the requester.
 - [ ] Add direct report email sharing — blocked by an owned sender domain (setup offered).
 - [x] Add Vedic Astrology & Gemstone Dossier (computed Kundli, dasha, doshas, numerology, gemstone, Lal Kitab and fixed remedies) in Noor Ratna PDF style; matches the reference sample chart, tests pass. Not yet generated through the signed-in admin page.
+- [x] Shorten the home page: six commonly kept rudraksha varieties and five report groups, with the full 21-mukhi list, formats and note moved to the Rudraksha guide page and the duplicate nine-stone grid removed. 38 tests passed; counts, guide listing and no-overflow verified at 390px and 1280px.
 
 - [x] Restore stationary round banner, put the byline beneath the existing logo, and replace the surname with Agravval throughout. Verified 320/393/649/768/963/1280/1920px, image loading, round proportions, mobile menu, reduced motion and no runtime errors; ten tests passed.
 
