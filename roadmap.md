@@ -1,6 +1,6 @@
 # Noor Ratna upgrade
 
-- [ ] Add a Buy Now option on report detail pages with saved service prices; keep payment disabled until customer report fulfillment is verified.
+- [x] Add a visible Buy Now option and saved prices on report detail pages; corrected the parent page so detail content renders. Browser verified ₹99 for gemstone recommendations, unavailable purchase state and WhatsApp enquiry; 11 tests passed. Payment activation remains blocked by customer fulfillment and payment verification.
 
 - [x] Add an all-in-one private consultation report with 15 integrated sections, deterministic numerology and optional source/card inputs, four-week guidance, branded cover/contents/watermarks and calculation appendix. Real administrator generation, saved readback and private PDF download verified; 14 tests passed. Visual QA found overcrowded contents from subheadings; limited contents to major sections and rechecked pages. Automatic astrology/remedies and direct email remain blocked by their existing prerequisites.
 
