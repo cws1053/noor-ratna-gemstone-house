@@ -20,6 +20,7 @@
 - ParinaBrand provides the shared personal-brand banner through SiteLayout; home and about use source-photo-derived banners without coupling presentation to paid-service processing.
 - Keep the existing public routes and WhatsApp consultation intact; extend the TanStack Start app rather than replacing it.
 - Paid-service definitions and deterministic calculations belong in browser-safe library modules; price settings and purchase records live in Cloud, so unconfigured services cannot be sold.
+- The services parent renders its catalogue only at /services and an Outlet for detail pages; public purchase presentation reads saved catalogue prices but cannot activate fulfillment.
 - Privileged administration uses authenticated server functions with a separate user_roles check; never assign admin from signup metadata or first-signup order.
 - Product images and reports use private Storage; public catalogue media must be served only after checking that the associated product is published, because workspace policy blocks public buckets.
 - Order, report, and email outcomes are separate persisted states; payment and report processing must remain disabled until their real external prerequisites have been verified.
