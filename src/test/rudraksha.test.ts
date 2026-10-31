@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rudraksha, rudrakshaFormats, RUDRAKSHA_NOTE, rudrakshaEnquiry } from "../lib/rudraksha";
+import { rudraksha, rudrakshaFeatured, RUDRAKSHA_FEATURED_MUKHI, rudrakshaFormats, RUDRAKSHA_NOTE, rudrakshaEnquiry } from "../lib/rudraksha";
 
 describe("Rudraksha catalogue", () => {
   it("lists every mukhi variety from one to twenty-one", () => {
