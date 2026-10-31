@@ -17,7 +17,7 @@ export function RudrakshaCatalogue() {
         title="Rudraksha, mukhi by mukhi"
         sub="From a single face to twenty-one — the beads named in devotional tradition, each with the quality it is commonly kept for."
       />
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5">
         {rudraksha.map((r) => (
           <div key={r.mukhi} className={!expanded && !first.includes(r) ? "hidden sm:block" : "min-w-0"}>
             <article className="rudraksha-card group flex h-full flex-col border bg-card p-5">
