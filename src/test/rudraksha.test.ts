@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { rudraksha, rudrakshaFormats, RUDRAKSHA_NOTE, rudrakshaEnquiry } from "../lib/rudraksha";
+import { rudraksha, rudrakshaFeatured, RUDRAKSHA_FEATURED_MUKHI, rudrakshaFormats, RUDRAKSHA_NOTE, rudrakshaEnquiry } from "../lib/rudraksha";
 
 describe("Rudraksha catalogue", () => {
   it("lists every mukhi variety from one to twenty-one", () => {
     expect(rudraksha.map((r) => r.mukhi)).toEqual(Array.from({ length: 21 }, (_, i) => i + 1));
+  });
+
+  it("keeps the home page preview to six commonly kept beads", () => {
+    expect(RUDRAKSHA_FEATURED_MUKHI).toEqual([1, 5, 7, 9, 11, 14]);
+    expect(rudrakshaFeatured.map((r) => r.mukhi)).toEqual([1, 5, 7, 9, 11, 14]);
   });
 
   it("names a traditional deity and a focus for every variety", () => {

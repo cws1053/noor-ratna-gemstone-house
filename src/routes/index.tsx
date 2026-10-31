@@ -4,7 +4,6 @@ import portrait from "@/assets/parina-aura-banner.jpg";
 import healing from "@/assets/parina-healing-aura.jpg";
 import { SiteLayout, SectionTitle } from "@/components/site/SiteLayout";
 import { GemCollection } from "@/components/site/GemCollection";
-import { RudrakshaSection } from "@/components/site/RudrakshaSection";
 import { RudrakshaCatalogue } from "@/components/site/RudrakshaCatalogue";
 import { ReportSection } from "@/components/site/ReportSection";
 import { gems, WHATSAPP, PHONE } from "@/lib/gems";
@@ -71,7 +70,6 @@ function Home() {
         <div className="mt-7 flex flex-wrap justify-center gap-3"><Button asChild variant="outline"><Link to="/guidance">Mantras & wearing guidance</Link></Button><Button asChild variant="ghost"><Link to="/consultation">Help me choose a gemstone</Link></Button></div>
       </section>
 
-      <RudrakshaSection />
 
       <RudrakshaCatalogue />
 
@@ -103,17 +101,6 @@ function Home() {
 
       <GemExplorer />
 
-      <section className="py-20 border-y bg-card/40">
-        <div className="mx-auto max-w-6xl px-5">
-          <SectionTitle eyebrow="The planetary guide" title="Every Planet Has Its Gem" sub="Discover the traditional Navratna associations. Consult Parina before choosing a gemstone for personal guidance." />
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-5">
-            {gems.map((g) => <Link to="/navratna/$slug" params={{ slug: g.slug }} key={g.slug} className="group text-center py-4">
-              <img src={g.image} alt={g.name} width={96} height={96} loading="lazy" className="w-20 h-20 mx-auto rounded-full border border-gold/30 object-cover" />
-              <p className="mt-4 text-primary font-display text-sm">{g.planet.split(" · ")[0]}</p><p className="mt-1 text-sm text-muted-foreground">{g.local}</p>
-            </Link>)}
-          </div>
-        </div>
-      </section>
 
       <section className="bg-maroon text-maroon-foreground py-14">
         <div className="mx-auto max-w-5xl px-5 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
