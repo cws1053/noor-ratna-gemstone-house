@@ -21,7 +21,7 @@ export function RudrakshaCatalogue() {
         {rudraksha.map((r) => (
           <div key={r.mukhi} className={!expanded && !first.includes(r) ? "hidden sm:block" : "min-w-0"}>
             <article className="rudraksha-card group flex h-full flex-col border bg-card p-5">
-              <span className="rudraksha-mukhi-badge font-display text-2xl text-primary" aria-hidden>{r.mukhi}</span>
+              <span className="rudraksha-mukhi-badge font-display text-2xl text-primary" aria-hidden style={{ animationDelay: `${-(r.mukhi % 7) * 0.9}s` }}>{r.mukhi}</span>
               <h3 className="mt-4 text-base text-primary">{r.mukhi} Mukhi Rudraksha</h3>
               <p className="mt-1 text-sm text-gold">{r.deity}</p>
               <p className="mt-3 text-sm text-muted-foreground flex-1">{r.focus}</p>

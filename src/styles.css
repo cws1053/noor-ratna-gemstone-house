@@ -376,3 +376,16 @@
   border: 1px solid var(--color-gold); color: inherit; transition: background .2s;
   &:hover { background: color-mix(in oklab, var(--color-gold) 15%, transparent); }
 }
+
+@keyframes bead-breath {
+  0%, 100% { box-shadow: 0 0 10px var(--aura-gold); border-color: var(--aura-gold); }
+  50% { box-shadow: 0 0 22px var(--aura-gold), 0 0 34px var(--aura-violet); border-color: var(--gold-light); }
+}
+.rudraksha-mukhi-badge {
+  display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 9999px;
+  border: 1px solid var(--aura-gold);
+  background: radial-gradient(circle at 50% 40%, color-mix(in oklab, var(--secondary) 60%, transparent), transparent 72%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rudraksha-mukhi-badge { animation: bead-breath 7s ease-in-out infinite; }
+}
