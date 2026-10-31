@@ -5,6 +5,8 @@ import healing from "@/assets/parina-healing-aura.jpg";
 import { SiteLayout, SectionTitle } from "@/components/site/SiteLayout";
 import { GemCollection } from "@/components/site/GemCollection";
 import { RudrakshaSection } from "@/components/site/RudrakshaSection";
+import { RudrakshaCatalogue } from "@/components/site/RudrakshaCatalogue";
+import { ReportSection } from "@/components/site/ReportSection";
 import { gems, WHATSAPP, PHONE } from "@/lib/gems";
 import { Button } from "@/components/ui/button";
 import tarot from "@/assets/parina-tarot-aura.jpg";
@@ -17,9 +19,9 @@ export const Route = createFileRoute("/")({ staticData: { sitemap: true },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "Noor Ratna by Parina Agravval — Gemstones, Tarot & Healing" },
-      { name: "description", content: "Meet Parina Agravval, the face of Noor Ratna. Explore Navratna gemstones, personal tarot readings and traditional healing sessions." },
+      { name: "description", content: "Meet Parina Agravval, the face of Noor Ratna. Explore Navratna gemstones, all rudraksha mukhi varieties, personal reports, tarot and traditional healing sessions." },
       { property: "og:title", content: "Noor Ratna by Parina Agravval" },
-      { property: "og:description", content: "Gemstones, personal guidance, tarot and traditional healing with Parina Agravval." },
+      { property: "og:description", content: "Gemstones, rudraksha, personal reports, tarot and traditional healing with Parina Agravval." },
     ],
   }),
   component: Home,
@@ -32,7 +34,7 @@ const features = [
   { icon: Sparkles, t: "Tarot & Healing", d: "Book personal tarot readings and traditional healing sessions." },
 ];
 
-const stats = [["9", "Sacred Navratna"], ["Personal", "Consultations"], ["Tarot", "Reflective guidance"]];
+const stats = [["9", "Sacred Navratna"], ["21", "Rudraksha mukhi"], ["Personal", "Reports & consultations"]];
 
 function Home() {
   return (
@@ -41,9 +43,9 @@ function Home() {
         <RotatingGems />
         <div className="reference-hero-content mx-auto max-w-6xl px-5">
           <div className="reference-hero-copy min-w-0">
-            <p className="eyebrow inline-flex border border-gold/40 rounded-full px-4 py-2">Gemstones · Tarot · Traditional healing</p>
+            <p className="eyebrow inline-flex border border-gold/40 rounded-full px-4 py-2">Gemstones · Rudraksha · Reports · Tarot · Healing</p>
             <h1 className="mt-5 text-foreground">Noor Ratna<br /><span className="font-serif italic text-gold-gradient">Gemstones</span> for a<br />brighter life.</h1>
-            <p className="mt-5 text-base text-muted-foreground max-w-lg">Explore the sacred nine gemstones and their traditional planetary associations. Personal guidance, tarot and healing with Parina Agravval.</p>
+            <p className="mt-5 text-base text-muted-foreground max-w-lg">Explore the sacred nine gemstones and their traditional planetary associations. Personal guidance, rudraksha, reports, tarot and healing with Parina Agravval.</p>
             <div className="mt-6 grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex gap-3">
               <Button asChild className="h-12 rounded-full"><Link to="/navratna">Explore Navratna</Link></Button>
               <Button asChild variant="outline" className="h-12 rounded-full text-primary"><a href={WHATSAPP}>Consult Now</a></Button>
@@ -70,6 +72,10 @@ function Home() {
       </section>
 
       <RudrakshaSection />
+
+      <RudrakshaCatalogue />
+
+      <ReportSection />
 
       <section className="bg-secondary py-20">
         <div className="mx-auto max-w-7xl px-5">

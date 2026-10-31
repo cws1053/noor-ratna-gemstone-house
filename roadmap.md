@@ -77,3 +77,5 @@
 - Browser verified sign-in, profile save/readback, non-admin denial, authorized admin product save/public readback, sign-out and mobile menu.
 - Screenshot palette verified after refresh; no horizontal overflow at 390px.
 - [x] Expand all nine gemstone galleries to six illustrative views; add practical gem details, separate Rudraksha and sourced mantra/ritual guidance. Four-gem phone previews expand to all nine; verified at 320/390/768/1280px, gallery-to-guidance flow, actual image loads and WhatsApp contact. Eleven tests passed. Phone contact icons moved below content so they do not cover gallery controls or text.
+
+- [x] Add all twenty-one rudraksha mukhi varieties and a personal-reports section to the home page; badge glow breathing added in global CSS with reduced-motion support. Twenty-one varieties, four phone previews with reveal, six report cards and no overflow verified at 390/1280px; thirty-five tests passed (vedic dossier PDF test now creates its own output folder).
