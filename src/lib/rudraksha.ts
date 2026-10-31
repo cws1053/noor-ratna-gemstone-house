@@ -31,6 +31,11 @@ export const rudraksha: RudrakshaVariety[] = [
   { mukhi: 21, deity: "Kubera", focus: "Wealth and abundance", note: "Rare; asked for in traditional wealth practices." },
 ];
 
+// The six beads most often asked for day to day. The full one-to-twenty-one
+// list stays on the Rudraksha guide page.
+export const RUDRAKSHA_FEATURED_MUKHI = [1, 5, 7, 9, 11, 14];
+export const rudrakshaFeatured = rudraksha.filter((r) => RUDRAKSHA_FEATURED_MUKHI.includes(r.mukhi));
+
 export const rudrakshaFormats = [
   { name: "Single bead pendant", text: "One bead in a thread or metal setting, worn close to the body." },
   { name: "Mala of 108 beads", text: "A full strand for counting mantra repetitions, closed by a guru bead." },
