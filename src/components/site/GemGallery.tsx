@@ -19,7 +19,7 @@ function RealPhotoGallery({ gem, photos, priority }: { gem: Gem; photos: string[
   const move = (d: number) => setI((i + d + photos.length) % photos.length);
   return <div className="min-w-0" aria-label={`${gem.name} photo gallery`}>
     <div className="gem-gallery-stage relative overflow-hidden border rounded-lg">
-      <div className="gem-view-image"><img src={photos[i]} alt={`${gem.name} photo ${i + 1}`} loading={priority ? "eager" : "lazy"} className="h-full w-full object-cover" /></div>
+      <div className="aspect-square bg-card"><img src={photos[i]} alt={`${gem.name} photo ${i + 1}`} loading={priority ? "eager" : "lazy"} className="h-full w-full object-contain" /></div>
       <div className="absolute bottom-3 inset-x-3 flex items-center justify-between gap-2">
         <Button variant="outline" size="icon" onClick={() => move(-1)} aria-label="Previous photo"><ChevronLeft /></Button>
         <span className="gem-gallery-caption text-xs px-3 py-2 rounded-full" aria-live="polite">{gem.name} · {i + 1}/{photos.length}</span>
@@ -27,7 +27,7 @@ function RealPhotoGallery({ gem, photos, priority }: { gem: Gem; photos: string[
       </div>
     </div>
     <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-3" role="group" aria-label="Photos">
-      {photos.map((src, n) => <Button key={src} variant="outline" className="gem-gallery-thumb h-auto p-1 min-w-0" onClick={() => setI(n)} aria-label={`Show photo ${n + 1}`} aria-pressed={i === n}>
+      {photos.map((src, n) => <Button key={src} variant="outline" className="h-auto p-1 min-w-0 overflow-hidden" onClick={() => setI(n)} aria-label={`Show photo ${n + 1}`} aria-pressed={i === n}>
         <img src={src} alt="" loading="lazy" className="aspect-square w-full object-cover" />
       </Button>)}
     </div>
