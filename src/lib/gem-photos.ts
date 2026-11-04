@@ -7,7 +7,7 @@ import r4 from "@/assets/real/ruby-manik-photo-4.webp.asset.json";
 import r5 from "@/assets/real/ruby-manik-photo-5.webp.asset.json";
 import r6 from "@/assets/real/ruby-manik-photo-6.webp.asset.json";
 
-const ORIGIN = "https://noor-ratna-gemstone-house.lovable.app";
+const ORIGIN = "https://noorratna.com";
 const abs = (a: { url: string }) => new URL(a.url, ORIGIN).href;
 
 export const gemRealPhotos: Record<string, string[]> = {
