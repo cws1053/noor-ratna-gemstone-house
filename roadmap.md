@@ -1,5 +1,8 @@
 # Noor Ratna upgrade
 
+- [x] Add permission-approved real media throughout shared gemstone cards, detail pages and explorer: 27 close-up photos and eight product-linked videos; nine Rudraksha varieties have real photos on the home/guide pages. All eight videos played in the browser; phone photo selection, nine Rudraksha photos, no overflow/runtime errors and 16 tests verified. Noor Ratna prices and existing guidance retained; omitted source certificates, generated images and unsupported medical promises.
+- [ ] Complete real-media coverage for diamond and the remaining Rudraksha varieties — requires accurately identified diamond media (source images are labelled moissanite), missing bead photos and any additional service/healing videos. Bulk import of every source asset and verbatim claims was not performed.
+
 - [x] Add a visible Buy Now option and saved prices on report detail pages; corrected the parent page so detail content renders. Browser verified ₹99 for gemstone recommendations, unavailable purchase state and WhatsApp enquiry; 11 tests passed. Payment activation remains blocked by customer fulfillment and payment verification.
 
 - [x] Add an all-in-one private consultation report with 15 integrated sections, deterministic numerology and optional source/card inputs, four-week guidance, branded cover/contents/watermarks and calculation appendix. Real administrator generation, saved readback and private PDF download verified; 14 tests passed. Visual QA found overcrowded contents from subheadings; limited contents to major sections and rechecked pages. Automatic astrology/remedies and direct email remain blocked by their existing prerequisites.

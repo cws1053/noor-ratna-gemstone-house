@@ -12,6 +12,7 @@
 - Gem catalogue and contact numbers live in src/lib/gems.ts; pages read from it so details change in one place.
 - Sitemap URLs derive from required route-level staticData.sitemap decisions; exclude the authenticated subtree and expand public gemstone/service slugs from their complete local catalogues, omitting lastmod without authoritative page timestamps.
 - Alternate-angle and jewellery illustrations are mapped in a browser-safe gem-views module; the shared GemGallery crops each triptych consistently so detail pages and gemstone browsing use the same views without implying stock availability.
+- Approved real photos, product-linked videos and Rudraksha photos are mapped in browser-safe gem-photos; shared cards and galleries consume the same CDN pointers, keeping source imagery separate from stock and certification claims.
 - Shared browser-safe gemstone guidance and physical-property modules supply detail and devotional pages; GemCollection owns the collapsible phone preview so all catalogue entries remain reachable without duplicating selection logic.
 - Interactive gemstone selection and banner arrangements stay in small browser-safe site components using the shared catalogue; global CSS owns sequential illumination and reduced-motion behavior.
 - Referenced Lovable CDN image pointers must resolve against the verified published Lovable origin when used on external hosts; Vercel does not serve the /__l5e asset endpoint.

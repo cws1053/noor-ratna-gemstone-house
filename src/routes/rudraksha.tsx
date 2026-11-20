@@ -6,6 +6,7 @@ import { siteMeta } from "@/lib/site-meta";
 import image from "@/assets/rudraksha-guide.jpg";
 import { rudraksha, rudrakshaFormats, RUDRAKSHA_NOTE, rudrakshaEnquiry } from "@/lib/rudraksha";
 import { ArrowRight } from "lucide-react";
+import { rudrakshaRealPhotos } from "@/lib/gem-photos";
 
 export const Route = createFileRoute("/rudraksha")({ staticData: { sitemap: true },
   head: () => siteMeta("Rudraksha beads & devotional guidance", "Explore all 21 Rudraksha mukhi varieties, their traditional deities, prayer practice, care and choosing questions with Noor Ratna by Parina Agravval."),
@@ -17,6 +18,7 @@ function Rudraksha() {
     <section className="py-14"><h2 className="text-2xl text-primary">All 21 mukhi varieties</h2><p className="mt-3 text-sm text-muted-foreground max-w-3xl">Mukhi means the natural faces or lines marked on a bead. The deities and qualities below follow widely circulated devotional traditions, which differ from one another, and are not claims about any particular bead.</p>
       <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {rudraksha.map((r) => <article key={r.mukhi} className="rudraksha-card flex h-full flex-col border bg-card p-5">
+          {rudrakshaRealPhotos[r.mukhi] && <img src={rudrakshaRealPhotos[r.mukhi]} alt={`${r.mukhi} Mukhi Rudraksha source photograph`} loading="lazy" width={600} height={600} className="w-full aspect-square object-contain rounded-lg mb-4" />}
           <span className="rudraksha-mukhi-badge font-display text-2xl text-primary" aria-hidden style={{ animationDelay: `${-(r.mukhi % 7) * 0.9}s` }}>{r.mukhi}</span>
           <h3 className="mt-4 text-base text-primary">{r.mukhi} Mukhi Rudraksha</h3>
           <p className="mt-1 text-sm text-gold">{r.deity}</p>

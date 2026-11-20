@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { SectionTitle } from "./SiteLayout";
 import { rudrakshaFeatured, rudrakshaEnquiry } from "@/lib/rudraksha";
 import { WHATSAPP } from "@/lib/gems";
+import { rudrakshaRealPhotos } from "@/lib/gem-photos";
 
 export function RudrakshaCatalogue() {
   return (
@@ -16,6 +17,7 @@ export function RudrakshaCatalogue() {
       <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         {rudrakshaFeatured.map((r) => (
           <article key={r.mukhi} className="rudraksha-card group flex h-full flex-col border bg-card p-5">
+            {rudrakshaRealPhotos[r.mukhi] && <img src={rudrakshaRealPhotos[r.mukhi]} alt={`${r.mukhi} Mukhi Rudraksha source photograph`} loading="lazy" width={600} height={600} className="w-full aspect-square object-contain rounded-lg mb-4" />}
             <span className="rudraksha-mukhi-badge font-display text-2xl text-primary" aria-hidden style={{ animationDelay: `${-(r.mukhi % 7) * 0.9}s` }}>{r.mukhi}</span>
             <h3 className="mt-4 text-base text-primary">{r.mukhi} Mukhi Rudraksha</h3>
             <p className="mt-1 text-sm text-gold">{r.deity}</p>

@@ -10,6 +10,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { ParinaBrand } from "./ParinaBrand";
 import { gemViewImages } from "@/lib/gem-views";
+import { gemRealPhotos, gemRealVideos } from "@/lib/gem-photos";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -131,7 +132,7 @@ export function GemCard({ g }: { g: import("@/lib/gems").Gem }) {
       <div className="overflow-hidden aspect-square">
         <img src={g.image} alt={g.name} loading="lazy" width={816} height={816} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
       </div>
-      {gemViewImages[g.slug] && <div className="catalogue-design-strip"><img src={gemViewImages[g.slug]} alt={`${g.name} side angle, ring and pendant design illustrations`} width={1536} height={512} loading="lazy" className="w-full aspect-[3/1] object-cover" /><p className="text-xs text-muted-foreground py-2 text-center">Stone · Ring · Pendant — illustrative designs</p></div>}
+      {gemRealPhotos[g.slug]?.length ? <p className="text-xs text-primary py-2 text-center border-y">Real photos{gemRealVideos[g.slug] ? " · Close-up video" : ""}</p> : gemViewImages[g.slug] && <div className="catalogue-design-strip"><img src={gemViewImages[g.slug]} alt={`${g.name} side angle, ring and pendant design illustrations`} width={1536} height={512} loading="lazy" className="w-full aspect-[3/1] object-cover" /><p className="text-xs text-muted-foreground py-2 text-center">Stone · Ring · Pendant — illustrative designs</p></div>}
       <div className="gem-card-copy p-5 text-center">
         <p className="eyebrow">{g.planet}</p>
         <h3 className="mt-2 text-xl text-primary">{g.name}</h3>

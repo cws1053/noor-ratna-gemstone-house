@@ -7,6 +7,7 @@ import diamond from "@/assets/diamond.jpg";
 import blue from "@/assets/blue-sapphire.jpg";
 import hessonite from "@/assets/hessonite.jpg";
 import catseye from "@/assets/cats-eye.jpg";
+import { gemRealPhotos } from "@/lib/gem-photos";
 
 export type Gem = {
   slug: string; name: string; hindi: string; local: string; planet: string;
@@ -40,6 +41,6 @@ export const gems: Gem[] = [
   { slug: "blue-sapphire-neelam", name: "Blue Sapphire", hindi: "नीलम", local: "Neelam", planet: "Saturn · Shani", tagline: "Deep blue corundum, traditionally associated with patience and responsibility.", price: 12000, image: blue, benefits: ["Patience and discipline", "Responsibility and resilience", "Long-term focus"], day: "Saturday", finger: "Middle finger", metal: "Silver or panchdhatu" },
   { slug: "hessonite-gomed", name: "Hessonite", hindi: "गोमेद", local: "Gomed", planet: "Rahu · North Node", tagline: "Honey-toned garnet, traditionally connected with perspective and discernment.", price: 10000, image: hessonite, benefits: ["Discernment and perspective", "Mindful ambition", "Clarity through change"], day: "Saturday", finger: "Middle finger", metal: "Silver" },
   { slug: "cats-eye-lahsuniya", name: "Cat's Eye", hindi: "लहसुनिया", local: "Lahsuniya", planet: "Ketu · South Node", tagline: "A moving band of light, traditionally connected with reflection and spiritual enquiry.", price: 10000, image: catseye, benefits: ["Inner awareness", "Simplicity and detachment", "Spiritual enquiry"], day: "Tuesday", finger: "Little finger", metal: "Silver" },
-];
+].map((gem) => ({ ...gem, image: gemRealPhotos[gem.slug]?.[0] ?? gem.image }));
 
 export const formatINR = (n: number) => `₹${n.toLocaleString("en-IN")}`;

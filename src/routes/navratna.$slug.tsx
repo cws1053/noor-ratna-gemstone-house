@@ -7,6 +7,7 @@ import { GemGallery } from "@/components/site/GemGallery";
 import { Button } from "@/components/ui/button";
 import { planetMantras } from "@/lib/gem-guidance";
 import { gemProperties } from "@/lib/gem-properties";
+import { gemRealPhotos } from "@/lib/gem-photos";
 
 export const Route = createFileRoute("/navratna/$slug")({ staticData: { sitemap: true },
   loader: ({ params }) => {
@@ -18,7 +19,8 @@ export const Route = createFileRoute("/navratna/$slug")({ staticData: { sitemap:
     const g = loaderData?.gem;
     const title = g ? `${g.name} (${g.local}) Stone — Noor Ratna` : "Gemstone not found — Noor Ratna";
     const desc = g ? `${g.name} for ${g.planet}. ${g.tagline}` : "This gemstone could not be found.";
-    return { meta: [{ property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { title }, { name: "description", content: desc }, { property: "og:title", content: title }, { property: "og:description", content: desc }] };
+    const image = g && gemRealPhotos[g.slug]?.[0];
+    return { meta: [{ property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { title }, { name: "description", content: desc }, { property: "og:title", content: title }, { property: "og:description", content: desc }, ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : [])] };
   },
   notFoundComponent: () => (
     <SiteLayout><div className="py-32 text-center"><h1 className="text-3xl text-primary">Gemstone not found</h1><Link to="/navratna" className="btn-gold mt-6">View collection</Link></div></SiteLayout>
@@ -42,7 +44,7 @@ function GemPage() {
           <p className="font-serif text-2xl text-muted-foreground">{g.hindi} · {g.local}</p>
           <p className="mt-5 font-serif text-xl">{g.tagline}</p>
           <p className="mt-6 text-2xl">From <span className="font-semibold text-primary">{formatINR(g.price)}</span></p>
-          <p className="mt-5 text-sm text-muted-foreground">{GEM_PRICE_NOTE}</p><p className="mt-3 text-xs text-muted-foreground">Illustrative image. Product-specific details and certification are confirmed on enquiry.</p><p className="mt-6 text-sm text-primary">Traditional associations</p><ul className="mt-3 space-y-2">
+          <p className="mt-5 text-sm text-muted-foreground">{GEM_PRICE_NOTE}</p><p className="mt-3 text-xs text-muted-foreground">{gemRealPhotos[g.slug]?.length ? "Real source-catalogue images; exact availability and stone-specific certification are confirmed on enquiry." : "Illustrative image. Product-specific details and certification are confirmed on enquiry."}</p><p className="mt-6 text-sm text-primary">Traditional associations</p><ul className="mt-3 space-y-2">
             {g.benefits.map((b) => <li key={b} className="flex gap-3"><Check className="text-gold shrink-0" size={20} />{b}</li>)}
           </ul>
           <p className="mt-7 text-sm text-muted-foreground">Traditional wearing customs — confirm your preferred practice and fit with Parina.</p>

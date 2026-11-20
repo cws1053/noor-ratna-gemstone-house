@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Gem } from "@/lib/gems";
-import { gemRealPhotos } from "@/lib/gem-photos";
+import { gemRealPhotos, gemRealVideos } from "@/lib/gem-photos";
 import { gemViewImages, gemAngleImages, gemViews, type GemView } from "@/lib/gem-views";
 
 export function GemViewImage({ gem, view, priority = false }: { gem: Gem; view: GemView; priority?: boolean }) {
@@ -16,13 +16,16 @@ export function GemViewImage({ gem, view, priority = false }: { gem: Gem; view: 
 
 function RealPhotoGallery({ gem, photos, priority }: { gem: Gem; photos: string[]; priority: boolean }) {
   const [i, setI] = useState(0);
-  const move = (d: number) => setI((i + d + photos.length) % photos.length);
+  const video = gemRealVideos[gem.slug];
+  const count = photos.length + (video ? 1 : 0);
+  const showingVideo = Boolean(video && i === photos.length);
+  const move = (d: number) => setI((current) => (current + d + count) % count);
   return <div className="min-w-0" aria-label={`${gem.name} photo gallery`}>
     <div className="gem-gallery-stage relative overflow-hidden border rounded-lg">
-      <div className="aspect-square bg-card"><img src={photos[i]} alt={`${gem.name} photo ${i + 1}`} loading={priority ? "eager" : "lazy"} className="h-full w-full object-contain" /></div>
-      <div className="absolute bottom-3 inset-x-3 flex items-center justify-between gap-2">
+      <div className="aspect-square bg-card">{showingVideo && video ? <video key={video.url} src={video.url} poster={video.poster} controls playsInline preload="metadata" aria-label={`${gem.name} close-up video`} className="h-full w-full object-contain" /> : <img src={photos[i]} alt={`${gem.name} real stone close-up ${i + 1}`} loading={priority ? "eager" : "lazy"} className="h-full w-full object-contain" />}</div>
+      <div className={`${showingVideo ? "border-t p-3" : "absolute bottom-3 inset-x-3"} flex items-center justify-between gap-2`}>
         <Button variant="outline" size="icon" onClick={() => move(-1)} aria-label="Previous photo"><ChevronLeft /></Button>
-        <span className="gem-gallery-caption text-xs px-3 py-2 rounded-full" aria-live="polite">{gem.name} · {i + 1}/{photos.length}</span>
+        <span className="gem-gallery-caption text-xs px-3 py-2 rounded-full" aria-live="polite">{showingVideo ? "Close-up video" : gem.name} · {i + 1}/{count}</span>
         <Button variant="outline" size="icon" onClick={() => move(1)} aria-label="Next photo"><ChevronRight /></Button>
       </div>
     </div>
@@ -30,8 +33,10 @@ function RealPhotoGallery({ gem, photos, priority }: { gem: Gem; photos: string[
       {photos.map((src, n) => <Button key={src} variant="outline" className="h-auto p-1 min-w-0 overflow-hidden" onClick={() => setI(n)} aria-label={`Show photo ${n + 1}`} aria-pressed={i === n}>
         <img src={src} alt="" loading="lazy" className="aspect-square w-full object-cover" />
       </Button>)}
+      {video && <Button variant="outline" className="relative h-auto p-1 min-w-0 overflow-hidden" onClick={() => setI(photos.length)} aria-label={`Watch ${gem.name} video`} aria-pressed={showingVideo}><img src={video.poster} alt="" loading="lazy" className="aspect-square w-full object-cover" /><span className="absolute inset-0 grid place-items-center"><Play className="bg-card text-primary rounded-full p-2 h-10 w-10" /></span></Button>}
     </div>
-    <p className="text-xs text-muted-foreground mt-3 leading-relaxed">Photos from the Noor Ratna collection. Ask for current stock, weight and certificate details.</p>
+    <p className="text-xs text-muted-foreground mt-3 leading-relaxed">Real stone photographs and video, shared with permission from our source catalogue. Ask Parina for the exact available stone, weight, treatment details and matching certificate.</p>
+    <details className="mt-4 border-y py-3"><summary className="cursor-pointer text-sm text-primary">Ring &amp; pendant designs</summary><div className="mt-4"><IllustratedGallery gem={gem} /></div></details>
   </div>;
 }
 
