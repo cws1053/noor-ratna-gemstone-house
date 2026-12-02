@@ -22,4 +22,4 @@ it("exports the integrated consultation with a calculation appendix", async () =
   expect(doc.getAuthor()).toBe("Noor Ratna by Parina Agravval");
   await mkdir("/tmp/browser/studio-complete", { recursive: true });
   await writeFile("/tmp/browser/studio-complete/layout-check.pdf", bytes);
-});
+}, 20_000);

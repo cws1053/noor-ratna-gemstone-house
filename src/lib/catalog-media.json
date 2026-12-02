@@ -1,0 +1,558 @@
+{
+  "generatedAt": "2026-12-02T21:23:45.621Z",
+  "note": "One front-facing studio hero per product (full stone in frame). Ring/pendant panels are illustrative setting samples per Navratna.",
+  "byNavratna": {
+    "ruby-manik": {
+      "ringSample": "/catalog/samples/ruby-manik-ring.jpg",
+      "pendantSample": "/catalog/samples/ruby-manik-pendant.jpg"
+    },
+    "pearl-moti": {
+      "ringSample": "/catalog/samples/pearl-moti-ring.jpg",
+      "pendantSample": "/catalog/samples/pearl-moti-pendant.jpg"
+    },
+    "red-coral-moonga": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg"
+    },
+    "emerald-panna": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg"
+    },
+    "yellow-sapphire-pukhraj": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg"
+    },
+    "diamond-heera": {
+      "ringSample": "/catalog/samples/diamond-heera-ring.jpg",
+      "pendantSample": "/catalog/samples/diamond-heera-pendant.jpg"
+    },
+    "blue-sapphire-neelam": {
+      "ringSample": "/catalog/samples/blue-sapphire-neelam-ring.jpg",
+      "pendantSample": "/catalog/samples/blue-sapphire-neelam-pendant.jpg"
+    },
+    "hessonite-gomed": {
+      "ringSample": "/catalog/samples/hessonite-gomed-ring.jpg",
+      "pendantSample": "/catalog/samples/hessonite-gomed-pendant.jpg"
+    },
+    "cats-eye-lahsuniya": {
+      "ringSample": "/catalog/samples/cats-eye-lahsuniya-ring.jpg",
+      "pendantSample": "/catalog/samples/cats-eye-lahsuniya-pendant.jpg"
+    }
+  },
+  "products": {
+    "1-mukhi-natural-rudraksha": {
+      "styledImage": "/catalog/styled/1-mukhi-natural-rudraksha.jpg"
+    },
+    "10-mukhi-natural-rudraksha": {
+      "styledImage": "/catalog/styled/10-mukhi-natural-rudraksha.jpg"
+    },
+    "12-mukhi-rudraksha-original-surya-dev-ka-tej-ashirwad": {
+      "styledImage": "/catalog/styled/12-mukhi-rudraksha-original-surya-dev-ka-tej-ashirwad.jpg"
+    },
+    "3-mukhi-rudraksh-%e0%a4%a4%e0%a5%80%e0%a4%a8-%e0%a4%ae%e0%a5%81%e0%a4%96%e0%a5%80-%e0%a4%b0%e0%a5%81%e0%a4%a6%e0%a5%8d%e0%a4%b0%e0%a4%be%e0%a4%95%e0%a5%8d%e0%a4%b7": {
+      "styledImage": "/catalog/styled/3-mukhi-rudraksh-%e0%a4%a4%e0%a5%80%e0%a4%a8-%e0%a4%ae%e0%a5%81%e0%a4%96%e0%a5%80-%e0%a4%b0%e0%a5%81%e0%a4%a6%e0%a5%8d%e0%a4%b0%e0%a4%be%e0%a4%95%e0%a5%8d%e0%a4%b7.jpg"
+    },
+    "3-mukhi-rudraksha-original-agni-tatva-ka-ashirwad": {
+      "styledImage": "/catalog/styled/3-mukhi-rudraksha-original-agni-tatva-ka-ashirwad.jpg"
+    },
+    "4-mukhi-rudraksha-original-brahma-dev-ka-gyaan-ashirwad": {
+      "styledImage": "/catalog/styled/4-mukhi-rudraksha-original-brahma-dev-ka-gyaan-ashirwad.jpg"
+    },
+    "5-mukhi-natural-rudraksha": {
+      "styledImage": "/catalog/styled/5-mukhi-natural-rudraksha.jpg"
+    },
+    "5-mukhi-rudraksh-%e0%a4%aa%e0%a4%be%e0%a4%81%e0%a4%9a-%e0%a4%ae%e0%a5%81%e0%a4%96%e0%a5%80-%e0%a4%b0%e0%a5%81%e0%a4%a6%e0%a5%8d%e0%a4%b0%e0%a4%be%e0%a4%95%e0%a5%8d%e0%a4%b7": {
+      "styledImage": "/catalog/styled/5-mukhi-rudraksh-%e0%a4%aa%e0%a4%be%e0%a4%81%e0%a4%9a-%e0%a4%ae%e0%a5%81%e0%a4%96%e0%a5%80-%e0%a4%b0%e0%a5%81%e0%a4%a6%e0%a5%8d%e0%a4%b0%e0%a4%be%e0%a4%95%e0%a5%8d%e0%a4%b7.jpg"
+    },
+    "6-mukhi-natural-rudraksha": {
+      "styledImage": "/catalog/styled/6-mukhi-natural-rudraksha.jpg"
+    },
+    "6-mukhi-rudraksh-%e0%a4%9b%e0%a4%83-%e0%a4%ae%e0%a5%81%e0%a4%96%e0%a5%80": {
+      "styledImage": "/catalog/styled/6-mukhi-rudraksh-%e0%a4%9b%e0%a4%83-%e0%a4%ae%e0%a5%81%e0%a4%96%e0%a5%80.jpg"
+    },
+    "7-mukhi-rudraksh-%e0%a4%b8%e0%a4%be%e0%a4%a4-%e0%a4%ae%e0%a5%81%e0%a4%96%e0%a5%80-%e0%a4%b0%e0%a5%81%e0%a4%a6%e0%a5%8d%e0%a4%b0%e0%a4%be%e0%a4%95%e0%a5%8d%e0%a4%b7": {
+      "styledImage": "/catalog/styled/7-mukhi-rudraksh-%e0%a4%b8%e0%a4%be%e0%a4%a4-%e0%a4%ae%e0%a5%81%e0%a4%96%e0%a5%80-%e0%a4%b0%e0%a5%81%e0%a4%a6%e0%a5%8d%e0%a4%b0%e0%a4%be%e0%a4%95%e0%a5%8d%e0%a4%b7.jpg"
+    },
+    "7-mukhi-rudraksha-original-maa-lakshmi-ka-dhan-ashirwad": {
+      "styledImage": "/catalog/styled/7-mukhi-rudraksha-original-maa-lakshmi-ka-dhan-ashirwad.jpg"
+    },
+    "8-mukhi-rudraksha-original-ganesha-ka-vighna-haran-ashirwad": {
+      "styledImage": "/catalog/styled/8-mukhi-rudraksha-original-ganesha-ka-vighna-haran-ashirwad.jpg"
+    },
+    "blue-sapphire-neelam-stone-3-64-carats": {
+      "ringSample": "/catalog/samples/blue-sapphire-neelam-ring.jpg",
+      "pendantSample": "/catalog/samples/blue-sapphire-neelam-pendant.jpg",
+      "styledImage": "/catalog/styled/blue-sapphire-neelam-stone-3-64-carats.jpg"
+    },
+    "blue-sapphire-neelam-stone-3-98-carats": {
+      "ringSample": "/catalog/samples/blue-sapphire-neelam-ring.jpg",
+      "pendantSample": "/catalog/samples/blue-sapphire-neelam-pendant.jpg",
+      "styledImage": "/catalog/styled/blue-sapphire-neelam-stone-3-98-carats.jpg"
+    },
+    "blue-sapphire-neelam-stone-4-15-carats": {
+      "ringSample": "/catalog/samples/blue-sapphire-neelam-ring.jpg",
+      "pendantSample": "/catalog/samples/blue-sapphire-neelam-pendant.jpg",
+      "styledImage": "/catalog/styled/blue-sapphire-neelam-stone-4-15-carats.jpg"
+    },
+    "shani-4-30-carats": {
+      "ringSample": "/catalog/samples/blue-sapphire-neelam-ring.jpg",
+      "pendantSample": "/catalog/samples/blue-sapphire-neelam-pendant.jpg",
+      "styledImage": "/catalog/styled/shani-4-30-carats.jpg"
+    },
+    "cats-eye-lahsuniya-stone-3-82-carats": {
+      "ringSample": "/catalog/samples/cats-eye-lahsuniya-ring.jpg",
+      "pendantSample": "/catalog/samples/cats-eye-lahsuniya-pendant.jpg",
+      "styledImage": "/catalog/styled/cats-eye-lahsuniya-stone-3-82-carats.jpg"
+    },
+    "cats-eye-lahsuniya-stone-4-05-carats": {
+      "ringSample": "/catalog/samples/cats-eye-lahsuniya-ring.jpg",
+      "pendantSample": "/catalog/samples/cats-eye-lahsuniya-pendant.jpg",
+      "styledImage": "/catalog/styled/cats-eye-lahsuniya-stone-4-05-carats.jpg"
+    },
+    "cats-eye-lahsuniya-stone-3-88-carats": {
+      "ringSample": "/catalog/samples/cats-eye-lahsuniya-ring.jpg",
+      "pendantSample": "/catalog/samples/cats-eye-lahsuniya-pendant.jpg",
+      "styledImage": "/catalog/styled/cats-eye-lahsuniya-stone-3-88-carats.jpg"
+    },
+    "cats-eye-lahsuniya-stone-4-14-carats": {
+      "ringSample": "/catalog/samples/cats-eye-lahsuniya-ring.jpg",
+      "pendantSample": "/catalog/samples/cats-eye-lahsuniya-pendant.jpg",
+      "styledImage": "/catalog/styled/cats-eye-lahsuniya-stone-4-14-carats.jpg"
+    },
+    "diamondheera-stone-1-05-carats": {
+      "ringSample": "/catalog/samples/diamond-heera-ring.jpg",
+      "pendantSample": "/catalog/samples/diamond-heera-pendant.jpg",
+      "styledImage": "/catalog/styled/diamondheera-stone-1-05-carats.jpg"
+    },
+    "diamondheera-stone-1-08-carats": {
+      "ringSample": "/catalog/samples/diamond-heera-ring.jpg",
+      "pendantSample": "/catalog/samples/diamond-heera-pendant.jpg",
+      "styledImage": "/catalog/styled/diamondheera-stone-1-08-carats.jpg"
+    },
+    "diamondmoissanite-stone-2-35-carats": {
+      "ringSample": "/catalog/samples/diamond-heera-ring.jpg",
+      "pendantSample": "/catalog/samples/diamond-heera-pendant.jpg",
+      "styledImage": "/catalog/styled/diamondmoissanite-stone-2-35-carats.jpg"
+    },
+    "diamondheera-stone-2-40-carats": {
+      "ringSample": "/catalog/samples/diamond-heera-ring.jpg",
+      "pendantSample": "/catalog/samples/diamond-heera-pendant.jpg",
+      "styledImage": "/catalog/styled/diamondheera-stone-2-40-carats.jpg"
+    },
+    "emerald-panna-stone": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-panna-stone.jpg"
+    },
+    "emerald-panna-stone-2-90-carats": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-panna-stone-2-90-carats.jpg"
+    },
+    "emerald-panna-stone-3-30-carats": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-panna-stone-3-30-carats.jpg"
+    },
+    "emerald-panna-stone-4-17-carats": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-panna-stone-4-17-carats.jpg"
+    },
+    "emerald-panna-stone-4-26-carats": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-panna-stone-4-26-carats.jpg"
+    },
+    "emerald-panna-stone-2-50-carats": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-panna-stone-2-50-carats.jpg"
+    },
+    "emerald-panna-stone-2-60-carats": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-panna-stone-2-60-carats.jpg"
+    },
+    "emerald-panna-stone-2-80-carats": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-panna-stone-2-80-carats.jpg"
+    },
+    "emerald-panna-stone-2-85-carats": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-panna-stone-2-85-carats.jpg"
+    },
+    "emerald-panna-stone-3-12-carats": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-panna-stone-3-12-carats.jpg"
+    },
+    "emerald-panna-stone-3-40-carats": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-panna-stone-3-40-carats.jpg"
+    },
+    "emerald-panna-stone-3-54-carats": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-panna-stone-3-54-carats.jpg"
+    },
+    "emerald-panna-stone-4-09-carats": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-panna-stone-4-09-carats.jpg"
+    },
+    "emerald-panna-stone-4-46-carats": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-panna-stone-4-46-carats.jpg"
+    },
+    "emerald-round-4-carats-4": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-round-4-carats-4.jpg"
+    },
+    "emerald-round-4-carats-3": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-round-4-carats-3.jpg"
+    },
+    "emerald-round-4-carats-2": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-round-4-carats-2.jpg"
+    },
+    "emerald-round-4-carats": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-round-4-carats.jpg"
+    },
+    "emerald-square-4-3-carats": {
+      "ringSample": "/catalog/samples/emerald-panna-ring.jpg",
+      "pendantSample": "/catalog/samples/emerald-panna-pendant.jpg",
+      "styledImage": "/catalog/styled/emerald-square-4-3-carats.jpg"
+    },
+    "hessonite-gomed-stone-3-11-carats": {
+      "ringSample": "/catalog/samples/hessonite-gomed-ring.jpg",
+      "pendantSample": "/catalog/samples/hessonite-gomed-pendant.jpg",
+      "styledImage": "/catalog/styled/hessonite-gomed-stone-3-11-carats.jpg"
+    },
+    "hessonite-gomed-stone-3-28-carats": {
+      "ringSample": "/catalog/samples/hessonite-gomed-ring.jpg",
+      "pendantSample": "/catalog/samples/hessonite-gomed-pendant.jpg",
+      "styledImage": "/catalog/styled/hessonite-gomed-stone-3-28-carats.jpg"
+    },
+    "hessonite-gomed-stone-3-56-carats": {
+      "ringSample": "/catalog/samples/hessonite-gomed-ring.jpg",
+      "pendantSample": "/catalog/samples/hessonite-gomed-pendant.jpg",
+      "styledImage": "/catalog/styled/hessonite-gomed-stone-3-56-carats.jpg"
+    },
+    "hessonite-gomed-stone-3-78-carats": {
+      "ringSample": "/catalog/samples/hessonite-gomed-ring.jpg",
+      "pendantSample": "/catalog/samples/hessonite-gomed-pendant.jpg",
+      "styledImage": "/catalog/styled/hessonite-gomed-stone-3-78-carats.jpg"
+    },
+    "hessonite-gomed-stone-4-25-carats": {
+      "ringSample": "/catalog/samples/hessonite-gomed-ring.jpg",
+      "pendantSample": "/catalog/samples/hessonite-gomed-pendant.jpg",
+      "styledImage": "/catalog/styled/hessonite-gomed-stone-4-25-carats.jpg"
+    },
+    "hessonite-gomed-stone-4-25-carats-copy": {
+      "ringSample": "/catalog/samples/hessonite-gomed-ring.jpg",
+      "pendantSample": "/catalog/samples/hessonite-gomed-pendant.jpg",
+      "styledImage": "/catalog/styled/hessonite-gomed-stone-4-25-carats-copy.jpg"
+    },
+    "mangal-3-01-carats": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/mangal-3-01-carats.jpg"
+    },
+    "mangal-3-01-cart": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/mangal-3-01-cart.jpg"
+    },
+    "mangal-3-02-cart": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/mangal-3-02-cart.jpg"
+    },
+    "mangal-3-19-cart": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/mangal-3-19-cart.jpg"
+    },
+    "mangal-3-29-cart": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/mangal-3-29-cart.jpg"
+    },
+    "mangal-3-38-carats": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/mangal-3-38-carats.jpg"
+    },
+    "mangal-3-41-cart": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/mangal-3-41-cart.jpg"
+    },
+    "mangal-3-86-cart": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/mangal-3-86-cart.jpg"
+    },
+    "mangal-4-32-cart": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/mangal-4-32-cart.jpg"
+    },
+    "mangal-4-48-cart": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/mangal-4-48-cart.jpg"
+    },
+    "mangal-3-85-cart": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/mangal-3-85-cart.jpg"
+    },
+    "manik-3-88-carats": {
+      "ringSample": "/catalog/samples/ruby-manik-ring.jpg",
+      "pendantSample": "/catalog/samples/ruby-manik-pendant.jpg",
+      "styledImage": "/catalog/styled/manik-3-88-carats.jpg"
+    },
+    "moissanite-heerastone-1-01-carats": {
+      "ringSample": "/catalog/samples/diamond-heera-ring.jpg",
+      "pendantSample": "/catalog/samples/diamond-heera-pendant.jpg",
+      "styledImage": "/catalog/styled/moissanite-heerastone-1-01-carats.jpg"
+    },
+    "moissanite-heerastone-1-01-carats-3": {
+      "ringSample": "/catalog/samples/diamond-heera-ring.jpg",
+      "pendantSample": "/catalog/samples/diamond-heera-pendant.jpg",
+      "styledImage": "/catalog/styled/moissanite-heerastone-1-01-carats-3.jpg"
+    },
+    "moissanite-1-01-carats": {
+      "ringSample": "/catalog/samples/diamond-heera-ring.jpg",
+      "pendantSample": "/catalog/samples/diamond-heera-pendant.jpg",
+      "styledImage": "/catalog/styled/moissanite-1-01-carats.jpg"
+    },
+    "moissanite-stone-1-01-carats": {
+      "ringSample": "/catalog/samples/diamond-heera-ring.jpg",
+      "pendantSample": "/catalog/samples/diamond-heera-pendant.jpg",
+      "styledImage": "/catalog/styled/moissanite-stone-1-01-carats.jpg"
+    },
+    "pearl-moti-stone-3-22-carats": {
+      "ringSample": "/catalog/samples/pearl-moti-ring.jpg",
+      "pendantSample": "/catalog/samples/pearl-moti-pendant.jpg",
+      "styledImage": "/catalog/styled/pearl-moti-stone-3-22-carats.jpg"
+    },
+    "pearl-moti-stone-3-36-carats": {
+      "ringSample": "/catalog/samples/pearl-moti-ring.jpg",
+      "pendantSample": "/catalog/samples/pearl-moti-pendant.jpg",
+      "styledImage": "/catalog/styled/pearl-moti-stone-3-36-carats.jpg"
+    },
+    "pearl-moti-stone-4-33-carats": {
+      "ringSample": "/catalog/samples/pearl-moti-ring.jpg",
+      "pendantSample": "/catalog/samples/pearl-moti-pendant.jpg",
+      "styledImage": "/catalog/styled/pearl-moti-stone-4-33-carats.jpg"
+    },
+    "pearl-moti-stone-4-40-carats": {
+      "ringSample": "/catalog/samples/pearl-moti-ring.jpg",
+      "pendantSample": "/catalog/samples/pearl-moti-pendant.jpg",
+      "styledImage": "/catalog/styled/pearl-moti-stone-4-40-carats.jpg"
+    },
+    "pearl-moti-stone-3-38-carats": {
+      "ringSample": "/catalog/samples/pearl-moti-ring.jpg",
+      "pendantSample": "/catalog/samples/pearl-moti-pendant.jpg",
+      "styledImage": "/catalog/styled/pearl-moti-stone-3-38-carats.jpg"
+    },
+    "pukhraj-3-71-carats": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/pukhraj-3-71-carats.jpg"
+    },
+    "pukhraj-7-42-carats": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/pukhraj-7-42-carats.jpg"
+    },
+    "pukhraj-3-76-carats": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/pukhraj-3-76-carats.jpg"
+    },
+    "pukhraj-3-90-carats": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/pukhraj-3-90-carats.jpg"
+    },
+    "pukhraj-3-92-cart-2": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/pukhraj-3-92-cart-2.jpg"
+    },
+    "pukhraj-3-92-cart": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/pukhraj-3-92-cart.jpg"
+    },
+    "pukhraj-3-92-ct": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/pukhraj-3-92-ct.jpg"
+    },
+    "pukhraj-4-00-carats-2": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/pukhraj-4-00-carats-2.jpg"
+    },
+    "pukhraj-4-00-carats": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/pukhraj-4-00-carats.jpg"
+    },
+    "pukhraj-4-11-carats": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/pukhraj-4-11-carats.jpg"
+    },
+    "red-coral-moonga-stone-3-19-carats": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/red-coral-moonga-stone-3-19-carats.jpg"
+    },
+    "red-coral-moonga-stone-3-29-carats": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/red-coral-moonga-stone-3-29-carats.jpg"
+    },
+    "red-coral-moonga-stone-3-38-carats": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/red-coral-moonga-stone-3-38-carats.jpg"
+    },
+    "red-coral-moonga-stone-3-85-carats": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/red-coral-moonga-stone-3-85-carats.jpg"
+    },
+    "red-coral-moonga-stone-3-86-carats": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/red-coral-moonga-stone-3-86-carats.jpg"
+    },
+    "red-coral-moonga-stone-4-32-carats": {
+      "ringSample": "/catalog/samples/red-coral-moonga-ring.jpg",
+      "pendantSample": "/catalog/samples/red-coral-moonga-pendant.jpg",
+      "styledImage": "/catalog/styled/red-coral-moonga-stone-4-32-carats.jpg"
+    },
+    "manik-3-30-carats": {
+      "ringSample": "/catalog/samples/ruby-manik-ring.jpg",
+      "pendantSample": "/catalog/samples/ruby-manik-pendant.jpg",
+      "styledImage": "/catalog/styled/manik-3-30-carats.jpg"
+    },
+    "ruby-manik-stone-3-46-carats": {
+      "ringSample": "/catalog/samples/ruby-manik-ring.jpg",
+      "pendantSample": "/catalog/samples/ruby-manik-pendant.jpg",
+      "styledImage": "/catalog/styled/ruby-manik-stone-3-46-carats.jpg"
+    },
+    "ruby-manik-stone-3-59-carats": {
+      "ringSample": "/catalog/samples/ruby-manik-ring.jpg",
+      "pendantSample": "/catalog/samples/ruby-manik-pendant.jpg",
+      "styledImage": "/catalog/styled/ruby-manik-stone-3-59-carats.jpg"
+    },
+    "ruby-manik-stone-3-74-carats": {
+      "ringSample": "/catalog/samples/ruby-manik-ring.jpg",
+      "pendantSample": "/catalog/samples/ruby-manik-pendant.jpg",
+      "styledImage": "/catalog/styled/ruby-manik-stone-3-74-carats.jpg"
+    },
+    "ruby-manik-stone-3-72-carats": {
+      "ringSample": "/catalog/samples/ruby-manik-ring.jpg",
+      "pendantSample": "/catalog/samples/ruby-manik-pendant.jpg",
+      "styledImage": "/catalog/styled/ruby-manik-stone-3-72-carats.jpg"
+    },
+    "ruby-manik-stone-4-52-carats-2": {
+      "ringSample": "/catalog/samples/ruby-manik-ring.jpg",
+      "pendantSample": "/catalog/samples/ruby-manik-pendant.jpg",
+      "styledImage": "/catalog/styled/ruby-manik-stone-4-52-carats-2.jpg"
+    },
+    "ruby-manik-stone-4-52-carats": {
+      "ringSample": "/catalog/samples/ruby-manik-ring.jpg",
+      "pendantSample": "/catalog/samples/ruby-manik-pendant.jpg",
+      "styledImage": "/catalog/styled/ruby-manik-stone-4-52-carats.jpg"
+    },
+    "manik-3-88-carats-2": {
+      "ringSample": "/catalog/samples/ruby-manik-ring.jpg",
+      "pendantSample": "/catalog/samples/ruby-manik-pendant.jpg",
+      "styledImage": "/catalog/styled/manik-3-88-carats-2.jpg"
+    },
+    "shani-3-42-carats": {
+      "ringSample": "/catalog/samples/blue-sapphire-neelam-ring.jpg",
+      "pendantSample": "/catalog/samples/blue-sapphire-neelam-pendant.jpg",
+      "styledImage": "/catalog/styled/shani-3-42-carats.jpg"
+    },
+    "shani-3-57-carats": {
+      "ringSample": "/catalog/samples/blue-sapphire-neelam-ring.jpg",
+      "pendantSample": "/catalog/samples/blue-sapphire-neelam-pendant.jpg",
+      "styledImage": "/catalog/styled/shani-3-57-carats.jpg"
+    },
+    "shani-3-61-carats": {
+      "ringSample": "/catalog/samples/blue-sapphire-neelam-ring.jpg",
+      "pendantSample": "/catalog/samples/blue-sapphire-neelam-pendant.jpg",
+      "styledImage": "/catalog/styled/shani-3-61-carats.jpg"
+    },
+    "shani-3-94-carats": {
+      "ringSample": "/catalog/samples/blue-sapphire-neelam-ring.jpg",
+      "pendantSample": "/catalog/samples/blue-sapphire-neelam-pendant.jpg",
+      "styledImage": "/catalog/styled/shani-3-94-carats.jpg"
+    },
+    "shani-4-04-carats": {
+      "ringSample": "/catalog/samples/blue-sapphire-neelam-ring.jpg",
+      "pendantSample": "/catalog/samples/blue-sapphire-neelam-pendant.jpg",
+      "styledImage": "/catalog/styled/shani-4-04-carats.jpg"
+    },
+    "shani-4-09-carats": {
+      "ringSample": "/catalog/samples/blue-sapphire-neelam-ring.jpg",
+      "pendantSample": "/catalog/samples/blue-sapphire-neelam-pendant.jpg",
+      "styledImage": "/catalog/styled/shani-4-09-carats.jpg"
+    },
+    "shani-4-51-carats": {
+      "ringSample": "/catalog/samples/blue-sapphire-neelam-ring.jpg",
+      "pendantSample": "/catalog/samples/blue-sapphire-neelam-pendant.jpg",
+      "styledImage": "/catalog/styled/shani-4-51-carats.jpg"
+    },
+    "pukhraj-3-74-cart": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/pukhraj-3-74-cart.jpg"
+    },
+    "yellow-sapphire-pukhraj-stone-3": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/yellow-sapphire-pukhraj-stone-3.jpg"
+    },
+    "yellow-sapphire-pukhraj-stone-2": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/yellow-sapphire-pukhraj-stone-2.jpg"
+    },
+    "yellow-sapphire-pukhraj-stone": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/yellow-sapphire-pukhraj-stone.jpg"
+    },
+    "yellow-sapphire-pukhraj-stone-4-44-carats": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/yellow-sapphire-pukhraj-stone-4-44-carats.jpg"
+    },
+    "yellow-sapphire-pukhraj-stone-4-12-cart": {
+      "ringSample": "/catalog/samples/yellow-sapphire-pukhraj-ring.jpg",
+      "pendantSample": "/catalog/samples/yellow-sapphire-pukhraj-pendant.jpg",
+      "styledImage": "/catalog/styled/yellow-sapphire-pukhraj-stone-4-12-cart.jpg"
+    }
+  }
+}

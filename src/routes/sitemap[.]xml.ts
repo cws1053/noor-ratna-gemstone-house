@@ -34,6 +34,12 @@ export const Route = createFileRoute("/sitemap.xml")({
             if (path) entries.push({ path });
           }
         }
+        const { legacyProductIds } = await import("@/lib/legacy-shop");
+        for (const id of legacyProductIds()) {
+          const location = router.buildLocation({ to: "/product/$id", params: { id }, search: () => ({}), hash: "" });
+          const path = sitemapPathForLocation(router, location, "/product/$id");
+          if (path) entries.push({ path });
+        }
         if (entries.length === 0) {
           return new Response(
             'No pages are included in this sitemap. Check route decisions and ancestor exclusions. Setting "exclude-subtree" on the root excludes the entire site.',

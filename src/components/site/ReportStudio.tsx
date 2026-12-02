@@ -5,15 +5,18 @@ import { Download, FileText, Sparkles, Square, Mail, RefreshCw } from "lucide-re
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { getStudio, prepareStudioReport, studioPDF, resumeStudioAI } from "@/lib/studio.functions";
-import { studioInputSchema, studioServices, tarotDeck, loShuLayout } from "@/lib/studio";
+import { studioInputSchema, studioServices, loShuLayout } from "@/lib/studio";
 import { REPORT_DISCLAIMER } from "@/lib/services";
 import { studioEmailDraft } from "@/lib/studio-email";
+import { TarotSpreadPicker } from "@/components/site/TarotSpreadPicker";
+import type { TarotCardPick } from "@/lib/tarot";
 
 export const studioOptions = queryOptions({ queryKey: ["report-studio"], queryFn: () => getStudio() });
 export function ReportStudio() {
   const { data } = useSuspenseQuery(studioOptions);
   const prepare = useServerFn(prepareStudioReport); const pdf = useServerFn(studioPDF); const resume = useServerFn(resumeStudioAI); const query = useQueryClient();
-  const [service, setService] = useState("all-in-one"); const [includeTarot, setIncludeTarot] = useState(false); const [busy, setBusy] = useState(false); const [message, setMessage] = useState(""); const [text, setText] = useState("");
+  const [service, setService] = useState("all-in-one"); const [includeTarot, setIncludeTarot] = useState(false); const [tarotCards, setTarotCards] = useState<TarotCardPick[]>([]); const [clientName, setClientName] = useState(""); const [busy, setBusy] = useState(false); const [message, setMessage] = useState(""); const [text, setText] = useState("");
+  const chartServices = ["vedic-dossier", "astrology", "gemstone", "lal-kitab"];
   const [activeId, setActiveId] = useState(""); const [file, setFile] = useState<{ url: string; filename: string } | null>(null);
   const [emailOpen, setEmailOpen] = useState(false);
   const [recipient, setRecipient] = useState("");
@@ -26,7 +29,8 @@ export function ReportStudio() {
     event.preventDefault(); setBusy(true); setMessage(""); setText(""); setFile(null);
     const form = new FormData(event.currentTarget);
     try {
-      const input = studioInputSchema.parse({ service, clientName: form.get("clientName"), birthDate: form.get("birthDate") || "", mobile: form.get("mobile") || "", question: form.get("question") || "", candidates: String(form.get("candidates") || "").split("\n").map(name => name.trim()).filter(Boolean), chartText: form.get("chartText") || "", gender: form.get("gender") || "male", birthTime: form.get("birthTime") || "", birthPlace: form.get("birthPlace") || "", lat: form.get("lat") ? Number(form.get("lat")) : undefined, lon: form.get("lon") ? Number(form.get("lon")) : undefined, tz: form.get("tz") ? Number(form.get("tz")) : 5.5, cards: service === "tarot" || (service === "all-in-one" && includeTarot) ? [0, 1, 2].map(i => ({ name: String(form.get(`card${i}`)), reversed: form.get(`reversed${i}`) === "on" })) : [], consent: form.get("consent") === "on" });
+      const tarotActive = service === "tarot" || (service === "all-in-one" && includeTarot);
+      const input = studioInputSchema.parse({ service, clientName: form.get("clientName"), birthDate: form.get("birthDate") || "", mobile: form.get("mobile") || "", question: form.get("question") || "", candidates: String(form.get("candidates") || "").split("\n").map(name => name.trim()).filter(Boolean), chartText: form.get("chartText") || "", gender: form.get("gender") || "male", birthTime: form.get("birthTime") || "", birthPlace: form.get("birthPlace") || "", lat: form.get("lat") ? Number(form.get("lat")) : undefined, lon: form.get("lon") ? Number(form.get("lon")) : undefined, tz: form.get("tz") ? Number(form.get("tz")) : 5.5, cards: tarotActive ? tarotCards : [], includeTarot: service === "all-in-one" && includeTarot, consent: form.get("consent") === "on" });
       const draft = await prepare({ data: input }); setActiveId(draft.id);
       const session = await supabase.auth.getSession();
       if (!session.data.session) throw new Error("Please sign in again.");
@@ -61,26 +65,27 @@ export function ReportStudio() {
     <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-10 mt-7">
       <form className="space-y-5 min-w-0" onSubmit={generate}>
         <label className="block text-sm">Report type<select className="form-field" value={service} onChange={e => setService(e.target.value)} disabled={busy}>{studioServices.map(item => <option key={item.slug} value={item.slug}>{item.name}</option>)}</select></label>
-        <label className="block text-sm">Client name<input name="clientName" className="form-field" required maxLength={120}/></label>
-        {!["tarot", "chart-interpretation", "name-numerology", "mobile-numerology"].includes(service) && <label className="block text-sm">Birth date<input type="date" name="birthDate" className="form-field" required/></label>}
-        {service === "vedic-dossier" && <div className="grid gap-3 sm:grid-cols-2">
-          <label className="block text-sm">Birth time<input type="time" name="birthTime" className="form-field" required/></label>
+        <label className="block text-sm">Client name<input name="clientName" className="form-field" required maxLength={120} value={clientName} onChange={e => setClientName(e.target.value)}/></label>
+        {!["tarot", "chart-interpretation", "name-numerology", "mobile-numerology"].includes(service) && <label className="block text-sm">Birth date<input type="date" name="birthDate" className="form-field" required={!chartServices.includes(service) || service !== "gemstone"}/></label>}
+        {chartServices.includes(service) && <div className="grid gap-3 sm:grid-cols-2">
+          <label className="block text-sm">Birth time{service !== "gemstone" && " · required for chart"}<input type="time" name="birthTime" className="form-field" required={service !== "gemstone"}/></label>
           <label className="block text-sm">Gender<select name="gender" className="form-field"><option value="male">Male</option><option value="female">Female</option></select></label>
-          <label className="block text-sm sm:col-span-2">Birth place (city)<input name="birthPlace" placeholder="Surat, Gujarat" className="form-field" required/></label>
+          <label className="block text-sm sm:col-span-2">Birth place (city)<input name="birthPlace" placeholder="Surat, Gujarat" className="form-field"/></label>
           <label className="block text-sm">Latitude (optional)<input name="lat" inputMode="decimal" placeholder="21.1702" className="form-field"/></label>
           <label className="block text-sm">Longitude (optional)<input name="lon" inputMode="decimal" placeholder="72.8311" className="form-field"/></label>
           <label className="block text-sm">Time zone (hours from GMT)<input name="tz" inputMode="decimal" defaultValue="5.5" className="form-field"/></label>
+          {service === "gemstone" && <p className="text-xs text-muted-foreground sm:col-span-2">Add birth time and place for a chart-based stone; birth date alone gives a life-path gemstone suggestion.</p>}
         </div>}
         {!["tarot", "chart-interpretation", "name-numerology", "lo-shu"].includes(service) && <label className="block text-sm">Mobile number · 10 digits<input name="mobile" type="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength={10} required={service === "mobile-numerology"} className="form-field"/></label>}
         {["name-change", "all-in-one"].includes(service) && <label className="block text-sm">Preferred name spellings · one per line{service === "all-in-one" ? " · optional" : ""}<textarea name="candidates" className="form-field" rows={4} required={service === "name-change"} maxLength={1500}/></label>}
         {["chart-interpretation", "all-in-one"].includes(service) && <label className="block text-sm">Existing chart details and calculation source{service === "all-in-one" ? " · optional" : ""}<textarea name="chartText" className="form-field" rows={6} required={service === "chart-interpretation"} minLength={80} maxLength={18000}/><span className="text-xs text-muted-foreground">Practitioner supplied; not independently verified.</span></label>}
-        {service === "all-in-one" && <label className="flex items-center gap-3 text-sm"><input type="checkbox" checked={includeTarot} onChange={event => setIncludeTarot(event.target.checked)} disabled={busy}/>Include selected tarot cards</label>}
-        {(service === "tarot" || (service === "all-in-one" && includeTarot)) && <div className="space-y-4">{["Situation", "Consideration", "Next step"].map((position, index) => <div key={position}><label className="block text-sm">{position}<select name={`card${index}`} className="form-field" defaultValue={tarotDeck[index]}>{tarotDeck.map(card => <option key={card}>{card}</option>)}</select></label><label className="flex gap-2 items-center mt-2 text-xs"><input type="checkbox" name={`reversed${index}`}/>Reversed</label></div>)}</div>}
+        {service === "all-in-one" && <label className="flex items-center gap-3 text-sm"><input type="checkbox" checked={includeTarot} onChange={event => { setIncludeTarot(event.target.checked); if (!event.target.checked) setTarotCards([]); }} disabled={busy}/>Include universal six-card tarot spread</label>}
+        {(service === "tarot" || (service === "all-in-one" && includeTarot)) && <TarotSpreadPicker value={tarotCards} onChange={setTarotCards} clientSeed={`${clientName}|${service}`} disabled={busy}/>}
         <label className="block text-sm">Consultation question<textarea name="question" className="form-field" rows={3} maxLength={3000}/></label>
         <label className="flex items-start gap-3 text-sm"><input type="checkbox" name="consent" required className="mt-1"/><span>The client has agreed to the use of these details for the report.</span></label>
         <div className="flex gap-3 flex-wrap"><Button disabled={busy || Boolean(data.access?.paused)} type="submit"><Sparkles/>{busy ? "Preparing…" : "Generate detailed report"}</Button>{busy && controller.current && <Button type="button" variant="outline" onClick={() => controller.current?.abort()}><Square/>Stop</Button>}</div>
         <p className="text-xs text-muted-foreground">Reports are written by the built-in engine — no credits used.</p>
-        <div className="border-y py-4 text-sm text-muted-foreground"><p className="text-primary">Kundli & Lal Kitab · Awaiting verified calculation access</p><p className="mt-2">Automatic chart calculation, divisional charts, dashas and reviewed remedies are not active.</p></div>
+        <div className="border-y py-4 text-sm text-muted-foreground"><p className="text-primary">Vedic chart reports</p><p className="mt-2">Complete astrology, Lal Kitab and chart-based gemstone reports use the Lahiri sidereal engine when birth time and place are provided.</p></div>
       </form>
       <div className="min-w-0"><div className="flex flex-wrap gap-3 items-center justify-between border-b pb-4"><h3 className="text-xl text-primary">Report preview</h3><div className="flex flex-wrap gap-2">{selected?.status === "ready" && <Button variant="outline" disabled={busy} onClick={preparePDF}><FileText/>Prepare PDF</Button>}{file && <Button asChild><a href={file.url} download={file.filename}><Download/>Download PDF</a></Button>}<Button variant="outline" disabled={busy || selected?.status !== "ready"} aria-expanded={emailOpen} onClick={() => setEmailOpen(open => !open)}><Mail/>Share by email</Button></div></div>
         {emailOpen && selected?.status === "ready" && <form className="border-b py-5 space-y-3" onSubmit={event => {

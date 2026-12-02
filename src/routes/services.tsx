@@ -1,14 +1,14 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Sparkles, ArrowUpRight, Gem, Compass, Hash, Layers } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { services, REPORT_DISCLAIMER } from "@/lib/services";
 import { siteMeta } from "@/lib/site-meta";
-import { getCatalogue } from "@/lib/shop.functions";
+import { catalogueOptions } from "@/lib/catalogue-query";
 import tarot from "@/assets/tarot.jpg";
-export const catalogueOptions = queryOptions({ queryKey: ["catalogue"], queryFn: () => getCatalogue() });
+export { catalogueOptions };
 export const Route = createFileRoute("/services")({ staticData: { sitemap: true }, head: () => siteMeta("Personal reports", "Explore gemstone, astrology, Lal Kitab, numerology and tarot reports by Noor Ratna."), loader: ({ context }) => context.queryClient.ensureQueryData(catalogueOptions), component: Services });
 function Services() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });

@@ -14,6 +14,117 @@ export type Database = {
   }
   public: {
     Tables: {
+      gem_leads: {
+        Row: {
+          birth_place: string | null
+          birth_time: string | null
+          chat: Json | null
+          concern: string | null
+          created_at: string
+          dob: string | null
+          gender: string | null
+          id: string
+          name: string | null
+          phone: string
+          recommendation: Json | null
+        }
+        Insert: {
+          birth_place?: string | null
+          birth_time?: string | null
+          chat?: Json | null
+          concern?: string | null
+          created_at?: string
+          dob?: string | null
+          gender?: string | null
+          id?: string
+          name?: string | null
+          phone: string
+          recommendation?: Json | null
+        }
+        Update: {
+          birth_place?: string | null
+          birth_time?: string | null
+          chat?: Json | null
+          concern?: string | null
+          created_at?: string
+          dob?: string | null
+          gender?: string | null
+          id?: string
+          name?: string | null
+          phone?: string
+          recommendation?: Json | null
+        }
+        Relationships: []
+      }
+      kundli_orders: {
+        Row: {
+          amount: number
+          birth_place: string | null
+          birth_time: string | null
+          channel: string
+          created_at: string
+          dob: string
+          email: string | null
+          full_name: string
+          gender: string | null
+          id: string
+          operator_name: string | null
+          order_no: string
+          payment_mode: string | null
+          payment_status: string
+          phone: string
+          razorpay_order_id: string | null
+          razorpay_payment_id: string | null
+          report: Json | null
+          store_id: string | null
+          tier: string
+        }
+        Insert: {
+          amount: number
+          birth_place?: string | null
+          birth_time?: string | null
+          channel?: string
+          created_at?: string
+          dob: string
+          email?: string | null
+          full_name: string
+          gender?: string | null
+          id?: string
+          operator_name?: string | null
+          order_no: string
+          payment_mode?: string | null
+          payment_status?: string
+          phone: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          report?: Json | null
+          store_id?: string | null
+          tier: string
+        }
+        Update: {
+          amount?: number
+          birth_place?: string | null
+          birth_time?: string | null
+          channel?: string
+          created_at?: string
+          dob?: string
+          email?: string | null
+          full_name?: string
+          gender?: string | null
+          id?: string
+          operator_name?: string | null
+          order_no?: string
+          payment_mode?: string | null
+          payment_status?: string
+          phone?: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          report?: Json | null
+          store_id?: string | null
+          tier?: string
+        }
+        Relationships: []
+      }
       orders: {
         Row: {
           amount_paise: number

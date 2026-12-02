@@ -21,10 +21,10 @@ describe("private report calculations", () => {
     expect(tarotDeck.length).toBe(78);
     expect(new Set(tarotDeck).size).toBe(78);
     const input = studioInputSchema.parse({ service: "tarot", clientName: "Client", consent: true, cards: Array.from({ length: 3 }, () => ({ name: "The Sun", reversed: false })) });
-    expect(() => studioCalculations(input)).toThrow("three different");
+    expect(() => studioCalculations(input)).toThrow("six tarot cards");
   });
-  it("rejects automatic Kundli or Lal Kitab without validated calculation access", () => {
+  it("accepts individual astrology report types", () => {
+    expect(studioInputSchema.safeParse({ service: "lal-kitab", clientName: "Client", birthDate: "1990-01-01", birthTime: "10:00", birthPlace: "Surat", lat: 21.17, lon: 72.83, consent: true }).success).toBe(true);
     expect(studioInputSchema.safeParse({ service: "kundli", clientName: "Client", consent: true }).success).toBe(false);
-    expect(studioInputSchema.safeParse({ service: "lal-kitab", clientName: "Client", consent: true }).success).toBe(false);
   });
 });

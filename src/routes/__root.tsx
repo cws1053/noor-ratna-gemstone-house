@@ -13,6 +13,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CustomerSession } from "@/components/site/CustomerSession";
+import { CartProvider } from "@/lib/cart";
+import { GemAdvisor } from "@/components/gem-advisor";
 
 function NotFoundComponent() {
   return (
@@ -128,7 +130,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <CustomerSession><Outlet /></CustomerSession>
+      <CustomerSession>
+        <CartProvider>
+          <Outlet />
+          <GemAdvisor />
+        </CartProvider>
+      </CustomerSession>
     </QueryClientProvider>
   );
 }

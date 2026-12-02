@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { Menu, X, Phone, MessageCircle } from "lucide-react";
+import { Menu, X, Phone, MessageCircle, ShoppingBag } from "lucide-react";
+import { useCart } from "@/lib/cart";
 import logo from "@/assets/noor-ratna-logo.png";
 import { PHONE, PHONE_DISPLAY, WHATSAPP } from "@/lib/gems";
 import { Button } from "@/components/ui/button";
@@ -15,9 +16,11 @@ import { gemRealPhotos, gemRealVideos } from "@/lib/gem-photos";
 const nav = [
   { to: "/", label: "Home" },
   { to: "/navratna", label: "Navratna" },
+  { to: "/shop", label: "Shop" },
   { to: "/rudraksha", label: "Rudraksha" },
   { to: "/guidance", label: "Guidance" },
   { to: "/services", label: "Reports" },
+  { to: "/kundli-report", label: "Kundli" },
   { to: "/store", label: "Store" },
   { to: "/healing", label: "Healing" },
   { to: "/consultation", label: "Consultation" },
@@ -25,7 +28,25 @@ const nav = [
   { to: "/contact", label: "Contact" },
 ] as const;
 
-export function SiteLayout({ children }: { children: ReactNode }) {
+function CartNavLink({ className }: { className?: string }) {
+  const { count } = useCart();
+  return (
+    <Link
+      to="/cart"
+      className={className ?? "relative grid place-items-center rounded-full border h-10 w-10 text-primary hover:border-gold"}
+      aria-label={count > 0 ? `Cart, ${count} items` : "Cart"}
+    >
+      <ShoppingBag size={18} />
+      {count > 0 && (
+        <span className="absolute -right-1 -top-1 min-w-[18px] rounded-full bg-gold px-1 text-[10px] font-semibold text-primary leading-[18px] text-center">
+          {count > 99 ? "99+" : count}
+        </span>
+      )}
+    </Link>
+  );
+}
+
+export function SiteLayout({ children, showParinaBrand = true }: { children: ReactNode; showParinaBrand?: boolean }) {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const { user, loading } = useCustomerSession();
@@ -59,13 +80,18 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <nav className="hidden xl:flex gap-3">
             {nav.map((n) => (
               <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
-                className="text-xs tracking-[0.15em] uppercase text-foreground/80 hover:text-primary"
+                className="text-sm font-medium tracking-tight text-foreground/75 hover:text-primary"
                 activeProps={{ className: "text-primary font-medium" }}>
                 {n.label}
               </Link>
             ))}
           </nav>
-          <div className="hidden xl:flex gap-2 items-center"><Button asChild variant="outline" className="rounded-full"><Link to={user ? "/account" : "/auth"}>{loading ? "Account" : user ? "My account" : "Sign in"}</Link></Button><Button asChild variant="outline" className="rounded-full"><a href={WHATSAPP}>Chat</a></Button>{user && <Button variant="ghost" onClick={signOut}>Sign out</Button>}</div>
+          <div className="hidden xl:flex gap-2 items-center">
+            <CartNavLink />
+            <Button asChild variant="outline" className="rounded-full"><Link to={user ? "/account" : "/auth"}>{loading ? "Account" : user ? "My account" : "Sign in"}</Link></Button>
+            <Button asChild variant="outline" className="rounded-full"><a href={WHATSAPP}>Chat</a></Button>
+            {user && <Button variant="ghost" onClick={signOut}>Sign out</Button>}
+          </div>
           <Button variant="ghost" size="icon" className="xl:hidden shrink-0" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Menu"} aria-controls="mobile-navigation" aria-expanded={open}>
             {open ? <X /> : <Menu />}
           </Button>
@@ -73,17 +99,20 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         {open && (
           <nav id="mobile-navigation" className="xl:hidden border-t bg-transparent px-5 py-3 flex flex-col max-h-[calc(100dvh-9rem)] overflow-y-auto">
             {nav.map((n) => (
-              <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="min-h-11 flex items-center border-b tracking-[0.15em] uppercase text-sm" activeOptions={{ exact: n.to === "/" }} activeProps={{ className: "text-primary font-medium" }}>
+              <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="min-h-11 flex items-center border-b text-[17px] tracking-tight" activeOptions={{ exact: n.to === "/" }} activeProps={{ className: "text-primary font-medium" }}>
                 {n.label}
               </Link>
             ))}
-            <Button asChild className="mt-4"><a href={WHATSAPP}>Consult Now</a></Button>
+            <div className="mt-4 flex items-center gap-3">
+              <CartNavLink className="relative grid place-items-center rounded-full border h-11 w-11 text-primary" />
+              <Button asChild className="flex-1"><a href={WHATSAPP}>Consult Now</a></Button>
+            </div>
             <Link className="min-h-11 flex items-center" to={user ? "/account" : "/auth"} onClick={() => setOpen(false)}>{user ? "My account" : "Sign in"}</Link>
             {user && <Button variant="outline" onClick={signOut}>Sign out</Button>}
           </nav>
         )}
       </header>
-      <main className="flex-1">{children}<ParinaBrand /></main>
+      <main className="flex-1">{children}{showParinaBrand ? <ParinaBrand /> : null}</main>
       <footer className="bg-maroon text-maroon-foreground mt-20">
         <div className="mx-auto max-w-7xl px-5 py-14 grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">

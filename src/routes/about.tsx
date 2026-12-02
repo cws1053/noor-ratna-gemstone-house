@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import portrait from "@/assets/parina-aura-banner.jpg";
 import { SiteLayout, SectionTitle } from "@/components/site/SiteLayout";
+import { importedPage } from "@/lib/catalog-import";
 
 export const Route = createFileRoute("/about")({ staticData: { sitemap: true },
   head: () => ({
@@ -13,7 +14,9 @@ export const Route = createFileRoute("/about")({ staticData: { sitemap: true },
       { property: "og:description", content: "The person behind Noor Ratna and its personal approach to gemstones, tarot and traditional healing." },
     ],
   }),
-  component: () => (
+  component: () => {
+  const legacy = importedPage("about");
+  return (
     <SiteLayout>
       <section className="mx-auto max-w-6xl px-5 py-16">
         <SectionTitle eyebrow="The Face of Noor Ratna" title="Parina Agravval" sub="Gemstones. Personal guidance. A human connection." />
@@ -24,6 +27,7 @@ export const Route = createFileRoute("/about")({ staticData: { sitemap: true },
             <p>Noor means light. Ratna means jewel. Together, they express a thoughtful approach to choosing stones and exploring personal questions.</p>
             <p>Our Jyotish experts study each birth chart before recommending a stone. Ask us about the sourcing, certification and ritual preparation of the individual gemstone offered.</p>
             <p>No pressure, no false promises — just honest guidance and genuine stones.</p>
+            {legacy?.body && <p className="border-t pt-5 mt-5 text-base">{legacy.body}</p>}
           </div>
         </div>
         <div className="mt-16 grid sm:grid-cols-3 gap-6 text-center">
@@ -33,5 +37,6 @@ export const Route = createFileRoute("/about")({ staticData: { sitemap: true },
         </div>
       </section>
     </SiteLayout>
-  ),
+  );
+  },
 });

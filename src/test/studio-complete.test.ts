@@ -17,13 +17,15 @@ describe("all-in-one consultation", () => {
     expect(result).toHaveProperty("scope.kundli", "Verified chart source needed");
   });
   it("uses supplied mobile, candidate and three distinct tarot records", () => {
-    const result = studioCalculations(studioInputSchema.parse({ ...input, mobile: "9876543210", candidates: ["Parinaa"], cards: ["The Sun", "The Star", "The World"].map(name => ({ name, reversed: false })) }));
+    const majors = ["The Fool", "The Sun", "The Star", "The Moon", "The World", "Judgement"] as const;
+    const result = studioCalculations(studioInputSchema.parse({ ...input, mobile: "9876543210", candidates: ["Parinaa"], includeTarot: true, cards: majors.map(name => ({ name, reversed: false })) }));
     expect(result).toHaveProperty("mobile.compound", 45);
     expect(result).toHaveProperty("candidates.0.calculation.compound", 19);
-    expect(result).toHaveProperty("tarot.cards.2.name", "The World");
+    expect(result).toHaveProperty("tarot.cards.5.name", "Judgement");
+    expect(result).toHaveProperty("tarot.spreadName", "Universal 6 Card Spread");
   });
   it("rejects an incomplete or duplicate optional tarot spread", () => {
-    expect(() => studioCalculations(studioInputSchema.parse({ ...input, cards: [{ name: "The Sun", reversed: false }] }))).toThrow("three different");
+    expect(() => studioCalculations(studioInputSchema.parse({ ...input, includeTarot: true, cards: [{ name: "The Sun", reversed: false }] }))).toThrow("six tarot cards");
   });
   it("rejects chart snippets without detailed source facts", () => {
     expect(() => studioCalculations(studioInputSchema.parse({ ...input, chartText: "Moon in Taurus" }))).toThrow("calculation source");

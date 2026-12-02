@@ -14,24 +14,40 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminLoginRouteImport } from './routes/admin-login'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BlueSapphireNeelamStoneRouteImport } from './routes/blue-sapphire-neelam-stone'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as CatsEyeLahsuniyaStoneRouteImport } from './routes/cats-eye-lahsuniya-stone'
+import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ConsultationRouteImport } from './routes/consultation'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DiamondHeeraStoneRouteImport } from './routes/diamond-heera-stone'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as EmeraldPannaStoneRouteImport } from './routes/emerald-panna-stone'
 import { Route as GuidanceRouteImport } from './routes/guidance'
 import { Route as HealingRouteImport } from './routes/healing'
+import { Route as HessoniteGomedStoneRouteImport } from './routes/hessonite-gomed-stone'
+import { Route as KundliReportRouteImport } from './routes/kundli-report'
+import { Route as PearlMotiStoneRouteImport } from './routes/pearl-moti-stone'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RedCoralMoongaStoneRouteImport } from './routes/red-coral-moonga-stone'
 import { Route as RefundsRouteImport } from './routes/refunds'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RubyManikStoneRouteImport } from './routes/ruby-manik-stone'
 import { Route as RudrakshaRouteImport } from './routes/rudraksha'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StoreRouteImport } from './routes/store'
+import { Route as StoreAdminRouteImport } from './routes/store-admin'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as YellowSapphirePukhrajStoneRouteImport } from './routes/yellow-sapphire-pukhraj-stone'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ApiStudioGenerateRouteImport } from './routes/api/studio-generate'
+import { Route as CategorySlugRouteImport } from './routes/category.$slug'
 import { Route as NavratnaIndexRouteImport } from './routes/navratna.index'
 import { Route as NavratnaSlugRouteImport } from './routes/navratna.$slug'
+import { Route as ProductIdRouteImport } from './routes/product.$id'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as ApiPublicProductImageRouteImport } from './routes/api/public/product-image'
 
@@ -59,6 +75,26 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlueSapphireNeelamStoneRoute = BlueSapphireNeelamStoneRouteImport.update({
+  id: '/blue-sapphire-neelam-stone',
+  path: '/blue-sapphire-neelam-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatsEyeLahsuniyaStoneRoute = CatsEyeLahsuniyaStoneRouteImport.update({
+  id: '/cats-eye-lahsuniya-stone',
+  path: '/cats-eye-lahsuniya-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConsultationRoute = ConsultationRouteImport.update({
   id: '/consultation',
   path: '/consultation',
@@ -69,9 +105,19 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DiamondHeeraStoneRoute = DiamondHeeraStoneRouteImport.update({
+  id: '/diamond-heera-stone',
+  path: '/diamond-heera-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DisclaimerRoute = DisclaimerRouteImport.update({
   id: '/disclaimer',
   path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmeraldPannaStoneRoute = EmeraldPannaStoneRouteImport.update({
+  id: '/emerald-panna-stone',
+  path: '/emerald-panna-stone',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuidanceRoute = GuidanceRouteImport.update({
@@ -84,9 +130,29 @@ const HealingRoute = HealingRouteImport.update({
   path: '/healing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HessoniteGomedStoneRoute = HessoniteGomedStoneRouteImport.update({
+  id: '/hessonite-gomed-stone',
+  path: '/hessonite-gomed-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KundliReportRoute = KundliReportRouteImport.update({
+  id: '/kundli-report',
+  path: '/kundli-report',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PearlMotiStoneRoute = PearlMotiStoneRouteImport.update({
+  id: '/pearl-moti-stone',
+  path: '/pearl-moti-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RedCoralMoongaStoneRoute = RedCoralMoongaStoneRouteImport.update({
+  id: '/red-coral-moonga-stone',
+  path: '/red-coral-moonga-stone',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RefundsRoute = RefundsRouteImport.update({
@@ -99,6 +165,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RubyManikStoneRoute = RubyManikStoneRouteImport.update({
+  id: '/ruby-manik-stone',
+  path: '/ruby-manik-stone',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RudrakshaRoute = RudrakshaRouteImport.update({
   id: '/rudraksha',
   path: '/rudraksha',
@@ -107,6 +178,11 @@ const RudrakshaRoute = RudrakshaRouteImport.update({
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -119,11 +195,22 @@ const StoreRoute = StoreRouteImport.update({
   path: '/store',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StoreAdminRoute = StoreAdminRouteImport.update({
+  id: '/store-admin',
+  path: '/store-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const YellowSapphirePukhrajStoneRoute =
+  YellowSapphirePukhrajStoneRouteImport.update({
+    id: '/yellow-sapphire-pukhraj-stone',
+    path: '/yellow-sapphire-pukhraj-stone',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   id: '/account',
   path: '/account',
@@ -139,6 +226,11 @@ const ApiStudioGenerateRoute = ApiStudioGenerateRouteImport.update({
   path: '/api/studio-generate',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CategorySlugRoute = CategorySlugRouteImport.update({
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NavratnaIndexRoute = NavratnaIndexRouteImport.update({
   id: '/navratna/',
   path: '/navratna/',
@@ -147,6 +239,11 @@ const NavratnaIndexRoute = NavratnaIndexRouteImport.update({
 const NavratnaSlugRoute = NavratnaSlugRouteImport.update({
   id: '/navratna/$slug',
   path: '/navratna/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductIdRoute = ProductIdRouteImport.update({
+  id: '/product/$id',
+  path: '/product/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesSlugRoute = ServicesSlugRouteImport.update({
@@ -165,23 +262,39 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin-login': typeof AdminLoginRoute
   '/auth': typeof AuthRoute
+  '/blue-sapphire-neelam-stone': typeof BlueSapphireNeelamStoneRoute
+  '/cart': typeof CartRoute
+  '/cats-eye-lahsuniya-stone': typeof CatsEyeLahsuniyaStoneRoute
+  '/checkout': typeof CheckoutRoute
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
+  '/diamond-heera-stone': typeof DiamondHeeraStoneRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
   '/guidance': typeof GuidanceRoute
   '/healing': typeof HealingRoute
+  '/hessonite-gomed-stone': typeof HessoniteGomedStoneRoute
+  '/kundli-report': typeof KundliReportRoute
+  '/pearl-moti-stone': typeof PearlMotiStoneRoute
   '/privacy': typeof PrivacyRoute
+  '/red-coral-moonga-stone': typeof RedCoralMoongaStoneRoute
   '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/ruby-manik-stone': typeof RubyManikStoneRoute
   '/rudraksha': typeof RudrakshaRoute
   '/services': typeof ServicesRouteWithChildren
+  '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/store': typeof StoreRoute
+  '/store-admin': typeof StoreAdminRoute
   '/terms': typeof TermsRoute
+  '/yellow-sapphire-pukhraj-stone': typeof YellowSapphirePukhrajStoneRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/api/studio-generate': typeof ApiStudioGenerateRoute
+  '/category/$slug': typeof CategorySlugRoute
   '/navratna/$slug': typeof NavratnaSlugRoute
+  '/product/$id': typeof ProductIdRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/navratna/': typeof NavratnaIndexRoute
   '/api/public/product-image': typeof ApiPublicProductImageRoute
@@ -191,23 +304,39 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/admin-login': typeof AdminLoginRoute
   '/auth': typeof AuthRoute
+  '/blue-sapphire-neelam-stone': typeof BlueSapphireNeelamStoneRoute
+  '/cart': typeof CartRoute
+  '/cats-eye-lahsuniya-stone': typeof CatsEyeLahsuniyaStoneRoute
+  '/checkout': typeof CheckoutRoute
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
+  '/diamond-heera-stone': typeof DiamondHeeraStoneRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
   '/guidance': typeof GuidanceRoute
   '/healing': typeof HealingRoute
+  '/hessonite-gomed-stone': typeof HessoniteGomedStoneRoute
+  '/kundli-report': typeof KundliReportRoute
+  '/pearl-moti-stone': typeof PearlMotiStoneRoute
   '/privacy': typeof PrivacyRoute
+  '/red-coral-moonga-stone': typeof RedCoralMoongaStoneRoute
   '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/ruby-manik-stone': typeof RubyManikStoneRoute
   '/rudraksha': typeof RudrakshaRoute
   '/services': typeof ServicesRouteWithChildren
+  '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/store': typeof StoreRoute
+  '/store-admin': typeof StoreAdminRoute
   '/terms': typeof TermsRoute
+  '/yellow-sapphire-pukhraj-stone': typeof YellowSapphirePukhrajStoneRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/api/studio-generate': typeof ApiStudioGenerateRoute
+  '/category/$slug': typeof CategorySlugRoute
   '/navratna/$slug': typeof NavratnaSlugRoute
+  '/product/$id': typeof ProductIdRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/navratna': typeof NavratnaIndexRoute
   '/api/public/product-image': typeof ApiPublicProductImageRoute
@@ -219,23 +348,39 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin-login': typeof AdminLoginRoute
   '/auth': typeof AuthRoute
+  '/blue-sapphire-neelam-stone': typeof BlueSapphireNeelamStoneRoute
+  '/cart': typeof CartRoute
+  '/cats-eye-lahsuniya-stone': typeof CatsEyeLahsuniyaStoneRoute
+  '/checkout': typeof CheckoutRoute
   '/consultation': typeof ConsultationRoute
   '/contact': typeof ContactRoute
+  '/diamond-heera-stone': typeof DiamondHeeraStoneRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/emerald-panna-stone': typeof EmeraldPannaStoneRoute
   '/guidance': typeof GuidanceRoute
   '/healing': typeof HealingRoute
+  '/hessonite-gomed-stone': typeof HessoniteGomedStoneRoute
+  '/kundli-report': typeof KundliReportRoute
+  '/pearl-moti-stone': typeof PearlMotiStoneRoute
   '/privacy': typeof PrivacyRoute
+  '/red-coral-moonga-stone': typeof RedCoralMoongaStoneRoute
   '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/ruby-manik-stone': typeof RubyManikStoneRoute
   '/rudraksha': typeof RudrakshaRoute
   '/services': typeof ServicesRouteWithChildren
+  '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/store': typeof StoreRoute
+  '/store-admin': typeof StoreAdminRoute
   '/terms': typeof TermsRoute
+  '/yellow-sapphire-pukhraj-stone': typeof YellowSapphirePukhrajStoneRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/api/studio-generate': typeof ApiStudioGenerateRoute
+  '/category/$slug': typeof CategorySlugRoute
   '/navratna/$slug': typeof NavratnaSlugRoute
+  '/product/$id': typeof ProductIdRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/navratna/': typeof NavratnaIndexRoute
   '/api/public/product-image': typeof ApiPublicProductImageRoute
@@ -247,23 +392,39 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin-login'
     | '/auth'
+    | '/blue-sapphire-neelam-stone'
+    | '/cart'
+    | '/cats-eye-lahsuniya-stone'
+    | '/checkout'
     | '/consultation'
     | '/contact'
+    | '/diamond-heera-stone'
     | '/disclaimer'
+    | '/emerald-panna-stone'
     | '/guidance'
     | '/healing'
+    | '/hessonite-gomed-stone'
+    | '/kundli-report'
+    | '/pearl-moti-stone'
     | '/privacy'
+    | '/red-coral-moonga-stone'
     | '/refunds'
     | '/reset-password'
+    | '/ruby-manik-stone'
     | '/rudraksha'
     | '/services'
+    | '/shop'
     | '/sitemap.xml'
     | '/store'
+    | '/store-admin'
     | '/terms'
+    | '/yellow-sapphire-pukhraj-stone'
     | '/account'
     | '/admin'
     | '/api/studio-generate'
+    | '/category/$slug'
     | '/navratna/$slug'
+    | '/product/$id'
     | '/services/$slug'
     | '/navratna/'
     | '/api/public/product-image'
@@ -273,23 +434,39 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin-login'
     | '/auth'
+    | '/blue-sapphire-neelam-stone'
+    | '/cart'
+    | '/cats-eye-lahsuniya-stone'
+    | '/checkout'
     | '/consultation'
     | '/contact'
+    | '/diamond-heera-stone'
     | '/disclaimer'
+    | '/emerald-panna-stone'
     | '/guidance'
     | '/healing'
+    | '/hessonite-gomed-stone'
+    | '/kundli-report'
+    | '/pearl-moti-stone'
     | '/privacy'
+    | '/red-coral-moonga-stone'
     | '/refunds'
     | '/reset-password'
+    | '/ruby-manik-stone'
     | '/rudraksha'
     | '/services'
+    | '/shop'
     | '/sitemap.xml'
     | '/store'
+    | '/store-admin'
     | '/terms'
+    | '/yellow-sapphire-pukhraj-stone'
     | '/account'
     | '/admin'
     | '/api/studio-generate'
+    | '/category/$slug'
     | '/navratna/$slug'
+    | '/product/$id'
     | '/services/$slug'
     | '/navratna'
     | '/api/public/product-image'
@@ -300,23 +477,39 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin-login'
     | '/auth'
+    | '/blue-sapphire-neelam-stone'
+    | '/cart'
+    | '/cats-eye-lahsuniya-stone'
+    | '/checkout'
     | '/consultation'
     | '/contact'
+    | '/diamond-heera-stone'
     | '/disclaimer'
+    | '/emerald-panna-stone'
     | '/guidance'
     | '/healing'
+    | '/hessonite-gomed-stone'
+    | '/kundli-report'
+    | '/pearl-moti-stone'
     | '/privacy'
+    | '/red-coral-moonga-stone'
     | '/refunds'
     | '/reset-password'
+    | '/ruby-manik-stone'
     | '/rudraksha'
     | '/services'
+    | '/shop'
     | '/sitemap.xml'
     | '/store'
+    | '/store-admin'
     | '/terms'
+    | '/yellow-sapphire-pukhraj-stone'
     | '/_authenticated/account'
     | '/_authenticated/admin'
     | '/api/studio-generate'
+    | '/category/$slug'
     | '/navratna/$slug'
+    | '/product/$id'
     | '/services/$slug'
     | '/navratna/'
     | '/api/public/product-image'
@@ -328,21 +521,37 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AuthRoute: typeof AuthRoute
+  BlueSapphireNeelamStoneRoute: typeof BlueSapphireNeelamStoneRoute
+  CartRoute: typeof CartRoute
+  CatsEyeLahsuniyaStoneRoute: typeof CatsEyeLahsuniyaStoneRoute
+  CheckoutRoute: typeof CheckoutRoute
   ConsultationRoute: typeof ConsultationRoute
   ContactRoute: typeof ContactRoute
+  DiamondHeeraStoneRoute: typeof DiamondHeeraStoneRoute
   DisclaimerRoute: typeof DisclaimerRoute
+  EmeraldPannaStoneRoute: typeof EmeraldPannaStoneRoute
   GuidanceRoute: typeof GuidanceRoute
   HealingRoute: typeof HealingRoute
+  HessoniteGomedStoneRoute: typeof HessoniteGomedStoneRoute
+  KundliReportRoute: typeof KundliReportRoute
+  PearlMotiStoneRoute: typeof PearlMotiStoneRoute
   PrivacyRoute: typeof PrivacyRoute
+  RedCoralMoongaStoneRoute: typeof RedCoralMoongaStoneRoute
   RefundsRoute: typeof RefundsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  RubyManikStoneRoute: typeof RubyManikStoneRoute
   RudrakshaRoute: typeof RudrakshaRoute
   ServicesRoute: typeof ServicesRouteWithChildren
+  ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoreRoute: typeof StoreRoute
+  StoreAdminRoute: typeof StoreAdminRoute
   TermsRoute: typeof TermsRoute
+  YellowSapphirePukhrajStoneRoute: typeof YellowSapphirePukhrajStoneRoute
   ApiStudioGenerateRoute: typeof ApiStudioGenerateRoute
+  CategorySlugRoute: typeof CategorySlugRoute
   NavratnaSlugRoute: typeof NavratnaSlugRoute
+  ProductIdRoute: typeof ProductIdRoute
   NavratnaIndexRoute: typeof NavratnaIndexRoute
   ApiPublicProductImageRoute: typeof ApiPublicProductImageRoute
 }
@@ -384,6 +593,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blue-sapphire-neelam-stone': {
+      id: '/blue-sapphire-neelam-stone'
+      path: '/blue-sapphire-neelam-stone'
+      fullPath: '/blue-sapphire-neelam-stone'
+      preLoaderRoute: typeof BlueSapphireNeelamStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cats-eye-lahsuniya-stone': {
+      id: '/cats-eye-lahsuniya-stone'
+      path: '/cats-eye-lahsuniya-stone'
+      fullPath: '/cats-eye-lahsuniya-stone'
+      preLoaderRoute: typeof CatsEyeLahsuniyaStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/consultation': {
       id: '/consultation'
       path: '/consultation'
@@ -398,11 +635,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/diamond-heera-stone': {
+      id: '/diamond-heera-stone'
+      path: '/diamond-heera-stone'
+      fullPath: '/diamond-heera-stone'
+      preLoaderRoute: typeof DiamondHeeraStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/disclaimer': {
       id: '/disclaimer'
       path: '/disclaimer'
       fullPath: '/disclaimer'
       preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emerald-panna-stone': {
+      id: '/emerald-panna-stone'
+      path: '/emerald-panna-stone'
+      fullPath: '/emerald-panna-stone'
+      preLoaderRoute: typeof EmeraldPannaStoneRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guidance': {
@@ -419,11 +670,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HealingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hessonite-gomed-stone': {
+      id: '/hessonite-gomed-stone'
+      path: '/hessonite-gomed-stone'
+      fullPath: '/hessonite-gomed-stone'
+      preLoaderRoute: typeof HessoniteGomedStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kundli-report': {
+      id: '/kundli-report'
+      path: '/kundli-report'
+      fullPath: '/kundli-report'
+      preLoaderRoute: typeof KundliReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pearl-moti-stone': {
+      id: '/pearl-moti-stone'
+      path: '/pearl-moti-stone'
+      fullPath: '/pearl-moti-stone'
+      preLoaderRoute: typeof PearlMotiStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/red-coral-moonga-stone': {
+      id: '/red-coral-moonga-stone'
+      path: '/red-coral-moonga-stone'
+      fullPath: '/red-coral-moonga-stone'
+      preLoaderRoute: typeof RedCoralMoongaStoneRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/refunds': {
@@ -440,6 +719,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ruby-manik-stone': {
+      id: '/ruby-manik-stone'
+      path: '/ruby-manik-stone'
+      fullPath: '/ruby-manik-stone'
+      preLoaderRoute: typeof RubyManikStoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rudraksha': {
       id: '/rudraksha'
       path: '/rudraksha'
@@ -452,6 +738,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -468,11 +761,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/store-admin': {
+      id: '/store-admin'
+      path: '/store-admin'
+      fullPath: '/store-admin'
+      preLoaderRoute: typeof StoreAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yellow-sapphire-pukhraj-stone': {
+      id: '/yellow-sapphire-pukhraj-stone'
+      path: '/yellow-sapphire-pukhraj-stone'
+      fullPath: '/yellow-sapphire-pukhraj-stone'
+      preLoaderRoute: typeof YellowSapphirePukhrajStoneRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/account': {
@@ -496,6 +803,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiStudioGenerateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/category/$slug': {
+      id: '/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/category/$slug'
+      preLoaderRoute: typeof CategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/navratna/': {
       id: '/navratna/'
       path: '/navratna'
@@ -508,6 +822,13 @@ declare module '@tanstack/react-router' {
       path: '/navratna/$slug'
       fullPath: '/navratna/$slug'
       preLoaderRoute: typeof NavratnaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/$id': {
+      id: '/product/$id'
+      path: '/product/$id'
+      fullPath: '/product/$id'
+      preLoaderRoute: typeof ProductIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/$slug': {
@@ -558,21 +879,37 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminLoginRoute: AdminLoginRoute,
   AuthRoute: AuthRoute,
+  BlueSapphireNeelamStoneRoute: BlueSapphireNeelamStoneRoute,
+  CartRoute: CartRoute,
+  CatsEyeLahsuniyaStoneRoute: CatsEyeLahsuniyaStoneRoute,
+  CheckoutRoute: CheckoutRoute,
   ConsultationRoute: ConsultationRoute,
   ContactRoute: ContactRoute,
+  DiamondHeeraStoneRoute: DiamondHeeraStoneRoute,
   DisclaimerRoute: DisclaimerRoute,
+  EmeraldPannaStoneRoute: EmeraldPannaStoneRoute,
   GuidanceRoute: GuidanceRoute,
   HealingRoute: HealingRoute,
+  HessoniteGomedStoneRoute: HessoniteGomedStoneRoute,
+  KundliReportRoute: KundliReportRoute,
+  PearlMotiStoneRoute: PearlMotiStoneRoute,
   PrivacyRoute: PrivacyRoute,
+  RedCoralMoongaStoneRoute: RedCoralMoongaStoneRoute,
   RefundsRoute: RefundsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  RubyManikStoneRoute: RubyManikStoneRoute,
   RudrakshaRoute: RudrakshaRoute,
   ServicesRoute: ServicesRouteWithChildren,
+  ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoreRoute: StoreRoute,
+  StoreAdminRoute: StoreAdminRoute,
   TermsRoute: TermsRoute,
+  YellowSapphirePukhrajStoneRoute: YellowSapphirePukhrajStoneRoute,
   ApiStudioGenerateRoute: ApiStudioGenerateRoute,
+  CategorySlugRoute: CategorySlugRoute,
   NavratnaSlugRoute: NavratnaSlugRoute,
+  ProductIdRoute: ProductIdRoute,
   NavratnaIndexRoute: NavratnaIndexRoute,
   ApiPublicProductImageRoute: ApiPublicProductImageRoute,
 }

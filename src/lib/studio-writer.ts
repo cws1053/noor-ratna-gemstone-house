@@ -1,6 +1,8 @@
 // Built-in report writer: composes professional guidance from deterministic records only.
 // Runs without any external AI service, so reports cost nothing to generate.
-import { completeReportSections } from "./studio-report";
+import { completeReportSections, serviceReportSections } from "./studio-report";
+import { writeVedicDossierReport } from "./dossier-writer";
+import type { Dossier } from "./vedic-dossier";
 import { planetMantras } from "./gem-guidance";
 
 export const GEM: Record<string, { slug: string; name: string; local: string; graha: string; day: string; finger: string; metal: string; why: string }> = {
@@ -73,7 +75,7 @@ function blocks(service: string, input: Rec, c: Rec) {
     lp ? (nm.number === birth.lifePath || [birth.lifePath, birth.birthDay].includes(nm.number) ? "Your name number matches one of your birth numbers, which traditionally indicates harmony between name and nature." : `Your name number (${nm.number}) differs from your Life Path (${birth.lifePath}); traditionally a name aligned with ${birth.lifePath}, ${birth.birthDay} or a friendly number is considered supportive.`) : "",
     c.candidates?.length ? `Preferred spellings compared:\n${list(c.candidates.map((x: Rec) => `${x.name}: total ${x.calculation.compound} → ${x.calculation.number}${lp && [birth.lifePath, birth.birthDay].includes(x.calculation.number) ? " (aligned with birth numbers)" : ""}`))}` : "To explore name correction, bring two or three preferred spellings to your follow-up.");
   if (mob) { const m = N[mob.number]!; out["Mobile number numerology"] = section("Mobile number numerology", `Your mobile number totals ${mob.compound}, reducing to ${mob.number} — ${m.title}, ruled by ${m.planet}. This vibration supports ${m.strengths}.`, lp ? (mob.number === birth.lifePath ? "It matches your Life Path, a supportive combination." : `For closer alignment, numbers totalling ${birth.lifePath} or ${birth.birthDay} are traditionally preferred.`) : ""); }
-  else if (service === "all-in-one") out["Mobile number numerology"] = section("Mobile number numerology", "No mobile number was provided. Share it at your follow-up for this reading.");
+  else if (["all-in-one", "complete-numerology"].includes(service)) out["Mobile number numerology"] = section("Mobile number numerology", "No mobile number was provided. Share it at your follow-up for this reading.");
   if (grid) out["Lo Shu grid analysis"] = section("Lo Shu grid analysis",
     `Present numbers: ${Object.entries(grid.counts).filter(([, v]) => Number(v) > 0).map(([k, v]) => `${k}${Number(v) > 1 ? ` (×${v})` : ""}`).join(", ")}.`,
     grid.missing.length ? `Numbers to develop: ${grid.missing.join(", ")}. Growth themes:\n${list(grid.missing.map((n: number) => `${n}: ${missing[n]}`))}` : "Every number from 1 to 9 is present — a beautifully balanced grid.",
@@ -88,19 +90,42 @@ function blocks(service: string, input: Rec, c: Rec) {
   }
   if (service === "all-in-one" || service === "chart-interpretation") out["Kundli and Lal Kitab review"] = section("Kundli and Lal Kitab review", c.chart ? `Chart details supplied:\n\n${String(c.chart.facts ?? c.chart)}` : "A detailed Kundli and Lal Kitab review is done personally by Parina from your verified birth time and place.", "Personal remedies are given after Parina reviews the chart in consultation.");
   const tarot = c.tarot ?? (c.cards ? c : undefined);
-  if (tarot?.cards?.length) out["Tarot reflection"] = section("Tarot reflection", ...tarot.cards.map((card: Rec, i: number) => `**${tarot.spread[i]} — ${card.name}${card.reversed ? " (reversed)" : ""}**: this card speaks of ${tarotMeaning(card.name, card.reversed)}.`), "Together, the cards invite you to act with awareness and trust your next step.");
+  if (tarot?.cards?.length) {
+    const subtitle = tarot.spreadName ? `${tarot.spreadName}${tarot.shuffleCount ? ` · deck shuffled ${tarot.shuffleCount} times` : ""}.` : "Six Major Arcana cards in the universal spread.";
+    out["Tarot reflection"] = section("Tarot reflection", subtitle, ...tarot.cards.map((card: Rec, i: number) => `**${i + 1}. ${tarot.spread[i]} — ${card.name}${card.reversed ? " (reversed)" : ""}**: ${tarotMeaning(card.name, card.reversed)}`), "Read the spread as a snapshot of the moment — reflect rather than treat it as fixed fate.");
+  }
   else if (service === "all-in-one") out["Tarot reflection"] = section("Tarot reflection", "No tarot cards were drawn for this report. A personal reading can be arranged with Parina.");
   if (service === "all-in-one") out["Gemstone and devotional guidance"] = lp ? gemSection("Gemstone and devotional guidance", lp.planet, birth.lifePath, lp.strengths) : section("Gemstone and devotional guidance", "Add a birth date to receive a personal gemstone suggestion.");
   else if (lp) out["Gemstone suggestion"] = gemSection("Gemstone suggestion", lp.planet, birth.lifePath, lp.strengths);
   if (service === "all-in-one") out["Your 30-day action plan"] = section("Your 30-day action plan", list([`Week 1: ${core?.practice ?? "daily intention"} — every morning. Review: did I start the day with clarity?`, "Week 2: one focused hour on your main goal — five days. Review: what progress did I see?", "Week 3: one meaningful conversation — twice. Review: what did I learn about others?", "Week 4: reflect and plan next month — once. Review: what will I continue?"]));
-  out["Follow-up with Parina"] = section(service === "all-in-one" ? "Follow-up with Parina" : "Next steps", "For a personal consultation, gemstone selection, Kundli or healing session, connect with Parina Agravval on WhatsApp at +91 99678 35669.");
+  const closing = "For a personal consultation, gemstone selection, Kundli or healing session, connect with Parina Agravval on WhatsApp at +91 99678 35669.";
+  out["Next steps"] = section("Next steps", closing);
+  out["Follow-up with Parina"] = section("Follow-up with Parina", closing);
   return out;
 }
 
+function writeNumerologyGemstoneReport(input: Rec, c: Rec) {
+  const parts = blocks("gemstone", input, c);
+  const birth = c.birth as Rec;
+  const lp = N[birth.lifePath]!;
+  const order = ["Consultation overview", "Client profile and calculation method", "Birth-date numerology", "Gemstone recommendation", "Next steps"] as const;
+  parts["Gemstone recommendation"] = gemSection("Gemstone recommendation", lp.planet, birth.lifePath, lp.strengths);
+  parts["Next steps"] = section("Next steps", "A full Kundli review with birth time and place will refine this suggestion. Connect with Parina on WhatsApp at +91 99678 35669.");
+  return order.map((title) => parts[title] ?? "").join("\n");
+}
+
 export function writeStudioReport(service: string, input: Rec, calculations: Rec) {
-  if (service === "vedic-dossier") return `## Report Summary\n${calculations.summary}\n\n## Gemstone\n${calculations.gemstone.name} — ${calculations.gemstone.weight} in ${calculations.gemstone.metal}.\n${calculations.gemstone.why}\n`;
-  const parts = blocks(service, input, calculations ?? {});
-  const order = service === "all-in-one" ? [...completeReportSections] : Object.keys(parts);
-  const body = order.map(title => parts[title] ?? section(title, "This section will be covered in your personal consultation.")).join("\n");
+  const c = calculations ?? {};
+  if (service === "vedic-dossier") return writeVedicDossierReport(c as Dossier, "full");
+  if (service === "astrology") return writeVedicDossierReport(c as Dossier, "astrology");
+  if (service === "lal-kitab") return writeVedicDossierReport(c as Dossier, "lal-kitab");
+  if (service === "gemstone") {
+    if (c.mode === "numerology-gemstone") return writeNumerologyGemstoneReport(input, c);
+    return writeVedicDossierReport(c as Dossier, "gemstone");
+  }
+  const calc = service === "tarot" ? { tarot: c.tarot ?? c } : c;
+  const parts = blocks(service, input, calc);
+  const order = service === "all-in-one" ? [...completeReportSections] : serviceReportSections[service] ?? Object.keys(parts);
+  const body = order.map((title) => parts[title] ?? section(title, "This section will be covered in your personal consultation.")).join("\n");
   return `${body}\n`;
 }
