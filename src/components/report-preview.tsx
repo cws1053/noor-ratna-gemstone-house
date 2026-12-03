@@ -18,7 +18,7 @@ export function ReportPreview({
     <motion.section
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-3xl border border-gold/30 bg-surface p-6 md:p-9"
+      className="rounded-2xl border border-gold/30 bg-surface p-4 sm:rounded-3xl sm:p-6 md:p-9"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
@@ -33,23 +33,23 @@ export function ReportPreview({
             {report.input.dob.split("-").reverse().join("/")}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
           <button
             onClick={() => downloadReportPdf(report, orderNo)}
-            className="rounded-full bg-[image:var(--gradient-gold)] px-5 py-2.5 text-xs uppercase tracking-widest text-ink"
+            className="min-h-11 rounded-full bg-[image:var(--gradient-gold)] px-3 py-2 text-[11px] uppercase tracking-wider text-ink sm:px-5 sm:text-xs sm:tracking-widest"
           >
             ⬇ Download PDF
           </button>
           <button
             onClick={() => printReportPdf(report, orderNo)}
-            className="rounded-full border border-gold/50 px-5 py-2.5 text-xs uppercase tracking-widest text-gold hover:bg-gold/10"
+            className="min-h-11 rounded-full border border-gold/50 px-3 py-2 text-[11px] uppercase tracking-wider text-gold hover:bg-gold/10 sm:px-5 sm:text-xs sm:tracking-widest"
           >
             🖨 Print
           </button>
           {onRestart && (
             <button
               onClick={onRestart}
-              className="rounded-full border border-border px-5 py-2.5 text-xs uppercase tracking-widest text-muted-foreground hover:text-gold"
+              className="min-h-11 rounded-full border border-border px-3 py-2 text-[11px] uppercase tracking-wider text-muted-foreground hover:text-gold sm:px-5 sm:text-xs sm:tracking-widest"
             >
               New report
             </button>
@@ -131,8 +131,12 @@ export function ReportPreview({
             </div>
           </div>
 
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-gold/20">
-            <table className="w-full min-w-[520px] text-left text-xs">
+          <div className="mt-8 overflow-hidden rounded-2xl border border-gold/20">
+            <p className="border-b border-gold/20 px-3 py-2 text-[11px] text-muted-foreground sm:hidden">
+              Swipe the table sideways to see every planet detail.
+            </p>
+            <div className="overflow-x-auto overscroll-x-contain">
+            <table aria-label="Planetary positions" className="w-full min-w-[560px] text-left text-xs">
               <thead className="bg-background text-[10px] uppercase tracking-widest text-muted-foreground">
                 <tr>
                   {["Planet", "Sign", "Degree", "House", "Nakshatra", "Motion"].map((h) => (
@@ -157,6 +161,7 @@ export function ReportPreview({
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
 
           <p className="mt-6 text-xs text-muted-foreground">
@@ -177,3 +182,4 @@ function Stat({ label, value }: { label: string; value: string }) {
     </div>
   );
 }
+

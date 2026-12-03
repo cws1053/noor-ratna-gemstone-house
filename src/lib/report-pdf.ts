@@ -44,6 +44,12 @@ const CW = PW - M * 2;
 
 export function buildReportPdf(report: Report, orderNo: string): jsPDF {
   const doc = new jsPDF({ unit: "mm", format: "a4" });
+  doc.setProperties({
+    title: `${report.tierLabel} | ${siteInfo.brand}`,
+    subject: "Personal Vedic Kundli and gemstone dossier",
+    author: siteInfo.brand,
+    creator: siteInfo.domain,
+  });
   let y = 0;
   let page = 0;
 
@@ -64,23 +70,23 @@ export function buildReportPdf(report: Report, orderNo: string): jsPDF {
 
     // header text
     doc.setFont("times", "bold");
-    doc.setFontSize(16);
+    doc.setFontSize(14);
     setColor(GOLD_LIGHT);
-    doc.text("SHREE DEV RATNA", PW / 2, 12, { align: "center" });
+    doc.text("NOOR RATNA", PW / 2, 11.5, { align: "center" });
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(7.5);
+    doc.setFontSize(6.5);
     doc.text(
-      ascii(`Certified Vedic Gemstones & Rudraksha  |  ${siteInfo.domain}  |  ${siteInfo.phone}`),
+      ascii(`BY PARINA AGRAVVAL  |  GEMSTONES & VEDIC GUIDANCE  |  ${siteInfo.domain}  |  ${siteInfo.phone}`),
       PW / 2,
-      17.5,
+      17.2,
       { align: "center" },
     );
 
     // watermark
     doc.setFont("times", "bold");
-    doc.setFontSize(64);
+    doc.setFontSize(42);
     doc.setTextColor(238, 233, 220);
-    doc.text("NR", PW / 2, PH / 2 + 20, { align: "center", angle: 30 });
+    doc.text("NOOR RATNA", PW / 2, PH / 2 + 20, { align: "center", angle: 30 });
 
     // footer
     doc.setFont("helvetica", "normal");
@@ -609,3 +615,4 @@ export function printReportPdf(report: Report, orderNo: string) {
   const url = doc.output("bloburl");
   window.open(url as unknown as string, "_blank");
 }
+

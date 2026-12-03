@@ -39,6 +39,7 @@ type RazorpayResponse = {
   razorpay_payment_id: string;
   razorpay_signature: string;
 };
+type PendingPayment = RazorpayResponse & { orderNo: string; tier: Tier; name: string };
 type RazorpayCtor = new (options: Record<string, unknown>) => { open: () => void };
 
 function loadRazorpay(): Promise<RazorpayCtor | null> {
@@ -71,12 +72,53 @@ function KundliReportPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<{ report: Report; orderNo: string } | null>(null);
+  const [pendingPayment, setPendingPayment] = useState<PendingPayment | null>(null);
 
   const startPayment = useServerFn(createPaymentOrder);
   const verify = useServerFn(verifyPaymentAndGenerate);
   const suggestions = useMemo(() => searchCities(placeQuery), [placeQuery]);
+  const exactPlace = suggestions.some((city) => city.name.toLowerCase() === form.place.toLowerCase());
 
   const set = (k: keyof typeof empty, v: string) => setForm((f) => ({ ...f, [k]: v }));
+
+  async function finishPaidReport(payment: PendingPayment) {
+    const out = (await verify({
+      data: {
+        razorpay_order_id: payment.razorpay_order_id,
+        razorpay_payment_id: payment.razorpay_payment_id,
+        razorpay_signature: payment.razorpay_signature,
+        orderNo: payment.orderNo,
+      },
+    })) as { report: Report; orderNo: string };
+    setReport(out);
+    setPendingPayment(null);
+    downloadReportPdf(out.report, out.orderNo);
+    return out;
+  }
+
+  function openWhatsAppFollowUp(orderNo: string, reportTier: Tier, name: string) {
+    window.open(
+      `https://wa.me/${siteInfo.phoneRaw}?text=${encodeURIComponent(
+        `Namaste 🙏 I just purchased the ${TIERS[reportTier].label} (Order ${orderNo}) for ${name}. Please share my energised gemstone quote and muhurta.`,
+      )}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
+  }
+
+  async function retryPaidReport() {
+    if (!pendingPayment) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const out = await finishPaidReport(pendingPayment);
+      openWhatsAppFollowUp(out.orderNo, pendingPayment.tier, pendingPayment.name);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "We could not finish your report yet. Please retry.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -103,18 +145,17 @@ function KundliReportPage() {
         theme: { color: "#0c162e" },
         modal: { ondismiss: () => setBusy(false) },
         handler: async (res: RazorpayResponse) => {
+          const payment: PendingPayment = { ...res, orderNo: order.orderNo, tier, name: form.name };
+          setPendingPayment(payment);
           try {
-            const out = await verify({ data: { ...res, orderNo: order.orderNo } });
-            setReport(out as { report: Report; orderNo: string });
-            downloadReportPdf(out.report as Report, out.orderNo);
-            window.open(
-              `https://wa.me/${siteInfo.phoneRaw}?text=${encodeURIComponent(
-                `Namaste 🙏 I just purchased the ${TIERS[tier].label} (Order ${out.orderNo}) for ${form.name}. Please share my energised gemstone quote and muhurta.`,
-              )}`,
-              "_blank",
-            );
+            const out = await finishPaidReport(payment);
+            openWhatsAppFollowUp(out.orderNo, tier, form.name);
           } catch (err) {
-            setError(err instanceof Error ? err.message : "Verification failed.");
+            setError(
+              err instanceof Error
+                ? err.message
+                : "Payment succeeded, but we could not finish your report. Please retry below.",
+            );
           } finally {
             setBusy(false);
           }
@@ -131,7 +172,7 @@ function KundliReportPage() {
     <div className="min-h-dvh bg-background">
       <SiteLayout>
 
-      <main className="mx-auto max-w-6xl px-4 pb-24 pt-8 md:px-8">
+      <main className="kundli-report-main mx-auto max-w-6xl px-4 pb-20 pt-6 sm:px-6 md:px-8 md:pt-8">
         {report ? (
           <ReportPreview
             report={report.report}
@@ -163,7 +204,7 @@ function KundliReportPage() {
             </motion.header>
 
             {/* Tiers */}
-            <section className="mt-12 grid gap-5 md:grid-cols-3">
+            <section aria-label="Choose a report" className="mt-8 grid gap-3 sm:gap-5 md:grid-cols-3">
               {(Object.keys(TIERS) as Tier[]).map((t, i) => {
                 const meta = TIERS[t];
                 const active = tier === t;
@@ -176,7 +217,7 @@ function KundliReportPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.08 }}
                     whileHover={{ y: -6 }}
-                    className={`relative overflow-hidden rounded-3xl border p-6 text-left transition ${
+                    className={`relative min-h-36 overflow-hidden rounded-2xl border p-4 text-left transition sm:rounded-3xl sm:p-6 ${
                       active
                         ? "border-gold bg-[image:var(--gradient-gold)] text-ink shadow-[var(--shadow-gold)]"
                         : "border-gold/25 bg-surface text-foreground hover:border-gold/60"
@@ -208,7 +249,7 @@ function KundliReportPage() {
               onSubmit={onSubmit}
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mx-auto mt-14 max-w-3xl rounded-3xl border border-gold/25 bg-surface p-6 shadow-[var(--shadow-deep)] md:p-9"
+              className="mx-auto mt-8 max-w-3xl rounded-2xl border border-gold/25 bg-surface p-4 shadow-[var(--shadow-deep)] sm:rounded-3xl sm:p-6 md:p-9"
             >
               <h2 className="font-display text-xl text-foreground">Birth Details</h2>
               <p className="mt-1 text-xs text-muted-foreground">
@@ -220,6 +261,8 @@ function KundliReportPage() {
                   <input
                     className="k-input"
                     required
+                    autoComplete="name"
+                    autoCapitalize="words"
                     maxLength={80}
                     value={form.name}
                     onChange={(e) => set("name", e.target.value)}
@@ -242,6 +285,7 @@ function KundliReportPage() {
                   <input
                     className="k-input"
                     required
+                    autoComplete="bday"
                     type="date"
                     value={form.dob}
                     onChange={(e) => set("dob", e.target.value)}
@@ -252,6 +296,7 @@ function KundliReportPage() {
                     className="k-input"
                     required
                     type="time"
+                    step={60}
                     value={form.tob}
                     onChange={(e) => set("tob", e.target.value)}
                   />
@@ -262,20 +307,32 @@ function KundliReportPage() {
                       className="k-input"
                       required
                       value={placeQuery}
+                      role="combobox"
+                      aria-autocomplete="list"
+                      aria-controls="kundli-city-suggestions"
+                      aria-expanded={showPlaces && suggestions.length > 0}
+                      aria-describedby="kundli-city-help"
                       onChange={(e) => {
                         setPlaceQuery(e.target.value);
                         set("place", e.target.value);
                         setShowPlaces(true);
                       }}
                       onFocus={() => setShowPlaces(true)}
-                      onBlur={() => setTimeout(() => setShowPlaces(false), 150)}
+                      onBlur={() => setTimeout(() => setShowPlaces(false), 220)}
                       placeholder="Start typing… e.g. Surat"
                       autoComplete="off"
                     />
                   </Field>
+                  <p id="kundli-city-help" aria-live="polite" className="mt-1 text-xs text-muted-foreground">
+                    {placeQuery.trim() && !exactPlace
+                      ? "Select a matching city from the suggestions before continuing."
+                      : "Choose the matching city from the list for accurate chart calculations."}
+                  </p>
                   <AnimatePresence>
                     {showPlaces && suggestions.length > 0 && (
                       <motion.ul
+                        id="kundli-city-suggestions"
+                        role="listbox"
                         initial={{ opacity: 0, y: -6 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
@@ -285,12 +342,14 @@ function KundliReportPage() {
                           <li key={c.name}>
                             <button
                               type="button"
-                              onMouseDown={() => {
+                              role="option"
+                              aria-selected={c.name === form.place}
+                              onClick={() => {
                                 setPlaceQuery(c.name);
                                 set("place", c.name);
                                 setShowPlaces(false);
                               }}
-                              className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm hover:bg-gold/10"
+                              className="flex min-h-11 w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm hover:bg-gold/10"
                             >
                               <span>{c.name}</span>
                               <span className="text-[10px] text-muted-foreground">
@@ -309,6 +368,8 @@ function KundliReportPage() {
                     className="k-input"
                     required
                     type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
                     value={form.phone}
                     onChange={(e) => set("phone", e.target.value)}
                     placeholder="+91 98765 43210"
@@ -318,6 +379,8 @@ function KundliReportPage() {
                   <input
                     className="k-input"
                     type="email"
+                    inputMode="email"
+                    autoComplete="email"
                     value={form.email}
                     onChange={(e) => set("email", e.target.value)}
                     placeholder="you@example.com"
@@ -325,30 +388,42 @@ function KundliReportPage() {
                 </Field>
               </div>
 
-              <div className="mt-7 flex flex-col items-center gap-3 rounded-2xl border border-gold/20 bg-background p-5 sm:flex-row sm:justify-between">
+              <div className="mt-6 flex flex-col items-start gap-2 rounded-2xl border border-gold/20 bg-background p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:p-5">
                 <div>
                   <p className="font-display text-sm text-foreground">{TIERS[tier].label}</p>
                   <p className="text-xs text-muted-foreground">
                     {TIERS[tier].pages} · Instant PDF + WhatsApp follow-up
                   </p>
                 </div>
-                <p className="font-display text-3xl text-gold">₹{TIERS[tier].price}</p>
+                <p className="font-display text-2xl text-gold sm:text-3xl">₹{TIERS[tier].price}</p>
               </div>
 
               {error && (
-                <p className="mt-4 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm text-accent">
+                <div aria-live="polite" className="mt-4 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm text-accent">
+                  <p>
                   {error}
-                </p>
+                  </p>
+                  {pendingPayment && (
+                    <button
+                      type="button"
+                      onClick={retryPaidReport}
+                      disabled={busy}
+                      className="mt-3 min-h-11 rounded-full border border-current px-4 py-2 text-xs font-semibold disabled:opacity-60"
+                    >
+                      {busy ? "Retrying report…" : "Retry report generation"}
+                    </button>
+                  )}
+                </div>
               )}
 
               <button
                 type="submit"
-                disabled={busy}
-                className="mt-6 w-full rounded-full bg-[image:var(--gradient-gold)] py-4 font-display text-sm uppercase tracking-[0.25em] text-ink transition hover:brightness-105 disabled:opacity-60"
+                disabled={busy || Boolean(pendingPayment)}
+                className="mt-5 min-h-12 w-full rounded-2xl bg-[image:var(--gradient-gold)] px-4 py-3 font-display text-xs uppercase tracking-[0.1em] text-ink transition hover:brightness-105 disabled:opacity-60 sm:mt-6 sm:rounded-full sm:text-sm sm:tracking-[0.18em]"
               >
                 {busy ? "Opening secure payment…" : `Pay ₹${TIERS[tier].price} & Generate Report`}
               </button>
-              <p className="mt-3 text-center text-[11px] text-muted-foreground">
+              <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
                 🔒 Secure Razorpay checkout · UPI, cards, netbanking · PDF downloads automatically
               </p>
             </motion.form>
@@ -362,7 +437,7 @@ function KundliReportPage() {
       </main>
 
       </SiteLayout>
-      <style>{`.k-input{width:100%;border-radius:.85rem;border:1px solid color-mix(in oklab, var(--gold) 28%, transparent);background:var(--background);padding:.7rem .9rem;font-size:.9rem;color:var(--foreground);outline:none}.k-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in oklab, var(--gold) 18%, transparent)}`}</style>
+      <style>{`.k-input{width:100%;min-height:48px;border-radius:.85rem;border:1px solid color-mix(in oklab, var(--gold) 28%, transparent);background:var(--background);padding:.75rem .9rem;font-size:1rem;color:var(--foreground);outline:none}.k-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in oklab, var(--gold) 18%, transparent)}`}</style>
     </div>
   );
 }
@@ -375,3 +450,4 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
     </label>
   );
 }
+

@@ -43,7 +43,7 @@ export const createPaymentOrder = createServerFn({ method: "POST" })
     const order = (await res.json()) as { id: string; amount: number };
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    await supabaseAdmin.from("kundli_orders").insert({
+    const { error: insertError } = await supabaseAdmin.from("kundli_orders").insert({
       order_no: receipt,
       channel: "online",
       tier: data.tier,
@@ -59,6 +59,10 @@ export const createPaymentOrder = createServerFn({ method: "POST" })
       payment_status: "pending",
       razorpay_order_id: order.id,
     });
+    if (insertError) {
+      console.error("kundli order could not be saved", insertError.code);
+      throw new Error("Could not save your report request. Please try again before paying.");
+    }
 
     return { keyId, orderId: order.id, amount: order.amount, orderNo: receipt };
   });
@@ -98,6 +102,13 @@ export const verifyPaymentAndGenerate = createServerFn({ method: "POST" })
       .maybeSingle();
     if (error || !row) throw new Error("Order not found.");
 
+    if (row.payment_status === "paid" && row.report) {
+      if (row.razorpay_payment_id !== data.razorpay_payment_id) {
+        throw new Error("This order has already been completed.");
+      }
+      return { report: row.report, orderNo: row.order_no };
+    }
+
     const report = generateReport({
       name: row.full_name,
       gender: row.gender ?? "",
@@ -107,7 +118,7 @@ export const verifyPaymentAndGenerate = createServerFn({ method: "POST" })
       tier: row.tier as "basic" | "advance" | "expert",
     });
 
-    await supabaseAdmin
+    const { error: updateError } = await supabaseAdmin
       .from("kundli_orders")
       .update({
         payment_status: "paid",
@@ -115,6 +126,10 @@ export const verifyPaymentAndGenerate = createServerFn({ method: "POST" })
         report: JSON.parse(JSON.stringify(report)),
       })
       .eq("id", row.id);
+    if (updateError) {
+      console.error("kundli report could not be saved", updateError.code);
+      throw new Error("Payment was received, but the report could not be saved yet. Please retry report generation.");
+    }
 
     return { report, orderNo: row.order_no };
   });
@@ -239,3 +254,4 @@ export const storeReprint = createServerFn({ method: "POST" })
     if (!row?.report) throw new Error("No stored report found for that order.");
     return { orderNo: row.order_no, report: row.report };
   });
+

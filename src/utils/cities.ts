@@ -114,11 +114,8 @@ export function searchCities(q: string, limit = 8): City[] {
 
 export function resolveCity(name: string): City {
   const s = name.trim().toLowerCase();
-  if (!s) return DEFAULT_CITY;
-  return (
-    CITIES.find((c) => c.name.toLowerCase() === s) ||
-    CITIES.find((c) => c.name.toLowerCase().startsWith(s.split(",")[0]!.trim())) ||
-    CITIES.find((c) => c.name.toLowerCase().includes(s.split(",")[0]!.trim())) ||
-    DEFAULT_CITY
-  );
+  const city = CITIES.find((c) => c.name.toLowerCase() === s);
+  if (city) return city;
+  throw new Error("Choose a supported birth city so the chart uses the right location.");
 }
+
