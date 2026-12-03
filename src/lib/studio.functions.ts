@@ -30,7 +30,7 @@ export const prepareStudioReport = createServerFn({ method: "POST" }).middleware
       if (hit) { data.lat = Number(hit.latitude.toFixed(4)); data.lon = Number(hit.longitude.toFixed(4)); }
     }
     const calculations = studioCalculations(data);
-    const result = await context.supabase.from("studio_reports").insert({ owner_id: context.userId, client_name: data.clientName, service: data.service, input_data: data as unknown as Json, calculations: calculations as unknown as Json }).select("id").single();
+    const result = await context.supabase.from("studio_reports").insert({ owner_id: context.userId, client_name: data.clientName, service: data.service, input_data: data as unknown as { [key: string]: Json }, calculations: calculations as unknown as { [key: string]: Json } }).select("id").single();
     if (result.error) throw new Error("The report draft could not be saved.");
     return { id: result.data.id };
   });

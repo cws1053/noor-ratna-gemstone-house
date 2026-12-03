@@ -12,9 +12,9 @@ export type ShopProduct = {
   priceOriginal: number | null;
   price: number | null;
   discount: number | null;
-  description?: string | null;
-  shortDescription?: string | null;
-  inStock?: boolean;
+  description?: string | null | undefined;
+  shortDescription?: string | null | undefined;
+  inStock?: boolean | undefined;
   mukhi?: number | null;
 };
 
@@ -26,7 +26,7 @@ export type ShopCategory = {
   color: string;
   gemColor: string;
   products: ShopProduct[];
-  navratnaSlug?: string;
+  navratnaSlug?: string | undefined;
 };
 
 function toProduct(row: ImportedCatalogItem): ShopProduct {

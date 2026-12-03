@@ -14,6 +14,76 @@ export type Database = {
   }
   public: {
     Tables: {
+      kundli_orders: {
+        Row: {
+          amount: number
+          birth_place: string | null
+          birth_time: string | null
+          channel: string
+          created_at: string
+          dob: string
+          email: string | null
+          full_name: string
+          gender: string | null
+          id: string
+          operator_name: string | null
+          order_no: string
+          payment_mode: string | null
+          payment_status: string
+          phone: string
+          razorpay_order_id: string | null
+          razorpay_payment_id: string | null
+          report: Json | null
+          store_id: string | null
+          tier: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          birth_place?: string | null
+          birth_time?: string | null
+          channel?: string
+          created_at?: string
+          dob: string
+          email?: string | null
+          full_name: string
+          gender?: string | null
+          id?: string
+          operator_name?: string | null
+          order_no: string
+          payment_mode?: string | null
+          payment_status?: string
+          phone: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          report?: Json | null
+          store_id?: string | null
+          tier: string
+        }
+        Update: {
+          amount?: number
+          birth_place?: string | null
+          birth_time?: string | null
+          channel?: string
+          created_at?: string
+          dob?: string
+          email?: string | null
+          full_name?: string
+          gender?: string | null
+          id?: string
+          operator_name?: string | null
+          order_no?: string
+          payment_mode?: string | null
+          payment_status?: string
+          phone?: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          report?: Json | null
+          store_id?: string | null
+          tier?: string
+        }
+        Relationships: []
+      }
       orders: {
         Row: {
           amount_paise: number

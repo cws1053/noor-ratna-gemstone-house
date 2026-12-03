@@ -2,21 +2,21 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import type { ImportedCatalogItem } from "./catalog-import";
 
 export type CartVariant = {
-  setting?: string;
-  metal?: string;
-  ringSize?: string;
-  metalCost?: number;
+  setting?: string | undefined;
+  metal?: string | undefined;
+  ringSize?: string | undefined;
+  metalCost?: number | undefined;
 };
 
 export type CartItem = {
   id: string;
   productId: string;
   title: string;
-  image?: string;
-  priceInr?: number;
+  image?: string | undefined;
+  priceInr?: number | undefined;
   categorySlug: string;
   qty: number;
-  variant?: CartVariant;
+  variant?: CartVariant | undefined;
 };
 
 type CartContextValue = {
@@ -24,7 +24,7 @@ type CartContextValue = {
   count: number;
   subtotalInr: number;
   add: (
-    product: Pick<ImportedCatalogItem, "id" | "title" | "image" | "categorySlug"> & { priceInr?: number },
+    product: Pick<ImportedCatalogItem, "id" | "title" | "image" | "categorySlug"> & { priceInr?: number | undefined },
     qty?: number,
     variant?: CartVariant,
     unitPriceInr?: number,
@@ -79,7 +79,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
           const priceInr = unitPriceInr ?? product.priceInr;
           if (idx >= 0) {
             const next = [...prev];
-            next[idx] = { ...next[idx], qty: next[idx].qty + qty };
+            const cur = next[idx]!;
+            next[idx] = { ...cur, qty: cur.qty + qty };
             return next;
           }
           return [

@@ -92,7 +92,7 @@ export function importedCategories(): readonly ImportedCategory[] {
 }
 
 /** @deprecated Sparkle import has no static pages — kept for route compatibility. */
-export function importedPage(_key: string): undefined {
+export function importedPage(_key: string): { body: string } | undefined {
   return undefined;
 }
 
