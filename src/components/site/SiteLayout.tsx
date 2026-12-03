@@ -37,7 +37,7 @@ function CartNavLink({ className }: { className?: string }) {
     >
       <ShoppingBag size={18} />
       {count > 0 && (
-        <span className="absolute -right-1 -top-1 min-w-[18px] rounded-full bg-gold px-1 text-[10px] font-semibold text-primary leading-[18px] text-center">
+        <span className="absolute -right-1 -top-1 min-w-[18px] rounded-full bg-gold px-1 text-[10px] font-semibold text-primary-foreground leading-[18px] text-center">
           {count > 99 ? "99+" : count}
         </span>
       )}

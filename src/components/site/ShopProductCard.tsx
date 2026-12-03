@@ -11,7 +11,7 @@ export function ShopProductCard({ product, category }: { product: ShopProduct; c
           <img src={thumb} alt={product.title} loading="lazy" className="h-full w-full object-contain p-2 group-hover:scale-[1.02] transition-transform duration-500" />
         ) : null}
         {product.discount ? (
-          <span className="absolute left-2 top-2 bg-gold text-primary text-[10px] font-semibold px-2 py-0.5">−{product.discount}%</span>
+          <span className="absolute left-2 top-2 z-10 rounded-full bg-gold px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary-foreground shadow-sm">{product.discount}% off</span>
         ) : null}
       </Link>
       <div className="flex flex-1 flex-col p-4">

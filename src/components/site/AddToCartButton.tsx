@@ -17,7 +17,7 @@ export function AddToCartButton({ id, title, image, categorySlug, priceInr }: Pr
         setAdded(true);
         window.setTimeout(() => setAdded(false), 1600);
       }}
-      className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 bg-gold px-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
+      className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 bg-gold px-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
     >
       {added ? <Check className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" />}
       {added ? "Added to cart" : "Add to cart"}
