@@ -21,7 +21,6 @@ const nav = [
   { to: "/guidance", label: "Guidance" },
   { to: "/services", label: "Reports" },
   { to: "/kundli-report", label: "Kundli" },
-  { to: "/store", label: "Store" },
   { to: "/healing", label: "Healing" },
   { to: "/consultation", label: "Consultation" },
   { to: "/about", label: "About" },

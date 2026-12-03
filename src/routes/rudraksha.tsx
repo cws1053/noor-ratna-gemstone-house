@@ -7,6 +7,11 @@ import image from "@/assets/rudraksha-guide.jpg";
 import { rudraksha, rudrakshaFormats, RUDRAKSHA_NOTE, rudrakshaEnquiry } from "@/lib/rudraksha";
 import { ArrowRight } from "lucide-react";
 import { rudrakshaRealPhotos } from "@/lib/gem-photos";
+import { importedCatalog } from "@/lib/catalog-import";
+import { AddToCartButton } from "@/components/site/AddToCartButton";
+
+const rudrakshaListings = importedCatalog().filter((p) => p.categorySlug === "rudraksha");
+const listingFor = (mukhi: number) => rudrakshaListings.find((p) => p.id.startsWith(`${mukhi}-mukhi-`));
 
 export const Route = createFileRoute("/rudraksha")({ staticData: { sitemap: true },
   head: () => siteMeta("Rudraksha beads & devotional guidance", "Explore all 21 Rudraksha mukhi varieties, their traditional deities, prayer practice, care and choosing questions with Noor Ratna by Parina Agravval."),
@@ -24,6 +29,7 @@ function Rudraksha() {
           <p className="mt-1 text-sm text-gold">{r.deity}</p>
           <p className="mt-3 text-sm text-muted-foreground">{r.focus}</p>
           <p className="mt-2 text-xs text-muted-foreground flex-1">{r.note}</p>
+          {(() => { const l = listingFor(r.mukhi); return l ? <><p className="mt-3 text-sm font-semibold text-primary">{l.priceInr ? `₹${l.priceInr.toLocaleString("en-IN")}` : "Price on request"}</p><AddToCartButton id={l.id} title={l.title} image={l.image} categorySlug="rudraksha" priceInr={l.priceInr} /></> : null; })()}
           <a className="mt-4 inline-flex items-center gap-1 text-xs uppercase tracking-[0.15em] text-primary hover:text-gold" href={`${WHATSAPP}?text=${encodeURIComponent(rudrakshaEnquiry(r.mukhi))}`}>Enquire <ArrowRight size={14} /></a>
         </article>)}
       </div>
