@@ -14,117 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      gem_leads: {
-        Row: {
-          birth_place: string | null
-          birth_time: string | null
-          chat: Json | null
-          concern: string | null
-          created_at: string
-          dob: string | null
-          gender: string | null
-          id: string
-          name: string | null
-          phone: string
-          recommendation: Json | null
-        }
-        Insert: {
-          birth_place?: string | null
-          birth_time?: string | null
-          chat?: Json | null
-          concern?: string | null
-          created_at?: string
-          dob?: string | null
-          gender?: string | null
-          id?: string
-          name?: string | null
-          phone: string
-          recommendation?: Json | null
-        }
-        Update: {
-          birth_place?: string | null
-          birth_time?: string | null
-          chat?: Json | null
-          concern?: string | null
-          created_at?: string
-          dob?: string | null
-          gender?: string | null
-          id?: string
-          name?: string | null
-          phone?: string
-          recommendation?: Json | null
-        }
-        Relationships: []
-      }
-      kundli_orders: {
-        Row: {
-          amount: number
-          birth_place: string | null
-          birth_time: string | null
-          channel: string
-          created_at: string
-          dob: string
-          email: string | null
-          full_name: string
-          gender: string | null
-          id: string
-          operator_name: string | null
-          order_no: string
-          payment_mode: string | null
-          payment_status: string
-          phone: string
-          razorpay_order_id: string | null
-          razorpay_payment_id: string | null
-          report: Json | null
-          store_id: string | null
-          tier: string
-        }
-        Insert: {
-          amount: number
-          birth_place?: string | null
-          birth_time?: string | null
-          channel?: string
-          created_at?: string
-          dob: string
-          email?: string | null
-          full_name: string
-          gender?: string | null
-          id?: string
-          operator_name?: string | null
-          order_no: string
-          payment_mode?: string | null
-          payment_status?: string
-          phone: string
-          razorpay_order_id?: string | null
-          razorpay_payment_id?: string | null
-          report?: Json | null
-          store_id?: string | null
-          tier: string
-        }
-        Update: {
-          amount?: number
-          birth_place?: string | null
-          birth_time?: string | null
-          channel?: string
-          created_at?: string
-          dob?: string
-          email?: string | null
-          full_name?: string
-          gender?: string | null
-          id?: string
-          operator_name?: string | null
-          order_no?: string
-          payment_mode?: string | null
-          payment_status?: string
-          phone?: string
-          razorpay_order_id?: string | null
-          razorpay_payment_id?: string | null
-          report?: Json | null
-          store_id?: string | null
-          tier?: string
-        }
-        Relationships: []
-      }
       orders: {
         Row: {
           amount_paise: number
@@ -133,7 +22,7 @@ export type Database = {
           email: string
           email_status: string
           id: string
-          input_data: Json
+          input_data: NonNullable<Json>
           payment_status: string
           provider_order_id: string | null
           provider_payment_id: string | null
@@ -142,6 +31,7 @@ export type Database = {
           template_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_paise: number
           created_at?: string
@@ -149,7 +39,7 @@ export type Database = {
           email: string
           email_status?: string
           id?: string
-          input_data?: Json
+          input_data?: NonNullable<Json>
           payment_status?: string
           provider_order_id?: string | null
           provider_payment_id?: string | null
@@ -165,7 +55,7 @@ export type Database = {
           email?: string
           email_status?: string
           id?: string
-          input_data?: Json
+          input_data?: NonNullable<Json>
           payment_status?: string
           provider_order_id?: string | null
           provider_payment_id?: string | null
@@ -198,6 +88,7 @@ export type Database = {
           order_id: string | null
           provider_event_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
@@ -230,6 +121,7 @@ export type Database = {
           price_paise: number | null
           product_id: string
         }
+        ComputedFields: never
         Insert: {
           carats?: number | null
           id?: string
@@ -270,6 +162,7 @@ export type Database = {
           published: boolean
           slug: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           certification_details?: string | null
@@ -301,6 +194,7 @@ export type Database = {
           display_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -325,6 +219,7 @@ export type Database = {
           safe_error: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           created_at?: string
@@ -357,15 +252,16 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          sections: Json
+          sections: NonNullable<Json>
           service_slug: string
           title: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          sections?: Json
+          sections?: NonNullable<Json>
           service_slug: string
           title: string
           version?: number
@@ -373,7 +269,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
-          sections?: Json
+          sections?: NonNullable<Json>
           service_slug?: string
           title?: string
           version?: number
@@ -382,15 +278,16 @@ export type Database = {
       }
       reports: {
         Row: {
-          calculations: Json
+          calculations: NonNullable<Json>
           created_at: string
           id: string
           order_id: string
           storage_path: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          calculations?: Json
+          calculations?: NonNullable<Json>
           created_at?: string
           id?: string
           order_id: string
@@ -398,7 +295,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          calculations?: Json
+          calculations?: NonNullable<Json>
           created_at?: string
           id?: string
           order_id?: string
@@ -429,6 +326,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           enabled?: boolean
           price_paise?: number | null
@@ -452,6 +350,7 @@ export type Database = {
           status_code: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           paused?: boolean
@@ -472,11 +371,11 @@ export type Database = {
       }
       studio_reports: {
         Row: {
-          calculations: Json
+          calculations: NonNullable<Json>
           client_name: string
           created_at: string
           id: string
-          input_data: Json
+          input_data: NonNullable<Json>
           owner_id: string
           report_text: string
           safe_error: string | null
@@ -485,12 +384,13 @@ export type Database = {
           storage_path: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          calculations?: Json
+          calculations?: NonNullable<Json>
           client_name: string
           created_at?: string
           id?: string
-          input_data?: Json
+          input_data?: NonNullable<Json>
           owner_id: string
           report_text?: string
           safe_error?: string | null
@@ -500,11 +400,11 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          calculations?: Json
+          calculations?: NonNullable<Json>
           client_name?: string
           created_at?: string
           id?: string
-          input_data?: Json
+          input_data?: NonNullable<Json>
           owner_id?: string
           report_text?: string
           safe_error?: string | null
@@ -528,6 +428,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           role: string
           user_id: string
