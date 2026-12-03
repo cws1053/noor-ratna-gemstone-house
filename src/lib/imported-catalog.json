@@ -1275,7 +1275,8 @@
         "/catalog/2026/07/Natural-1-Mukhi-Rudraksha-4.webp",
         "/catalog/2026/07/Natural-1-Mukhi-Rudraksha-5.webp"
       ],
-      "url": "/product/1-mukhi-natural-rudraksha"
+      "url": "/product/1-mukhi-natural-rudraksha",
+      "priceInr": 3000
     },
     {
       "id": "10-mukhi-natural-rudraksha",
@@ -1378,7 +1379,8 @@
         "/catalog/2026/07/Natural-4-Mukhi-Rudraksha-3.webp",
         "/catalog/2026/07/Natural-4-Mukhi-Rudraksha-4.webp"
       ],
-      "url": "/product/4-mukhi-rudraksha-original-brahma-dev-ka-gyaan-ashirwad"
+      "url": "/product/4-mukhi-rudraksha-original-brahma-dev-ka-gyaan-ashirwad",
+      "priceInr": 3000
     },
     {
       "id": "5-mukhi-natural-rudraksha",
@@ -3195,7 +3197,8 @@
         "/catalog/2026/05/10-4.webp"
       ],
       "url": "/product/pukhraj-3-92-cart",
-      "categoryIntro": "Pukhraj strengthens Guru (Jupiter) — governs wisdom, wealth, marriage (for women), children and dharma."
+      "categoryIntro": "Pukhraj strengthens Guru (Jupiter) — governs wisdom, wealth, marriage (for women), children and dharma.",
+      "priceInr": 3000
     },
     {
       "id": "pukhraj-3-92-ct",
@@ -3537,7 +3540,8 @@
         "/catalog/2026/06/234.webp"
       ],
       "url": "/product/ruby-manik-stone-3-59-carats",
-      "categoryIntro": "Manik strengthens Surya (Sun) — governs authority, confidence, vitality, father and government favour."
+      "categoryIntro": "Manik strengthens Surya (Sun) — governs authority, confidence, vitality, father and government favour.",
+      "priceInr": 3000
     },
     {
       "id": "ruby-manik-stone-3-74-carats",

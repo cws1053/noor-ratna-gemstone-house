@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ShopCategory, ShopProduct } from "@/lib/shop-catalog";
 import { formatShopPrice } from "@/lib/shop-catalog";
+import { AddToCartButton } from "./AddToCartButton";
 export function ShopProductCard({ product, category }: { product: ShopProduct; category: ShopCategory }) {
   const thumb = product.image;
   return (
@@ -25,6 +26,7 @@ export function ShopProductCard({ product, category }: { product: ShopProduct; c
             <span className="ml-2 text-sm line-through text-muted-foreground">{formatShopPrice(product.priceOriginal)}</span>
           ) : null}
         </p>
+        <AddToCartButton id={product.id} title={product.title} image={product.image} categorySlug={category.slug} priceInr={product.price} />
       </div>
     </article>
   );

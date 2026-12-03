@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ImportedCatalogItem } from "@/lib/catalog-import";
 import { formatCatalogPrice } from "@/lib/legacy-shop";
+import { AddToCartButton } from "./AddToCartButton";
 export function CatalogProductCard({ product }: { product: ImportedCatalogItem }) {
   const thumb = product.image;
   const price = product.priceInr;
@@ -38,6 +39,7 @@ export function CatalogProductCard({ product }: { product: ImportedCatalogItem }
             <span className="ml-2 text-sm text-muted-foreground line-through">{formatCatalogPrice(original)}</span>
           ) : null}
         </p>
+        <AddToCartButton id={product.id} title={product.title} image={product.image} categorySlug={product.categorySlug} priceInr={product.priceInr} />
       </div>
     </Link>
   );
