@@ -39,6 +39,11 @@ function normalizeMediaUrl(url) {
 
 /** Noor Ratna list price = legacy shreedevratna price + this amount (INR). */
 const PRICE_MARKUP_INR = 3000;
+const RUDRAKSHA_MARKUP_INR = 1000;
+
+function markupInr(categorySlug) {
+  return categorySlug === "rudraksha" ? RUDRAKSHA_MARKUP_INR : PRICE_MARKUP_INR;
+}
 
 const raw = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
 const categoryInfoText = fs.existsSync(categoryInfoPath)
@@ -100,10 +105,10 @@ for (const cat of Object.values(raw)) {
       planet: cat.planet,
       title: sanitize(p.title),
       carats: p.carats ?? undefined,
-      priceInr: typeof p.price === "number" && p.price > 0 ? p.price + PRICE_MARKUP_INR : undefined,
+      priceInr: typeof p.price === "number" && p.price > 0 ? p.price + markupInr(cat.slug) : undefined,
       priceOriginalInr:
         typeof p.priceOriginal === "number" && p.priceOriginal > 0
-          ? p.priceOriginal + PRICE_MARKUP_INR
+          ? p.priceOriginal + markupInr(cat.slug)
           : undefined,
       legacyPriceInr: p.price ?? undefined,
       discountPercent: p.discount ?? undefined,
@@ -166,7 +171,7 @@ const out = {
   source: "shreedevratna.com via github.com/cws1053/shree-sparkle-engine",
   catalogPath: path.relative(root, catalogPath).replace(/\\/g, "/"),
   importedAt: new Date().toISOString(),
-  priceMarkupInr: PRICE_MARKUP_INR,
+  priceMarkupInr: { gemstones: PRICE_MARKUP_INR, rudraksha: RUDRAKSHA_MARKUP_INR },
   categories: Object.values(raw).map((c) => ({
     slug: c.slug,
     navratnaSlug: navratnaSlug(c.slug),
@@ -178,7 +183,7 @@ const out = {
     productCount: c.products.length,
     intro: categoryIntro(c.slug) ? sanitize(categoryIntro(c.slug)) : undefined,
     priceFromInr: Math.min(
-      ...c.products.map((p) => p.price).filter((n) => typeof n === "number" && n > 0).map((n) => n + PRICE_MARKUP_INR),
+      ...c.products.map((p) => p.price).filter((n) => typeof n === "number" && n > 0).map((n) => n + markupInr(c.slug)),
     ),
   })),
   products: [...navratnaBySlug.values()].sort((a, b) => a.slug.localeCompare(b.slug)),
